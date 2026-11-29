@@ -757,6 +757,14 @@ html body #answer-info .info-details-container .info-item:nth-child(5) span{colo
  html body #answer-info .info-details-container .info-item:nth-child(n+2) span{font-size:1.25em}
 }
 </style>
+<style id="md-btnnowrap">
+/* 底部按鈕列文字不斷行（2026-11-30 老師要求）— © 2026 詹宗龍（臺中明道中學） */
+html body #game-page .control-panel button{white-space:nowrap;word-break:keep-all}
+@media (max-width:600px){
+ html body #game-page .control-panel{gap:4px;padding:6px 4px 8px}
+ html body #game-page .control-panel button{flex:1 1 0;min-width:0;padding:10px 2px;font-size:clamp(13px,4.3vw,18px);line-height:1.2;overflow:hidden;text-overflow:clip}
+}
+</style>
 </head>
 <body>
     <div id="app">
