@@ -728,6 +728,35 @@
  html body #menu-page .md-quiz-link-hint{font-size:clamp(10px,2.6vh,14px);font-size:clamp(10px,2.6dvh,14px);margin-top:0.2vh;margin-top:0.2dvh}
 }
 </style>
+<style id="md-ansbig">
+/* 公布答案後的解說區放大（2026-11-30 老師要求：正確解答讓教室後排看得清楚）— © 2026 詹宗龍（臺中明道中學） */
+html body #answer-info{flex:none;padding:0.6vh 1vw 0.8vh;padding:0.6dvh 1vw 0.8dvh;background:#fffef2;border-top:3px solid #FFD400}
+html body #answer-info .info-content{width:100%}
+html body #answer-info #result-feedback{font-size:clamp(1.1em,min(2vw,3.6vh),2em)!important;font-size:clamp(1.1em,min(2vw,3.6dvh),2em)!important;margin-bottom:0.6vh!important}
+html body #answer-info .info-details-container{flex-wrap:wrap;align-items:stretch;gap:0.6vh 1vw;gap:0.6dvh 1vw}
+html body #answer-info .info-details-container .info-item{flex-direction:row;align-items:baseline;justify-content:center;gap:0.5em;text-align:center;margin:0}
+html body #answer-info .info-details-container .info-item strong{white-space:nowrap;flex:none;margin:0}
+html body #answer-info .info-details-container .info-item span{width:auto;overflow:visible;white-space:normal;text-overflow:clip}
+/* 第一列：正確解答（黑底白字特大） */
+html body #answer-info .info-details-container .info-item:nth-child(1){flex:0 0 100%;align-items:center;background:#111;border-radius:14px;padding:0.35em 0.8em;box-sizing:border-box}
+html body #answer-info .info-details-container .info-item:nth-child(1) strong{color:#111;background:#FFD400;border-radius:8px;padding:0.15em 0.5em;font-size:clamp(1em,min(1.6vw,3vh),1.6em);font-size:clamp(1em,min(1.6vw,3dvh),1.6em)}
+html body #answer-info #correct-sentence{color:#fff;font-weight:900;font-size:clamp(1.8em,min(5vw,9.5vh),5.4em);font-size:clamp(1.8em,min(5vw,9.5dvh),5.4em);line-height:1.15;letter-spacing:.04em}
+/* 第二列：選項組合、項次、頁數、華語解釋（並排放大） */
+html body #answer-info .info-details-container .info-item:nth-child(n+2){flex:1 1 0;background:#fff;border:2px solid #e0e0e0;border-radius:12px;padding:0.2em 0.6em}
+html body #answer-info .info-details-container .info-item:nth-child(n+2) strong{color:#5e35b1;font-size:clamp(0.95em,min(1.5vw,2.8vh),1.5em);font-size:clamp(0.95em,min(1.5vw,2.8dvh),1.5em)}
+html body #answer-info .info-details-container .info-item:nth-child(n+2) span{color:#111;font-weight:900;font-size:clamp(1.2em,min(2.6vw,5vh),2.8em);font-size:clamp(1.2em,min(2.6vw,5dvh),2.8em);line-height:1.15}
+html body #answer-info .info-details-container .info-item:nth-child(2){flex:1.6 1 0}
+html body #answer-info .info-details-container .info-item:nth-child(5){flex:2 1 0}
+html body #answer-info .info-details-container .info-item:nth-child(5) span{color:#0277bd}
+@media (max-width:600px){
+ html body #answer-info .info-details-container .info-item{flex-direction:column;align-items:center;gap:0}
+ html body #answer-info .info-details-container .info-item:nth-child(1){flex-direction:column}
+ html body #answer-info #correct-sentence{font-size:1.6em}
+ html body #answer-info .info-details-container .info-item:nth-child(n+2){flex:1 1 40%}
+ html body #answer-info .info-details-container .info-item:nth-child(n+2) strong{font-size:0.85em}
+ html body #answer-info .info-details-container .info-item:nth-child(n+2) span{font-size:1.25em}
+}
+</style>
 </head>
 <body>
     <div id="app">
