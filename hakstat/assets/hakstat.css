@@ -103,6 +103,9 @@ sup.mk{color:var(--red);font-weight:700;font-size:.62em;line-height:0;vertical-a
 .links a{color:#0B57D0}
 
 .foot{flex:none;margin-top:auto;padding-top:3px;text-align:right;font-size:11px;color:#555;letter-spacing:.08em}
+/* 左下角「䖙分仔坐號」欄（2026-11-30）：在頁尾下方的下邊界內，小組填無貢獻組員座號 */
+.lazy{position:absolute;left:11mm;bottom:1.3mm;height:5.2mm;display:flex;align-items:flex-end;font-size:13px;line-height:1;color:#111;white-space:nowrap}
+.lazy .lz{display:inline-block;width:48mm;height:4.6mm;margin-left:1mm;border-bottom:1px solid #111}
 
 /* 列印／輸出 PDF：只留紙張 */
 @page{size:A4;margin:0}
