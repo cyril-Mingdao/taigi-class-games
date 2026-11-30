@@ -11,6 +11,7 @@
 | 選詞塌空 | <https://cyril-mingdao.github.io/taigi-class-games/menu/?g=suansu> | <https://sites.google.com/ms.mingdao.edu.tw/tsiam/%E9%81%B8%E8%A9%9E%E5%A1%8C%E7%A9%BA> |
 | 咱來鬥句 | <https://cyril-mingdao.github.io/taigi-class-games/menu/?g=tauku> | <https://sites.google.com/ms.mingdao.edu.tw/tsiam/%E5%92%B1%E4%BE%86%E9%AC%A5%E5%8F%A5> |
 | 心智圖配對 | <https://cyril-mingdao.github.io/taigi-class-games/menu/?g=mindmap> | <https://sites.google.com/ms.mingdao.edu.tw/tsiam/%E5%BF%83%E6%99%BA%E5%9C%96> |
+| 自學點讀筆 | <https://cyril-mingdao.github.io/taigi-class-games/menu/?g=pen> | <https://sites.google.com/ms.mingdao.edu.tw/tsiam/%E9%BB%9E%E8%AE%80%E7%AD%86> |
 | 學思達講義 | <https://cyril-mingdao.github.io/taigi-class-games/menu/?g=hakstat> | <https://sites.google.com/ms.mingdao.edu.tw/tsiam/%E5%AD%B8%E6%80%9D%E9%81%94%E8%AC%9B%E7%BE%A9> |
 
 ## 形音義配對（`hingim/`）
