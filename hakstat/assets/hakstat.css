@@ -159,3 +159,18 @@ sup.mk{color:var(--red);font-weight:700;font-size:.62em;line-height:0;vertical-a
 .vw .pat th{text-align:center;font-weight:400;background:var(--light)}
 .vw .pat col.pn{width:2.4em}
 .vw .pat td.pn{text-align:center}
+
+/* 頂欄 QR code 鈕＋全螢幕 QR（2026-12-01）：點鈕全螢幕顯示本網頁 QR，再點一下畫面關閉 */
+.qrb{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--black);color:var(--white);border:2px solid var(--yellow);border-radius:10px;font:700 clamp(15px,1.8vw,18px)/1 "Microsoft JhengHei","PingFang TC",sans-serif;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.qrb .qi{width:1.15em;height:1.15em;margin:-2px 0;color:var(--yellow);flex:none}
+.qrb:hover,.qrb:focus-visible{background:var(--yellow);color:var(--black);outline:none}
+.qrb:hover .qi,.qrb:focus-visible .qi{color:var(--black)}
+@media (max-width:560px){.qrb span{display:none}.qrb{padding:10px 10px}}
+.qrfull{position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;background:var(--white);color:var(--black);cursor:pointer;padding:2vh 3vw}
+.qrfull[hidden]{display:none}
+.qrfull .qrt{font-weight:700;font-size:clamp(20px,4.2vh,48px);text-align:center;line-height:1.2}
+.qrfull .qrimg{width:min(90vw,72vh);aspect-ratio:1}
+.qrfull .qrimg svg{display:block;width:100%;height:100%}
+.qrfull .qru{font-size:clamp(12px,2.2vh,24px);color:#333;text-align:center;word-break:break-all;max-width:94vw}
+.qrfull .qrh{font-size:clamp(12px,1.8vh,18px);color:#777}
+@media print{.qrb,.qrfull{display:none!important}}

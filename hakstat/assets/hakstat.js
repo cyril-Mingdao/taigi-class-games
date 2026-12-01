@@ -94,4 +94,18 @@
     .then(function(){b.classList.remove('busy');say('已存檔：'+h.name);})
     .catch(function(err){b.classList.remove('busy');if(err&&err.name==='AbortError')return;plain();});
   });
+
+  // QR code 鈕（2026-12-01）：點了全螢幕顯示本網頁 QR，再點一下畫面（或按 Esc）取消全螢幕
+  var qb=d.getElementById('qrb'), qf=d.getElementById('qrfull'), qfs=false;
+  function qrClose(){ if(qf.hidden) return; qf.hidden=true;
+    if(qfs&&d.fullscreenElement&&d.exitFullscreen) d.exitFullscreen().catch(function(){}); qfs=false; }
+  if(qb&&qf){
+    qb.addEventListener('click',function(){
+      qf.hidden=false; var el=d.documentElement;
+      if(!d.fullscreenElement&&el.requestFullscreen) el.requestFullscreen().then(function(){qfs=true;}).catch(function(){});
+    });
+    qf.addEventListener('click',qrClose);
+    d.addEventListener('keydown',function(e){ if(e.key==='Escape') qrClose(); });
+    d.addEventListener('fullscreenchange',function(){ if(!d.fullscreenElement&&qfs){ qfs=false; qf.hidden=true; } });
+  }
 })();
