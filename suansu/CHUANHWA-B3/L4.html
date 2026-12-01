@@ -778,22 +778,22 @@ html body .nav-button{padding:1vh 2.6vw;padding:1dvh 2.6vw;font-size:clamp(12px,
   <script>
         // 題目資料庫
         const questionDatabase = [
-            {item: 1, page: 72, taiwanese: "注文", romanization: "tsù-bûn", chinese: "預訂、預約。事先訂購。源自日語「注文（ちゅうもん）」", sentence: "這項物件做袂赴通賣，你若欲愛著注文"},
-            {item: 2, page: 72, taiwanese: "米芳", romanization: "bí-phang", chinese: "爆米花。塊狀食用的傳統食品", sentence: "阮規家伙仔攏足愛食磅米芳的"},
-            {item: 3, page: 72, taiwanese: "走", romanization: "tsáu", chinese: "跑。 離開。 逃。 走動。 偏離", sentence: "伊走無去矣"},
+            {item: 1, page: 72, taiwanese: "注文", romanization: "tsù-bûn", chinese: "預訂。源自日語", sentence: "這項物件做袂赴通賣，你若欲愛著注文"},
+            {item: 2, page: 72, taiwanese: "米芳", romanization: "bí-phang", chinese: "爆米花", sentence: "阮規家伙仔攏足愛食磅米芳的"},
+            {item: 3, page: 72, taiwanese: "走", romanization: "tsáu", chinese: "跑/離開/逃/走動/偏", sentence: "伊走無去矣"},
             {item: 4, page: 72, taiwanese: "親像", romanization: "tshin-tshiūnn / tshan-tshiūnn", chinese: "好像、好比", sentence: "𪜶兩个好甲親像兄弟仔仝款"},
             {item: 5, page: 72, taiwanese: "桌頂拈柑", romanization: "toh-tíng ni-kam", chinese: "輕而易舉", sentence: "彼層代誌對伊來講袂輸桌頂拈柑咧"},
             {item: 6, page: 72, taiwanese: "毋管", romanization: "m̄-kuán", chinese: "不論、無論", sentence: "毋管是啥人共你問，你攏袂使講"},
             {item: 7, page: 72, taiwanese: "攏", romanization: "lóng", chinese: "都、皆、全部", sentence: "逐家攏莫去"},
-            {item: 8, page: 73, taiwanese: "磅", romanization: "pōng", chinese: "度量輕重。 炸開。 重量的單位。1磅=0.454公斤。量測體溫", sentence: "炭空挖塗炭，著愛先用磅子磅"},
-            {item: 9, page: 73, taiwanese: "敢", romanization: "kám", chinese: "有膽識，毫不畏懼的。 表疑問。豈，難道", sentence: "這敢是你的？"},
-            {item: 10, page: 73, taiwanese: "䢢拄䢢", romanization: "tshiāng-tú-tshiāng", chinese: "正巧、碰巧、剛剛好", sentence: "我有代誌想欲佮你參詳，䢢拄䢢去拄著你"},
-            {item: 11, page: 73, taiwanese: "拄", romanization: "tú", chinese: "抵。互換。剛才。遇見。頂撞。連接兩個相同形容詞，來反駁對方", sentence: "伊拄走無偌久爾爾"},
+            {item: 8, page: 73, taiwanese: "磅", romanization: "pōng", chinese: "炸開/單位/量體溫", sentence: "炭空挖塗炭，著愛先用磅子磅"},
+            {item: 9, page: 73, taiwanese: "敢", romanization: "kám", chinese: "有膽識/疑問。豈", sentence: "這敢是你的？"},
+            {item: 10, page: 73, taiwanese: "䢢拄䢢", romanization: "tshiāng-tú-tshiāng", chinese: "正巧、碰巧、剛剛好", sentence: "有代誌想欲佮你參詳，䢢拄䢢去拄著你"},
+            {item: 11, page: 73, taiwanese: "拄", romanization: "tú", chinese: "抵/互換/剛才/遇", sentence: "伊拄走無偌久爾爾"},
             {item: 12, page: 73, taiwanese: "爾爾", romanization: "niā-niā", chinese: "而已", sentence: "我規身軀干焦十箍爾爾"},
             {item: 13, page: 73, taiwanese: "這馬", romanization: "tsit-má", chinese: "現在", sentence: "這馬的人攏罕得寫批矣"},
-            {item: 14, page: 73, taiwanese: "恁", romanization: "lín", chinese: "你們。你的。你們的", sentence: "恁欲去佗位？"},
+            {item: 14, page: 73, taiwanese: "恁", romanization: "lín", chinese: "你們/你的/你們的", sentence: "恁欲去佗位？"},
             {item: 15, page: 73, taiwanese: "生理", romanization: "sing-lí", chinese: "生意、買賣", sentence: "阮叔仔咧做一寡小生理"},
-            {item: 16, page: 73, taiwanese: "加", romanization: "ke", chinese: "添加。 比原來的數量多。 多餘", sentence: "寄話會加，寄物會減"},
+            {item: 16, page: 73, taiwanese: "加", romanization: "ke", chinese: "添加/多餘", sentence: "寄話會加，寄物會減"},
             {item: 17, page: 74, taiwanese: "仝款", romanization: "kāng-khuán", chinese: "同樣、相像。一樣，沒有差別", sentence: "這兩个皮包仔看著仝款仔仝款"},
             {item: 18, page: 74, taiwanese: "乎", romanization: "--honnh", chinese: "反問語助詞，表示與問話者確認的語氣。 反問語助詞，帶有調侃的意味", sentence: "你今仔日欲出去𨑨迌乎？"},
             {item: 19, page: 74, taiwanese: "記持", romanization: "kì-tî", chinese: "記憶、記性", sentence: "你記持誠䆀，隨講隨袂記得"},
@@ -804,16 +804,16 @@ html body .nav-button{padding:1vh 2.6vw;padding:1dvh 2.6vw;font-size:clamp(12px,
             {item: 24, page: 75, taiwanese: "知影", romanization: "tsai-iánn", chinese: "知道、懂得", sentence: "你敢知影伊叫做啥物名？"},
             {item: 25, page: 75, taiwanese: "這陣", romanization: "tsit-tsūn", chinese: "現在。當下這個時刻", sentence: "你這陣有啥物拍算？"},
             {item: 26, page: 75, taiwanese: "下晡", romanization: "ē-poo", chinese: "下午", sentence: "下晡我欲招阿美仔去𨑨迌"},
-            {item: 27, page: 76, taiwanese: "捾", romanization: "kuānn", chinese: "提。用手下垂提取東西。提把。計算成串的東西。富含", sentence: "一大捾的荔枝"},
+            {item: 27, page: 76, taiwanese: "捾", romanization: "kuānn", chinese: "提/垂提/提把/單位/富含", sentence: "一大捾的荔枝"},
             {item: 28, page: 76, taiwanese: "喝", romanization: "huah", chinese: "大聲喊叫。 喝叱", sentence: "伊咧遏花，緊共喝予走"},
-            {item: 29, page: 76, taiwanese: "上", romanization: "siōng", chinese: "指空間位置。最…地，有些地區音變為thōng", sentence: "上好是像你講的按呢"},
+            {item: 29, page: 76, taiwanese: "上", romanization: "siōng", chinese: "指空間位置。最…地", sentence: "上好是像你講的按呢"},
             {item: 30, page: 77, taiwanese: "燒唿唿", romanization: "sio-hut-hut", chinese: "熱呼呼、熱騰騰", sentence: "包仔拄炊好的，猶燒唿唿"},
-            {item: 31, page: 77, taiwanese: "欲", romanization: "beh / bueh", chinese: "要、想，表示意願。 將要、快要。 若是、如果，表示假設", sentence: "欲落雨矣，咱緊來轉"},
+            {item: 31, page: 77, taiwanese: "欲", romanization: "beh / bueh", chinese: "要、想/將要/若是、如果", sentence: "欲落雨矣，咱緊來轉"},
             {item: 32, page: 77, taiwanese: "下港", romanization: "ē-káng", chinese: "指臺灣南部地方", sentence: "伊對下港起來臺北食頭路"},
             {item: 33, page: 77, taiwanese: "予", romanization: "hōo", chinese: "給予。 被…。任由。 讓。 動詞後綴", sentence: "我予你一个面子，這件代誌就準拄煞"},
             {item: 34, page: 77, taiwanese: "阮", romanization: "guán / gún", chinese: "我們。我。我的", sentence: "阮欲走矣，你咧？"},
-            {item: 35, page: 77, taiwanese: "分張", romanization: "pun-tiunn", chinese: "通常指小孩子慷慨大方願意將食物分給他人", sentence: "這个囡仔誠分張"},
-            {item: 36, page: 78, taiwanese: "這聲", romanization: "tsit-siann", chinese: "這下子、這回。這一次、就在這時候", sentence: "這聲伊走袂去矣"},
+            {item: 35, page: 77, taiwanese: "分張", romanization: "pun-tiunn", chinese: "慷慨大方", sentence: "這个囡仔誠分張"},
+            {item: 36, page: 78, taiwanese: "這聲", romanization: "tsit-siann", chinese: "這下子/這一次/就在這時候", sentence: "這聲伊走袂去矣"},
             {item: 37, page: 78, taiwanese: "袂赴市", romanization: "bē-hù-tshī / buē-hù-tshī", chinese: "時間短暫，無法趕上或顧及", sentence: "天欲暗矣，無較緊咧，就袂赴市矣"}
         ];
 
@@ -1458,7 +1458,7 @@ html body .game-controls{display:flex;align-items:stretch;justify-content:space-
 </style>
 <script id="md-zh-js">
 (function(){
- var ZH={"這項物件做袂赴通賣，你若欲愛著注文": "這樣東西來不及做來賣，你如果要就要預訂", "阮規家伙仔攏足愛食磅米芳的": "我們全家都很愛吃爆米香", "伊走無去矣": "他跑掉了", "𪜶兩个好甲親像兄弟仔仝款": "他們兩個好得像兄弟一樣", "彼層代誌對伊來講袂輸桌頂拈柑咧": "那件事對他來說好比桌上拿橘子一樣容易", "毋管是啥人共你問，你攏袂使講": "不管是誰問你，你都不可以說", "逐家攏莫去": "大家都不要去", "炭空挖塗炭，著愛先用磅子磅": "礦坑挖煤炭，要先用炸藥炸", "這敢是你的？": "這是你的嗎？", "我有代誌想欲佮你參詳，䢢拄䢢去拄著你": "我有事想和你商量，剛好就碰到你", "伊拄走無偌久爾爾": "他剛走沒多久而已", "我規身軀干焦十箍爾爾": "我全身上下只有十塊錢而已", "這馬的人攏罕得寫批矣": "現在的人都很少寫信了", "恁欲去佗位？": "你們要去哪裡？", "阮叔仔咧做一寡小生理": "我叔叔在做一點小生意", "寄話會加，寄物會減": "託人傳話會加油添醋，託人帶東西會變少", "這兩个皮包仔看著仝款仔仝款": "這兩個皮包看起來一模一樣", "你今仔日欲出去𨑨迌乎？": "你今天要出去玩喔？", "你記持誠䆀，隨講隨袂記得": "你記性很差，說完就忘記", "阿明是彼間店的老主顧": "阿明是那間店的老主顧", "你講過的話，敢閣會記得？": "你說過的話，還記得嗎？", "火鍋湯燒燙燙，若欲啉著愛細膩": "火鍋湯很燙，如果要喝要小心", "阮兜門口有種一欉月來香，天一下暗就規厝間芳貢貢": "我家門口種了一棵夜來香，天一黑整間房子就香噴噴的", "你敢知影伊叫做啥物名？": "你知道他叫什麼名字嗎？", "你這陣有啥物拍算？": "你現在有什麼打算？", "下晡我欲招阿美仔去𨑨迌": "下午我要約阿美去玩", "一大捾的荔枝": "一大串的荔枝", "伊咧遏花，緊共喝予走": "他在摘花，快把他喝走", "上好是像你講的按呢": "最好是像你說的這樣", "包仔拄炊好的，猶燒唿唿": "包子剛蒸好的，還熱呼呼的", "欲落雨矣，咱緊來轉": "要下雨了，我們趕快回去", "伊對下港起來臺北食頭路": "他從南部上來臺北工作", "我予你一个面子，這件代誌就準拄煞": "我給你一個面子，這件事就算了", "阮欲走矣，你咧？": "我們要走了，你呢？", "這个囡仔誠分張": "這個孩子很大方，肯跟人分享", "這聲伊走袂去矣": "這下子他跑不掉了", "天欲暗矣，無較緊咧，就袂赴市矣": "天快黑了，不快一點的話，就來不及了"};
+ var ZH={"這項物件做袂赴通賣，你若欲愛著注文": "這樣東西來不及做來賣，你如果要就要預訂", "阮規家伙仔攏足愛食磅米芳的": "我們全家都很愛吃爆米香", "伊走無去矣": "他跑掉了", "𪜶兩个好甲親像兄弟仔仝款": "他們兩個好得像兄弟一樣", "彼層代誌對伊來講袂輸桌頂拈柑咧": "那件事對他來說好比桌上拿橘子一樣容易", "毋管是啥人共你問，你攏袂使講": "不管是誰問你，你都不可以說", "逐家攏莫去": "大家都不要去", "炭空挖塗炭，著愛先用磅子磅": "礦坑挖煤炭，要先用炸藥炸", "這敢是你的？": "這是你的嗎？", "有代誌想欲佮你參詳，䢢拄䢢去拄著你": "有事情想跟你商量，剛好就碰到你", "伊拄走無偌久爾爾": "他剛走沒多久而已", "我規身軀干焦十箍爾爾": "我全身上下只有十塊錢而已", "這馬的人攏罕得寫批矣": "現在的人都很少寫信了", "恁欲去佗位？": "你們要去哪裡？", "阮叔仔咧做一寡小生理": "我叔叔在做一點小生意", "寄話會加，寄物會減": "託人傳話會加油添醋，託人帶東西會變少", "這兩个皮包仔看著仝款仔仝款": "這兩個皮包看起來一模一樣", "你今仔日欲出去𨑨迌乎？": "你今天要出去玩喔？", "你記持誠䆀，隨講隨袂記得": "你記性很差，說完就忘記", "阿明是彼間店的老主顧": "阿明是那間店的老主顧", "你講過的話，敢閣會記得？": "你說過的話，還記得嗎？", "火鍋湯燒燙燙，若欲啉著愛細膩": "火鍋湯很燙，如果要喝要小心", "阮兜門口有種一欉月來香，天一下暗就規厝間芳貢貢": "我家門口種了一棵夜來香，天一黑整間房子就香噴噴的", "你敢知影伊叫做啥物名？": "你知道他叫什麼名字嗎？", "你這陣有啥物拍算？": "你現在有什麼打算？", "下晡我欲招阿美仔去𨑨迌": "下午我要約阿美去玩", "一大捾的荔枝": "一大串的荔枝", "伊咧遏花，緊共喝予走": "他在摘花，快把他喝走", "上好是像你講的按呢": "最好是像你說的這樣", "包仔拄炊好的，猶燒唿唿": "包子剛蒸好的，還熱呼呼的", "欲落雨矣，咱緊來轉": "要下雨了，我們趕快回去", "伊對下港起來臺北食頭路": "他從南部上來臺北工作", "我予你一个面子，這件代誌就準拄煞": "我給你一個面子，這件事就算了", "阮欲走矣，你咧？": "我們要走了，你呢？", "這个囡仔誠分張": "這個孩子很大方，肯跟人分享", "這聲伊走袂去矣": "這下子他跑不掉了", "天欲暗矣，無較緊咧，就袂赴市矣": "天快黑了，不快一點的話，就來不及了"};
  var d=document,qt=d.getElementById('questionText'),gs=d.getElementById('gameScreen');
  if(!qt||!gs)return;
  var row=d.createElement('div');row.id='md-zh-row';row.hidden=true;
