@@ -30,12 +30,28 @@
     [].forEach.call(st.querySelectorAll('tr.ga'),function(r){used+=r.offsetHeight;});
     var each=Math.max((H-used-2)/gb.length,10);
     gb.forEach(function(r){r.style.height=each+'px';});
+    // 表格框線會多出幾 px 壓到頁尾：量實際底邊，超出多少就從各列平均扣回
+    var wb=s.querySelector('.stwrap').getBoundingClientRect().bottom, tb=st.getBoundingClientRect().bottom;
+    if(tb>wb){ each=Math.max(each-(tb-wb+1)/gb.length,10); gb.forEach(function(r){r.style.height=each+'px';}); }
   }
   function over(s){
     var inn=s.querySelector('.in');
     if(inn.scrollHeight>inn.clientHeight+1) return true;
-    return [].some.call(inn.children,function(c){return c.offsetTop+c.offsetHeight>inn.clientHeight+1;});
+    if([].some.call(inn.children,function(c){return c.offsetTop+c.offsetHeight>inn.clientHeight+1;})) return true;
+    return hitFoot(s);
   }
+  // 2026-12-01：版權頁尾不可壓到內文。.vwrap／.stwrap 是固定高度的框，裡面的表格溢出框外時
+  // 框本身不算溢出（上面兩個檢查抓不到），所以逐一比對所有內文元素的底邊是否超過頁尾頂端。
+  function hitFoot(s){
+    var f=s.querySelector('.foot'); if(!f) return false;
+    var top=f.getBoundingClientRect().top+parseFloat(getComputedStyle(f).paddingTop||0)*0.5;
+    return [].some.call(s.querySelectorAll('.in *'),function(e){
+      if(e===f||f.contains(e)) return false;
+      var r=e.getBoundingClientRect();
+      return r.height>0&&r.width>0&&r.bottom>top+0.5;
+    });
+  }
+  window.HAK_HITFOOT=function(){return sheets.map(hitFoot);};
   // 整頁：內容太多就等比縮字，保證一節一張 A4
   function fit(s){
     var k=1; s.style.setProperty('--k','1');
