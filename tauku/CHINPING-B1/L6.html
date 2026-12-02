@@ -1528,8 +1528,9 @@ html body #g3 .md-quiz-link-hint{display:none}
 #tqr.inzh{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}
 #tqr.inzh button{width:34px;height:34px;border-radius:9px}
 #tqr.inzh .qi{width:18px;height:18px}
-.game-info>span:has(>#tqr.inzh){display:inline-flex;align-items:center;white-space:nowrap;column-gap:.3em}
-.game-info:has(>span>#tqr.inzh){align-items:center}
+/* v105：不用 :has()（舊 Safari 不支援），改由 JS 加 class */
+.tqr-zhspan{display:inline-flex!important;align-items:center;white-space:nowrap;column-gap:.3em}
+.tqr-zhrow{align-items:center!important}
 #tqr.pnow{float:right;margin:0 0 2px 8px;gap:6px}
 #tqr.pnow button{width:34px;height:34px}
 #tqr button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:40px;height:40px;margin:0;padding:0;background:#111;color:#FFD400;border:2px solid #FFD400;border-radius:10px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
@@ -1577,7 +1578,9 @@ var busy=false;
 function place(){busy=false;var s=spot(),ref=s[1];if(ref===g)ref=g.nextSibling;   /* 已在原位就不動：Safari／Firefox 的 insertBefore(g,g) 會真的拔掉重插，造成無限重插、點不到 */
   if(g.parentNode!==s[0]||(ref&&g.nextSibling!==ref)){s[0].insertBefore(g,ref||null);}if(g.className!==s[2])g.className=s[2];
   var hs=d.querySelectorAll('.tqr-host');for(var i=0;i<hs.length;i++)if(hs[i]!==s[0]||s[2]!=='mmhead')hs[i].classList.remove('tqr-host');
-  if(s[2]==='mmhead'&&!s[0].classList.contains('tqr-host'))s[0].classList.add('tqr-host');}
+  if(s[2]==='mmhead'&&!s[0].classList.contains('tqr-host'))s[0].classList.add('tqr-host');
+  var zs=d.querySelectorAll('.tqr-zhspan,.tqr-zhrow');for(i=0;i<zs.length;i++)if(s[2]!=='inzh'||(zs[i]!==s[0]&&zs[i]!==s[0].parentNode)){zs[i].classList.remove('tqr-zhspan');zs[i].classList.remove('tqr-zhrow');}
+  if(s[2]==='inzh'){if(!s[0].classList.contains('tqr-zhspan'))s[0].classList.add('tqr-zhspan');if(!s[0].parentNode.classList.contains('tqr-zhrow'))s[0].parentNode.classList.add('tqr-zhrow');}}
 function sched(){if(busy)return;busy=true;requestAnimationFrame(place);}
 function mine(m){var a=m.addedNodes,r=m.removedNodes,k;for(k=0;k<a.length;k++)if(a[k]===g)return true;for(k=0;k<r.length;k++)if(r[k]===g)return true;return false;}
 new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t!==g&&!g.contains(t)&&t!==f&&!f.contains(t)&&!mine(ms[i])){sched();return;}}})
