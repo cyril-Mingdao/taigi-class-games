@@ -2136,9 +2136,10 @@ html body #g3 .md-quiz-link-hint{display:none}
 #tqr.incnt{margin-left:auto;gap:6px}
 #tqr.incnt button{width:34px;height:34px;border-radius:9px}
 #tqr.incnt .qi{width:18px;height:18px}
-#tqr.inzh{gap:6px}
+#tqr.inzh{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}
 #tqr.inzh button{width:34px;height:34px;border-radius:9px}
 #tqr.inzh .qi{width:18px;height:18px}
+.game-info>span:has(>#tqr.inzh){display:inline-flex;align-items:center;white-space:nowrap;column-gap:.3em}
 #tqr.pnow{float:right;margin:0 0 2px 8px;gap:6px}
 #tqr.pnow button{width:34px;height:34px}
 #tqr button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:40px;height:40px;margin:0;padding:0;background:#111;color:#FFD400;border:2px solid #FFD400;border-radius:10px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
@@ -2179,7 +2180,7 @@ function spot(){var h=d.querySelector('#player-bar .player-controls');   /* 點�
   if(h){var pi=d.querySelector('#player-bar .player-info');if(innerWidth<=480&&pi)return [pi,pi.firstChild,'pnow'];return [h,h.firstChild,'inbar'];}
   h=d.querySelector('#g3 .g3-head');if(shown(h)){var bk=h.querySelector('.g3-book');return [h,bk?bk.nextSibling:null,'inhead'];}   /* 入口頁：冊別標籤右邊（老師 12-02 指定對調） */
   h=d.querySelector('.container > .header');if(shown(h))return [h,null,'mmhead'];   /* 心智圖：入口與作答畫面都在頂欄，和標題同一列靠右 */
-  h=d.querySelector('.game-header');if(shown(h)&&h.querySelector('#questionCounter')){var qc=d.getElementById('questionCounter').parentNode;if(getComputedStyle(h).flexDirection==='column'){var zr=d.getElementById('md-zh-row');if(shown(zr))return [zr,null,'inzh'];if(qc)return [qc,null,'incnt'];}return [h,null,'inrow'];}   /* 手機（頂列直排）：v102 放「華語翻譯」鈕右側（老師 12-03 指定）；該題沒有翻譯鈕時才放「1/11」那列最右邊 */   /* 選詞塌空作答畫面：頂列（進度條＋題數）最右邊 */
+  h=d.querySelector('.game-header');if(shown(h)&&h.querySelector('#questionCounter')){var qc=d.getElementById('questionCounter').parentNode;if(getComputedStyle(h).flexDirection==='column'){var zh=d.getElementById('chineseTranslation');if(zh&&zh.parentNode)return [zh.parentNode,null,'inzh'];if(qc)return [qc,null,'incnt'];}return [h,null,'inrow'];}   /* 手機（頂列直排）：v103 放頂列「華語：○○」右邊（老師 12-03 指定） */   /* 選詞塌空作答畫面：頂列（進度條＋題數）最右邊 */
   h=d.querySelector('#game-screen .footer-right');if(shown(h))return [h,h.firstChild,'inbar'];   /* 形音義作答畫面：右上角有「變調」框 → 放底列「上一題」左邊 */
   return [d.body,null,'float'];}
 var busy=false;
