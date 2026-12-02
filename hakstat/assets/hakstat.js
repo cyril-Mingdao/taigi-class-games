@@ -108,4 +108,24 @@
     d.addEventListener('keydown',function(e){ if(e.key==='Escape') qrClose(); });
     d.addEventListener('fullscreenchange',function(){ if(!d.fullscreenElement&&qfs){ qfs=false; qf.hidden=true; } });
   }
+
+  // 全螢幕切換鈕（2026-12-02）：同一顆鈕 全螢幕 ⇄ 解除全螢幕；不支援的瀏覽器（iPhone Safari）藏起來
+  var fb=d.getElementById('fsb');
+  if(fb){
+    var de=d.documentElement,
+        canFs=!!(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&!!(de.requestFullscreen||de.webkitRequestFullscreen);
+    if(!canFs){ fb.hidden=true; }
+    else{
+      var fsEl=function(){ return d.fullscreenElement||d.webkitFullscreenElement; };
+      var fsSync=function(){ var on=!!fsEl(), t=on?'解除全螢幕':'全螢幕';
+        fb.classList.toggle('on',on); fb.setAttribute('aria-pressed',on?'true':'false');
+        fb.title=t; fb.setAttribute('aria-label',t); fb.querySelector('.fs-t').textContent=t; };
+      fb.addEventListener('click',function(){
+        if(fsEl()){ (d.exitFullscreen||d.webkitExitFullscreen).call(d); }
+        else{ var r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de); if(r&&r.catch) r.catch(function(){}); }
+      });
+      d.addEventListener('fullscreenchange',fsSync); d.addEventListener('webkitfullscreenchange',fsSync);
+      fsSync();
+    }
+  }
 })();

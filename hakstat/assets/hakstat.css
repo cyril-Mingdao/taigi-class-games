@@ -165,7 +165,10 @@ sup.mk{color:var(--red);font-weight:700;font-size:.62em;line-height:0;vertical-a
 .qrb .qi{width:1.15em;height:1.15em;margin:-2px 0;color:var(--yellow);flex:none}
 .qrb:hover,.qrb:focus-visible{background:var(--yellow);color:var(--black);outline:none}
 .qrb:hover .qi,.qrb:focus-visible .qi{color:var(--black)}
-@media (max-width:560px){.qrb span{display:none}.qrb{padding:10px 10px}}
+.fsb .fs-off,.fsb.on .fs-on{display:none}.fsb.on .fs-off{display:inline}
+.fsb[hidden]{display:none}
+@media (max-width:560px){.qrb span{display:none}.qrb{padding:10px 10px}
+  .bar{flex-wrap:wrap;row-gap:8px}.bar .bt{flex-basis:100%}.bar .fsb{margin-left:auto}}
 .qrfull{position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;background:var(--white);color:var(--black);cursor:pointer;padding:2vh 3vw}
 .qrfull[hidden]{display:none}
 /* 2026-12-02 移除 QR 上方課名標題（課名改疊在 QR 中央），空間讓給 QR */
