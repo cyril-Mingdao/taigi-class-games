@@ -1359,6 +1359,13 @@ html body #g3 .md-quiz-link-hint{display:none}
 #tqr.float{position:fixed;top:10px;right:10px;z-index:2147483000}
 #g3 .g3-head > .g3-book{margin-left:auto}
 #tqr.inhead{margin:0}
+/* v100：頁籤＋冊別＋兩顆鈕一律同一列（老師 12-02 手機實測）。舊浮動全螢幕鈕已藏，頂欄右側不必再預留 70px；
+   太窄時冊別標籤可縮（…省略），按鈕不換行 */
+#g3 .g3-head{padding-right:clamp(16px,2.4vw,32px)!important}
+#g3 .g3-head > .g3-book{white-space:nowrap}
+#g3 .g3-head > .g3-tag{white-space:nowrap}
+@media (max-width:480px){#g3 .g3-head > .g3-book{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}#g3 .g3-head{column-gap:8px!important}#tqr.inhead{gap:6px}#tqr.inhead button{width:34px;height:34px;border-radius:9px}#tqr.inhead .qi{width:18px;height:18px}}
+@media (max-width:360px){#g3 .g3-head{column-gap:6px!important;padding-left:10px!important;padding-right:10px!important}#g3 .g3-head > .g3-tag{font-size:12px!important;letter-spacing:.02em!important;padding:.3em .7em!important}#g3 .g3-head > .g3-book{font-size:11px!important;padding:.25em .6em!important}#tqr.inhead{gap:4px}#tqr.inhead button{width:30px;height:30px}#tqr.inhead .qi{width:16px;height:16px}}
 .tqr-host{position:relative!important;padding-right:112px!important}
 #tqr.mmhead{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:5}
 #tqr.inbar{margin-right:4px}
