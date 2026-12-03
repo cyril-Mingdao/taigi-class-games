@@ -1593,5 +1593,61 @@ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].targe
 addEventListener('resize',sched);place();
 })();</script>
 <!--/GAMEQR-->
+<!-- md-zhmode：入口頁華語翻譯公布方式（手動／即時／3秒／5秒） © 2026 詹宗龍（臺中明道中學） -->
+<style id="md-zhmode-css">
+html body #g3 .g3-grp.g3-zh{grid-template-columns:repeat(4,1fr)!important;max-height:clamp(52px,18vh,150px)}
+html body #g3 .g3-grp.g3-zh>*{justify-content:center;padding:0 clamp(6px,.8vw,14px);font-size:clamp(14px,min(1.7vw,3.8vh),34px);white-space:nowrap}
+#g3 .g3-zh .g3-ico{font-size:.8em}
+#md-zh-btn .md-zh-cd{display:inline-block;margin-left:.4em;min-width:1.4em;padding:0 .3em;border-radius:999px;background:#FFD400;color:#111111}
+@media (orientation:portrait){
+ html body #g3 .g3-grp.g3-zh{grid-template-columns:repeat(2,1fr)!important;max-height:none}
+ html body #g3 .g3-grp.g3-zh>*{min-height:clamp(52px,8vh,80px);font-size:clamp(16px,4.6vw,28px)}
+}
+@media (orientation:landscape) and (max-height:520px){
+ html body #g3 .g3-grp.g3-zh{max-height:none}
+}
+</style>
+<script id="md-zhmode-js">
+(function(){
+ var d=document,g=d.getElementById('g3'),btn=d.getElementById('md-zh-btn'),txt=d.getElementById('md-zh-text');
+ if(!g||!btn||!txt)return;
+ var main=g.querySelector('.g3-main'),side=g.querySelector('.g3-side');if(!main||!side)return;
+ var K='md-zh-mode',OPT=[['manual','手動','手','按鈕才公布'],['now','即時','即','出題就公布'],['3','3 秒','3','3 秒後公布'],['5','5 秒','5','5 秒後公布']];
+ var mode='manual';try{var s=localStorage.getItem(K);if(s&&OPT.some(function(o){return o[0]===s;}))mode=s;}catch(_){}
+ /* 入口頁：第 3 步「華語翻譯」 */
+ var n=main.querySelectorAll('.g3-step').length+1;
+ var st=d.createElement('div');st.className='g3-step';st.innerHTML='<div class="g3-h"><b>'+n+'</b>華語翻譯</div>';
+ var grp=d.createElement('div');grp.className='g3-grp g3-zh';
+ OPT.forEach(function(o){var b=d.createElement('button');b.type='button';b.setAttribute('data-zh',o[0]);b.setAttribute('data-g3',o[1]);
+  b.innerHTML='<span class="g3-ico">'+o[2]+'</span><span class="g3-txt">'+o[1]+'<small>'+o[3]+'</small></span>';
+  b.addEventListener('click',function(){mode=o[0];try{localStorage.setItem(K,mode);}catch(_){}mark();});grp.appendChild(b);});
+ st.appendChild(grp);main.appendChild(st);
+ var sh=side.querySelector('.g3-h b');if(sh)sh.textContent=n+1;
+ var sum=side.querySelector('.g3-sum'),row=d.createElement('div');row.innerHTML='<span>翻譯</span><strong class="g3-sz"></strong>';if(sum)sum.appendChild(row);
+ function mark(){[].slice.call(grp.children).forEach(function(b){b.classList.toggle('selected',b.getAttribute('data-zh')===mode);});
+  var z=row.querySelector('.g3-sz');if(z)z.textContent=OPT.filter(function(o){return o[0]===mode;})[0][1]+(mode==='manual'?'':'公布');}
+ mark();
+ /* 文字放不下就縮字級 */
+ function fit(){if(!d.body.classList.contains('g3-menu'))return;[].slice.call(grp.children).forEach(function(b){var t=b.querySelector('.g3-txt');b.style.fontSize='';
+  var fs=parseFloat(getComputedStyle(b).fontSize),i=0;while(t&&t.scrollWidth>t.clientWidth+1&&i<40&&fs>9){fs*=0.95;b.style.fontSize=fs+'px';i++;}});}
+ window.addEventListener('resize',function(){requestAnimationFrame(fit);});
+ if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(fit);}).observe(grp);
+ if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);
+ /* 遊戲中：依公布方式自動顯示翻譯（倒數期間仍可按鈕提前公布） */
+ var timer=null,cd=null,LAB='華語翻譯';
+ function stop(){clearInterval(timer);timer=null;if(cd){cd.remove();cd=null;}}
+ function reveal(){stop();if(!btn.hidden)btn.click();}
+ btn.addEventListener('click',stop);
+ function go(){stop();var row=d.getElementById('md-zh-row');if(!row||row.hidden||!txt.textContent)return;
+  if(mode==='now'){reveal();return;}
+  var sec=+mode;if(!sec)return;
+  cd=d.createElement('span');cd.className='md-zh-cd';cd.textContent=sec;btn.appendChild(cd);
+  timer=setInterval(function(){sec--;if(sec<=0)reveal();else if(cd)cd.textContent=sec;},1000);}
+ if(typeof window.loadQuestion==='function'){var o=window.loadQuestion;window.loadQuestion=function(){var r=o.apply(this,arguments);go();return r;};}
+ var gs=d.getElementById('gameScreen');
+ if(gs)new MutationObserver(function(){if(gs.classList.contains('hidden'))stop();}).observe(gs,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+<!-- /md-zhmode -->
 </body>
 </html>
