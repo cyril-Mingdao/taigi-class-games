@@ -1545,14 +1545,16 @@ html body .game-controls{display:flex;align-items:stretch;justify-content:space-
 })();
 </script>
 <!-- /md-zh -->
-<!-- md-zhmode：入口頁華語翻譯公布方式（手動／即時／3秒／5秒） © 2026 詹宗龍（臺中明道中學） -->
+<!-- md-zhmode：入口頁華語翻譯公布方式（手動／即時／3秒／5秒／10秒） © 2026 詹宗龍（臺中明道中學） -->
 <style id="md-zhmode-css">
-html body #g3 .g3-grp.g3-zh{grid-template-columns:repeat(4,1fr)!important;max-height:clamp(52px,18vh,150px)}
+html body #g3 .g3-grp.g3-zh{grid-template-columns:repeat(5,1fr)!important;max-height:clamp(52px,18vh,150px)}
 html body #g3 .g3-grp.g3-zh>*{justify-content:center;padding:0 clamp(6px,.8vw,14px);font-size:clamp(14px,min(1.7vw,3.8vh),34px);white-space:nowrap}
 #g3 .g3-zh .g3-ico{font-size:.8em}
 #md-zh-btn .md-zh-cd{display:inline-block;margin-left:.4em;min-width:1.4em;padding:0 .3em;border-radius:999px;background:#FFD400;color:#111111}
 @media (orientation:portrait){
- html body #g3 .g3-grp.g3-zh{grid-template-columns:repeat(2,1fr)!important;max-height:none}
+ html body #g3 .g3-grp.g3-zh{grid-template-columns:repeat(6,1fr)!important;max-height:none}
+ html body #g3 .g3-grp.g3-zh>*{grid-column:span 2}
+ html body #g3 .g3-grp.g3-zh>:nth-child(-n+2){grid-column:span 3}
  html body #g3 .g3-grp.g3-zh>*{min-height:clamp(52px,8vh,80px);font-size:clamp(16px,4.6vw,28px)}
 }
 @media (orientation:landscape) and (max-height:520px){
@@ -1564,7 +1566,7 @@ html body #g3 .g3-grp.g3-zh>*{justify-content:center;padding:0 clamp(6px,.8vw,14
  var d=document,g=d.getElementById('g3'),btn=d.getElementById('md-zh-btn'),txt=d.getElementById('md-zh-text');
  if(!g||!btn||!txt)return;
  var main=g.querySelector('.g3-main'),side=g.querySelector('.g3-side');if(!main||!side)return;
- var K='md-zh-mode',OPT=[['manual','手動','手','按鈕才公布'],['now','即時','即','出題就公布'],['3','3 秒','3','3 秒後公布'],['5','5 秒','5','5 秒後公布']];
+ var K='md-zh-mode',OPT=[['manual','手動','手','按鈕才公布'],['now','即時','即','出題就公布'],['3','3 秒','3','3 秒後公布'],['5','5 秒','5','5 秒後公布'],['10','10 秒','10','10 秒後公布']];
  var mode='manual';try{var s=localStorage.getItem(K);if(s&&OPT.some(function(o){return o[0]===s;}))mode=s;}catch(_){}
  /* 入口頁：第 3 步「華語翻譯」 */
  var n=main.querySelectorAll('.g3-step').length+1;
