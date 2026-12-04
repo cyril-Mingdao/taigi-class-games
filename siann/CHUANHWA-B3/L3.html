@@ -29,9 +29,8 @@
             margin: 0;
             padding: 0;
             font-family: tauhu-oo, sans-serif;
-            background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 14%, #45b7d1 28%, #96ceb4 42%, #feca57 56%, #fd79a8 70%, #a29bfe 84%, #00b894 100%);
-            background-size: 600% 600%;
-            animation: gradientShift 20s ease infinite;
+            background: #111111;
+background-size: 600% 600%;
             height: 100%;
             overflow: hidden;
             user-select: none;
@@ -40,11 +39,7 @@
             -ms-user-select: none;
         }
 
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+        
 
         html {
             height: 100%;
@@ -70,7 +65,6 @@
             text-align: center;
             max-width: 600px;
             width: 100%;
-            backdrop-filter: blur(10px);
             border: 2px solid rgba(255, 255, 255, 0.3);
             margin: auto;
         }
@@ -249,7 +243,6 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
-            backdrop-filter: blur(10px);
             border: 2px solid rgba(255, 255, 255, 0.3);
             height: calc(100vh - 30px);height:calc(100dvh - 30px);
             overflow-y: auto;
@@ -264,7 +257,6 @@
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
             display: flex;
             flex-direction: column;
-            backdrop-filter: blur(10px);
             border: 2px solid rgba(255, 255, 255, 0.3);
             height: calc(100vh - 30px);height:calc(100dvh - 30px);
             overflow-y: auto;
@@ -1186,6 +1178,7 @@ html body .menu-container{box-sizing:border-box;min-height:0;height:100vh;height
  html body .options-grid{grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
 }
 </style>
+<style id="md-noflicker">/* 移除背景漸層動畫與模糊層，避免閃爍 © 2026 詹宗龍（臺中明道中學） */html body{animation:none!important;background-image:none!important}html body *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
 </head>
  <body oncontextmenu="return false;"><div class="menu-container" id="menuContainer">
    <div class="menu-card">

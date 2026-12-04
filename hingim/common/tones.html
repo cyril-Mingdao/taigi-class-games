@@ -39,8 +39,8 @@
         padding: 0;
         width: 100vw;
         height: 100vh;height:100dvh;
-        background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
-        display: flex;
+        background: #111111;
+display: flex;
         justify-content: center;
         align-items: center;
         font-family: var(--font-family);
@@ -181,7 +181,6 @@
         z-index: 1000;
         justify-content: center;
         align-items: center;
-        backdrop-filter: blur(4px);
     }
 
     .modal-content {
@@ -360,6 +359,7 @@
 /* 底部工具列與右下角出版社標示錯開（md-fit 的 html body #game-screen 媒體規則優先） */
 body #game-screen{padding-bottom:22px}
 </style>
+<style id="md-noflicker">/* 移除背景漸層動畫與模糊層，避免閃爍 © 2026 詹宗龍（臺中明道中學） */html body{animation:none!important;background-image:none!important}html body *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
 </head>
 <body oncontextmenu="return false;">
 

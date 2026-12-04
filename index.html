@@ -151,6 +151,7 @@ footer .links a:hover{color:var(--yellow);border-bottom-color:var(--yellow)}
 @media (max-width:420px){ .pubs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))} .pb{flex-direction:column;gap:.1rem;padding:.3rem .1rem;border-radius:12px} .pb b{font-size:.8rem} .ic{width:1.6rem;height:1.6rem;font-size:.85rem} }
 @media print{ .bar,#totop,.cp,.ga .btn:not(.pri){display:none!important} body{background:#fff;color:#000} }
 </style>
+<style id="md-noflicker">/* 移除背景漸層動畫與模糊層，避免閃爍 © 2026 詹宗龍（臺中明道中學） */html body{animation:none!important;background-image:none!important}html body *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
 </head>
 <body>
 <div class="wrap">
