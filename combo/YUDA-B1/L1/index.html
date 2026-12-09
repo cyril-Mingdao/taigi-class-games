@@ -18,7 +18,7 @@
 <meta name="copyright" content="© 2026 詹宗龍（臺中明道中學）。保留一切權利。">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI 驅動的台語新課堂</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23FFD400%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2250%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111111%22%20font-family%3D%22Microsoft%20JhengHei%2CPingFang%20TC%2CNoto%20Sans%20TC%2Csans-serif%22%3E%E8%82%B2%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23111111%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20font-size%3D%2236%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFD400%22%20font-family%3D%22Arial%20Black%2CArial%2CHelvetica%2Csans-serif%22%20letter-spacing%3D%22-1%22%3EAI%3C/text%3E%3C/svg%3E">
 <link href="fonts/tauhu.css" rel="stylesheet">
 <link rel="preload" href="fonts/tauhu-oo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -28,13 +28,13 @@ html,body{margin:0;height:100%;background:var(--k);color:var(--w);font-family:ta
 body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none}
 header{display:flex;align-items:center;gap:12px;padding:6px clamp(12px,1.6vw,28px);background:var(--k);border-bottom:3px solid var(--y);flex:none}
 header h1{margin:0;font-size:clamp(18px,2.4vw,28px);color:var(--y);white-space:nowrap;line-height:1.2}
-header p{margin:0;font-size:clamp(12px,1.3vw,15px);color:#ddd;white-space:nowrap}
+header p{margin:0;font-size:clamp(13px,1.5vw,20px);color:#ddd;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 /* 五關步驟列 */
 #steps{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:6px;padding:6px clamp(8px,1.4vw,24px);background:var(--g1);flex:none}
-#steps button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;min-width:0;padding:6px 10px;border-radius:10px;background:var(--k);color:var(--w);border:2px solid #444;-webkit-tap-highlight-color:transparent}
+#steps button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:clamp(4px,.4vw,8px);min-width:0;padding:6px clamp(4px,.5vw,10px);border-radius:10px;background:var(--k);color:var(--w);border:2px solid #444;-webkit-tap-highlight-color:transparent}
 #steps button b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:#333;color:var(--y);font-size:clamp(12px,1.3vw,16px)}
 #steps button span{display:flex;flex-direction:column;min-width:0;line-height:1.2}
-#steps button strong{font-size:clamp(13px,1.35vw,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#steps button strong{font-size:clamp(11px,1.05vw,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #steps button small{font-size:clamp(11px,1vw,13px);color:#bbb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #steps button:hover{border-color:var(--y)}
 #steps button.on{background:var(--y);color:var(--k);border-color:var(--y)}
@@ -43,25 +43,21 @@ header p{margin:0;font-size:clamp(12px,1.3vw,15px);color:#ddd;white-space:nowrap
 #steps button.ok b{background:#2e7d32;color:#fff}
 #steps button.on.ok b{background:var(--k);color:var(--y)}
 /* 本關標題（保留在頁面上） */
-#stagebar{display:flex;align-items:center;gap:clamp(8px,1.5vw,20px);padding:6px clamp(12px,1.6vw,28px);background:var(--w);color:var(--k);flex:none}
-#stagebar .no{flex:none;font-weight:700;font-size:clamp(13px,1.4vw,18px);background:var(--k);color:var(--y);border-radius:8px;padding:.25em .6em;white-space:nowrap}
-#stagebar .tt{min-width:0;display:flex;align-items:baseline;gap:.6em;flex-wrap:wrap}
-#stagebar h2{margin:0;font-size:clamp(22px,3.2vw,40px);line-height:1.15;white-space:nowrap;letter-spacing:.06em}
-#stagebar h2 em{font-style:normal;background:var(--y);padding:0 .15em;border-radius:4px}
-#stagebar .gm{font-size:clamp(14px,1.7vw,22px);font-weight:700;white-space:nowrap}
-#stagebar .nt{font-size:clamp(12px,1.2vw,15px);color:#555;white-space:nowrap}
-#stagebar .nav{margin-left:auto;display:flex;gap:8px;flex:none}
-#stagebar .nav button{white-space:nowrap;font:inherit;font-weight:700;font-size:clamp(14px,1.5vw,19px);padding:.45em 1em;border-radius:10px;border:2px solid var(--k);cursor:pointer;background:var(--w);color:var(--k)}
-#stagebar .nav button.nx{background:var(--k);color:var(--y)}
-#stagebar .nav button.nx.pulse{animation:pulse 1.2s ease-in-out infinite}
+/* 左右浮動箭頭（取代上一頁／下一頁） */
+.arw{position:fixed;top:50%;transform:translateY(-50%);z-index:40;width:clamp(40px,4vw,64px);height:clamp(64px,10vh,120px);display:flex;align-items:center;justify-content:center;
+ font:900 clamp(30px,3.4vw,56px)/1 "Microsoft JhengHei","PingFang TC",sans-serif;color:var(--y);background:rgba(17,17,17,.38);border:2px solid rgba(255,212,0,.45);
+ border-radius:14px;cursor:pointer;padding:0;opacity:.55;transition:opacity .2s,background .2s;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(2px)}
+.arw:hover,.arw:focus-visible{opacity:1;background:rgba(17,17,17,.75);outline:none}
+.arw.l{left:6px}.arw.r{right:6px}
+.arw:disabled{opacity:0;pointer-events:none}
+.arw.r.pulse{opacity:.9;animation:pulse 1.2s ease-in-out infinite}
+header p b{color:var(--y);font-weight:700}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,212,0,.9)}50%{box-shadow:0 0 0 6px rgba(255,212,0,.9)}}
-#stagebar .nav button:disabled{opacity:.35;cursor:default}
 /* 遊戲框 */
 #stage{position:relative;flex:1 1 auto;min-height:0;background:var(--w)}
 #stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--w)}
 #stage iframe[hidden],#stage .pg[hidden]{display:none!important}
 #stage .pg{position:absolute;inset:0;overflow:hidden}
-body.is-cover #stagebar{display:none}
 /* 封面：AI 感（神經網路粒子＋掃描光＋提示詞打字） */
 #pg-cover{background:radial-gradient(ellipse at 50% 38%,#2b2500 0%,#151300 38%,#0a0a0a 72%);color:var(--w);display:flex;align-items:center;justify-content:center;text-align:center}
 #pg-cover canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -83,6 +79,18 @@ body.is-cover #stagebar{display:none}
 #pg-cover .prompt .cur{display:inline-block;width:.55em;height:1.05em;vertical-align:-.15em;background:var(--y);margin-left:2px;animation:blink 1s steps(1) infinite}
 #pg-cover .go{display:block;margin:1.4em auto 0;font:inherit;font-weight:700;font-size:clamp(16px,2vw,24px);color:var(--k);background:var(--y);border:0;border-radius:999px;padding:.55em 1.8em;cursor:pointer;white-space:nowrap;box-shadow:0 0 0 0 rgba(255,212,0,.6);animation:pulse 1.6s ease-in-out infinite}
 /* 連結頁（線頂答題） */
+/* 數位影響力（造訪次數自動讀 stats/visits.json） */
+#pg-visits{background:#000;color:var(--w);display:flex;align-items:center;justify-content:center;text-align:center}
+#pg-visits h3{margin:0;font-size:clamp(22px,min(4vw,7vh),64px);color:#f3ead3;letter-spacing:.04em;white-space:nowrap}
+#pg-visits .num{font-family:"Arial Black","Segoe UI Black",Arial,sans-serif;font-weight:900;font-size:clamp(64px,min(19vw,30vh),300px);line-height:1.05;margin:.08em 0 .06em;
+ background:linear-gradient(180deg,#FFD866 0%,#FFF1C9 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(255,200,0,.6);white-space:nowrap;font-variant-numeric:tabular-nums}
+#pg-visits .dt{font-size:clamp(15px,min(2.2vw,3.6vh),34px);color:#fff;white-space:nowrap}
+#pg-visits .lb{font-size:clamp(24px,min(4.6vw,8vh),70px);font-weight:900;margin:.35em 0 .7em;white-space:nowrap}
+#pg-visits .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,70px);text-align:left;font-size:clamp(14px,min(2.1vw,3.6vh),32px);line-height:1.45;max-width:1500px;margin:0 auto}
+#pg-visits .two b{color:var(--y);font-weight:700}
+@media (max-width:640px){#pg-visits .two{grid-template-columns:1fr}}
+/* 自動縮放，內容一律留在可顯示範圍內 */
+#stage .pg>.fit{transform-origin:center center}
 #pg-buzzer{background:var(--k);color:var(--w);display:flex;align-items:center;justify-content:center;padding:3vh 4vw}
 #pg-buzzer .card{width:min(920px,100%);background:var(--g1);border:3px solid var(--y);border-radius:22px;padding:clamp(20px,4vh,48px) clamp(20px,4vw,56px);display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,40px);align-items:center}
 #pg-buzzer svg{width:clamp(90px,14vw,180px);height:auto}
@@ -101,7 +109,6 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
  #steps button small{display:none}
 }
 @media (max-width:900px){
- #stagebar .nt{display:none}
 }
 @media (max-width:1100px){
  #steps button span{display:none}
@@ -109,19 +116,13 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
 }
 @media (max-width:640px){
  #pg-cover .prompt{display:block;max-width:92vw;overflow:hidden;text-overflow:ellipsis;font-size:min(13px,3.4vw)}
- header p{display:none}
+ header p{display:block}
  #steps{gap:4px;padding:4px 6px}
  #steps button{flex-direction:column;gap:2px;padding:4px 2px;text-align:center;justify-content:center}
  #steps button span{align-items:center}
  #steps button strong{font-size:min(12px,3.2vw)}
- #stagebar{flex-wrap:wrap;row-gap:4px;padding:4px 8px}
- #stagebar .nav{margin-left:auto}
- #stagebar .nav button{padding:.35em .7em;font-size:min(14px,3.8vw)}
- #stagebar .gm{font-size:min(14px,3.6vw)}
- #stagebar h2{font-size:min(24px,6.4vw)}
 }
 @media (max-width:380px){
- #stagebar .no{display:none}
 }
 </style>
 <style>/*TBTNS*/
@@ -144,18 +145,14 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
 /*/TBTNS*/</style>
 </head>
 <body>
-<header><h1>AI 驅動的台語新課堂</h1><p>育達全1冊 第1課〈美食外送〉課堂示範<!--TBTNS--><div class="tbtns"><button type="button" id="tqrh" title="宗龍的台語課網站" aria-label="宗龍的台語課網站" onclick="window.open('https://sites.google.com/ms.mingdao.edu.tw/tsiam','_blank','noopener')"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></button><button type="button" id="tqrf" title="全螢幕" aria-label="全螢幕"><svg class="qi en" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h7v2.5H5.5V10H3zm11 0h7v7h-2.5V5.5H14zM3 14h2.5v4.5H10V21H3zm15.5 0H21v7h-7v-2.5h4.5z"/></svg><svg class="qi ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 3H10v7H3V7.5h4.5zM14 3h2.5v4.5H21V10h-7zM3 14h7v7H7.5v-4.5H3zm11 0h7v2.5h-4.5V21H14z"/></svg></button><button type="button" id="tqrb" title="全螢幕顯示本網頁 QR code" aria-label="全螢幕顯示本網頁 QR code"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm3-3h2v3h-2zm-6 6h3v2h-3zm5 0h3v2h-3z"/></svg></button></div><!--/TBTNS-->
+<header><h1>AI 驅動的台語新課堂</h1><p id="hp">育達全1冊 第1課〈美食外送〉課堂示範<!--TBTNS--><div class="tbtns"><button type="button" id="tqrh" title="宗龍的台語課網站" aria-label="宗龍的台語課網站" onclick="window.open('https://sites.google.com/ms.mingdao.edu.tw/tsiam','_blank','noopener')"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></button><button type="button" id="tqrf" title="全螢幕" aria-label="全螢幕"><svg class="qi en" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h7v2.5H5.5V10H3zm11 0h7v7h-2.5V5.5H14zM3 14h2.5v4.5H10V21H3zm15.5 0H21v7h-7v-2.5h4.5z"/></svg><svg class="qi ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 3H10v7H3V7.5h4.5zM14 3h2.5v4.5H21V10h-7zM3 14h7v7H7.5v-4.5H3zm11 0h7v2.5h-4.5V21H14z"/></svg></button><button type="button" id="tqrb" title="全螢幕顯示本網頁 QR code" aria-label="全螢幕顯示本網頁 QR code"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm3-3h2v3h-2zm-6 6h3v2h-3zm5 0h3v2h-3z"/></svg></button></div><!--/TBTNS-->
 </p></header>
 <nav id="steps" aria-label="頁次"></nav>
-<section id="stagebar">
- <span class="no" id="sNo">1 / 9</span>
- <div class="tt"><h2 id="sTag">文中教句</h2><span class="gm" id="sGame">心智圖配對</span><span class="nt" id="sNote"></span></div>
- <div class="nav"><button type="button" id="prev">◀ 上一頁</button><button type="button" id="next" class="nx">下一頁 ▶</button></div>
-</section>
+<button type="button" class="arw l" id="prev" aria-label="上一頁" title="上一頁（PageUp）">〈</button><button type="button" class="arw r" id="next" aria-label="下一頁" title="下一頁（PageDown）">〉</button>
 <main id="stage">
  <section class="pg" id="pg-cover" hidden>
   <canvas id="net" aria-hidden="true"></canvas><div class="grid"></div><div class="scan"></div>
-  <div class="in">
+  <div class="in fit">
    <span class="badge"><i></i>AI × 台語教學</span>
    <h1><span class="ai">AI</span> 驅動的<span class="br">台語新課堂</span></h1>
    <div class="line"></div>
@@ -164,8 +161,17 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
    <button type="button" class="go" id="coverGo">開始 ▶</button>
   </div>
  </section>
+ <section class="pg" id="pg-visits" hidden>
+  <div class="fit">
+   <h3>突破教室藩籬的數位影響力</h3>
+   <div class="num" id="vNum">393377</div>
+   <div class="dt">截至<span id="vDate">115.12.09</span></div>
+   <div class="lb">平台造訪次數</div>
+   <div class="two"><p><b>第一線教學現場受惠</b>：〈宗龍的台語課〉成為全國台語教學師生共創的數位樞紐。</p><p><b>高度活躍證明</b>：線上平台成為一個持續在教學現場實踐與驗證的成熟生態系。</p></div>
+  </div>
+ </section>
  <section class="pg" id="pg-buzzer" hidden>
-  <div class="card">
+  <div class="card fit">
    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#111" stroke="#FFD400" stroke-width="5"/><path d="M66 18 34 66h22l-6 36 36-52H64z" fill="#FFD400"/></svg>
    <div>
     <h3>線頂答題</h3>
@@ -182,14 +188,14 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
 <script>
 /* 複合式遊戲外框 © 2026 詹宗龍（臺中明道中學） */
 (function(){
-var S=[{"kind": "cover", "el": "pg-cover", "tag": "封面", "game": "AI 驅動的台語新課堂", "note": ""}, {"kind": "image", "src": "img/award.webp", "tag": "AI 創課師", "game": "第二組 誠致程有威先生教育科技獎 佳作", "note": "親子天下「我是 AI 創課師」"}, {"kind": "image", "src": "img/visits.webp", "tag": "數位影響力", "game": "平台造訪次數 393377", "note": "截至 115.12.09"}, {"kind": "link", "el": "pg-buzzer", "tag": "線頂答題", "game": "課堂即時答題", "note": "按鈕另開新分頁"}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/taigi-class-games/hakstat/YUDA-B1/L1.html", "tag": "學思達講義", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/pen/YUDA-B1L1.html", "tag": "自學點讀筆", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "game", "src": "games/mindmap.html", "tag": "文中教句", "game": "心智圖配對", "note": "先看心智圖，閣判斷這句屬於佗一類"}, {"kind": "game", "src": "games/tauku.html", "tag": "文中教句", "game": "咱來鬥句", "note": "把語詞照順序排成完整的句"}, {"kind": "game", "src": "games/suansu.html", "tag": "句中教詞", "game": "選詞塌空", "note": "揀正確的語詞填入句中空格（5 秒公布華語翻譯）"}, {"kind": "game", "src": "games/siann.html", "tag": "詞中教字", "game": "咱來餾生份字", "note": "聽音檔，揀出正確的台語生份字"}, {"kind": "game", "src": "games/hingim.html", "tag": "字中教形音義", "game": "形音義配對", "note": "拆解「貯」的聲母、韻母、聲調、變調"}, {"kind": "frame", "src": "pages/theme.html", "tag": "主題教學", "game": "宗龍的台語課・主題教學入口", "note": "點卡片另開新分頁"}];
+var S=[{"kind": "cover", "el": "pg-cover", "tag": "封面", "short": "封面", "game": "AI 驅動的台語新課堂", "note": ""}, {"kind": "image", "src": "img/award.webp", "tag": "AI 創課師", "short": "得獎", "game": "第二組 誠致程有威先生教育科技獎 佳作", "note": "親子天下「我是 AI 創課師」"}, {"kind": "visits", "el": "pg-visits", "tag": "數位影響力", "short": "影響力", "game": "平台造訪次數", "note": "自動更新"}, {"kind": "link", "el": "pg-buzzer", "tag": "線頂答題", "short": "答題", "game": "課堂即時答題", "note": "按鈕另開新分頁"}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/taigi-class-games/hakstat/YUDA-B1/L1.html", "tag": "學思達講義", "short": "講義", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/pen/YUDA-B1L1.html", "tag": "自學點讀筆", "short": "點讀筆", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "game", "src": "games/mindmap.html", "tag": "文中教句", "game": "心智圖配對", "note": "先看心智圖，閣判斷這句屬於佗一類", "short": "心智圖"}, {"kind": "game", "src": "games/tauku.html", "tag": "文中教句", "game": "咱來鬥句", "note": "把語詞照順序排成完整的句", "short": "鬥句"}, {"kind": "game", "src": "games/suansu.html", "tag": "句中教詞", "game": "選詞塌空", "note": "揀正確的語詞填入句中空格（5 秒公布華語翻譯）", "short": "選詞"}, {"kind": "game", "src": "games/siann.html", "tag": "詞中教字", "game": "咱來餾生份字", "note": "聽音檔，揀出正確的台語生份字", "short": "生份字"}, {"kind": "game", "src": "games/hingim.html", "tag": "字中教形音義", "game": "形音義配對", "note": "拆解「貯」的聲母、韻母、聲調、變調", "short": "形音義"}, {"kind": "frame", "src": "pages/theme.html", "tag": "主題教學", "short": "主題", "game": "宗龍的台語課・主題教學入口", "note": "點卡片另開新分頁"}];
 var d=document,steps=d.getElementById('steps'),stage=d.getElementById('stage'),
     prev=d.getElementById('prev'),next=d.getElementById('next'),
     frames=[],done=[],cur=-1;
 steps.style.setProperty('--n',S.length);
 S.forEach(function(s,i){
  var b=d.createElement('button');b.type='button';
- b.innerHTML='<b>'+(i+1)+'</b><span><strong>'+s.tag+'</strong><small>'+s.game+'</small></span>';
+ b.innerHTML='<b>'+(i+1)+'</b><span><strong>'+(s.short||s.tag)+'</strong><small>'+s.game+'</small></span>';
  b.title='第 '+(i+1)+' 頁　'+s.tag+'：'+s.game;
  b.addEventListener('click',function(){go(i);});
  steps.appendChild(b);
@@ -199,7 +205,7 @@ function hook(f){f.addEventListener('load',function(){try{f.contentDocument.addE
  var k=e.key;if(k!=='PageDown'&&k!=='PageUp')return;e.preventDefault();e.stopPropagation();step(k==='PageDown'?1:-1);},true);}catch(_){}});}
 function frame(i){
  if(!frames[i]){var s=S[i],f;
-  if(s.kind==='cover'||s.kind==='link'){f=d.getElementById(s.el);}
+  if(s.kind==='cover'||s.kind==='link'||s.kind==='visits'){f=d.getElementById(s.el);}
   else if(s.kind==='image'){f=d.createElement('section');f.className='pg img';
    var im=d.createElement('img');im.src=s.src;im.alt=s.game;im.decoding='async';f.appendChild(im);stage.appendChild(f);}
   else{f=d.createElement('iframe');f.src=s.src;f.title=s.tag+'：'+s.game;
@@ -215,16 +221,18 @@ function go(i){
  frames.forEach(function(f,k){if(f)f.hidden=(k!==i);});
  frame(i).hidden=false;
  [].forEach.call(steps.children,function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('ok',!!done[k]);});
- d.getElementById('sNo').textContent=(i+1)+' / '+S.length;
- d.getElementById('sTag').innerHTML=s.tag.replace(/^(.)(中教)(.+)$/,'<em>$1</em>$2<em>$3</em>');
- d.getElementById('sGame').textContent=s.game;
- d.getElementById('sNote').textContent=s.note;
+ d.getElementById('hp').innerHTML=(s.kind==='cover')?'育達全1冊 第1課〈美食外送〉課堂示範':'<b>'+(i+1)+'/'+S.length+'　'+s.tag+'</b>｜'+s.game;
  prev.disabled=(i===0);
  next.disabled=(i===S.length-1);
+ fitHp();
  next.classList.toggle('pulse',!!done[i]);
  try{history.replaceState(null,'','#'+(i+1));}catch(_){}
 }
 prev.addEventListener('click',function(){go(cur-1);});
+/* 頂欄頁名：放不下就自動縮字（不截斷） */
+function fitHp(){var p=d.getElementById('hp');p.style.fontSize='';var fs=parseFloat(getComputedStyle(p).fontSize);
+ while(p.scrollWidth>p.clientWidth+1&&fs>9){fs-=0.5;p.style.fontSize=fs+'px';}}
+window.addEventListener('resize',fitHp);
 next.addEventListener('click',function(){go(cur+1);});
 /* 簡報筆：PageDown／→ 下一頁，PageUp／← 上一頁（焦點在框內時由該頁轉送） */
 function step(dir){
@@ -253,6 +261,26 @@ function prefetch(){
 }
 (window.requestIdleCallback||function(f){setTimeout(f,1500);})(function(){setTimeout(prefetch,800);});
 d.getElementById('coverGo').addEventListener('click',function(){go(cur+1);});
+/* 自動縮放：封面／線頂答題／造訪次數 內容超出就等比縮小 */
+function fit(){[].forEach.call(stage.querySelectorAll('.pg:not([hidden])>.fit'),function(el){
+ el.style.transform='';var p=el.parentElement,cs=getComputedStyle(p),
+ aw=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=p.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),
+ k=Math.min(1,aw/el.scrollWidth,ah/el.offsetHeight)*0.97;if(k<0.97)el.style.transform='scale('+k+')';});}
+window.addEventListener('resize',fit);d.addEventListener('fullscreenchange',function(){setTimeout(fit,60);});
+new MutationObserver(function(){requestAnimationFrame(fit);}).observe(stage,{subtree:true,attributes:true,attributeFilter:['hidden']});
+if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);setTimeout(fit,0);
+/* 造訪次數：讀 GitHub 每 2 小時更新的 stats/visits.json（日期＋人數），讀不到就保留頁面上的數字 */
+(function(){
+ var url='https://cyril-mingdao.github.io/taigi-class-games/stats/visits.json?t='+Date.now();
+ fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+  if(!j||!(j.count>0))return;d.getElementById('vDate').textContent=j.date||'';
+  var el=d.getElementById('vNum'),to=+j.count;el.dataset.to=to;el.textContent=to;fit();
+ }).catch(function(){});
+ var pg=d.getElementById('pg-visits'),el=d.getElementById('vNum');
+ new MutationObserver(function(){if(pg.hidden)return;var to=+(el.dataset.to||el.textContent),t0=performance.now(),from=Math.floor(to*0.9);
+  (function tick(t){var k=Math.min(1,(t-t0)/1400);k=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(tick);})(t0);
+ }).observe(pg,{attributes:true,attributeFilter:['hidden']});
+})();
 /* 封面動畫：神經網路粒子（只在封面顯示時跑）＋提示詞打字 */
 (function(){
  var cv=d.getElementById('net'),cx=cv.getContext('2d'),P=[],W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),raf=0;
