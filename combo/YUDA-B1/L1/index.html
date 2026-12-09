@@ -28,7 +28,7 @@ html,body{margin:0;height:100%;background:var(--k);color:var(--w);font-family:ta
 body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none}
 header{display:flex;align-items:center;gap:12px;padding:6px clamp(12px,1.6vw,28px);background:var(--k);border-bottom:3px solid var(--y);flex:none}
 header h1{margin:0;font-size:clamp(18px,2.4vw,28px);color:var(--y);white-space:nowrap;line-height:1.2}
-header p{margin:0;font-size:clamp(13px,1.5vw,20px);color:#ddd;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+header p{margin:0;font-size:clamp(13px,1.5vw,20px);color:#ddd;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:8px 10px}
 /* 五關步驟列 */
 #steps{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:6px;padding:6px clamp(8px,1.4vw,24px);background:var(--g1);flex:none}
 #steps button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:clamp(4px,.4vw,8px);min-width:0;padding:6px clamp(4px,.5vw,10px);border-radius:10px;background:var(--k);color:var(--w);border:2px solid #444;-webkit-tap-highlight-color:transparent}
@@ -52,6 +52,16 @@ header p{margin:0;font-size:clamp(13px,1.5vw,20px);color:#ddd;white-space:nowrap
 .arw:disabled{opacity:0!important;visibility:hidden;transition:none;pointer-events:none;animation:none!important}
 .arw.r.pulse{opacity:.9;animation:pulse 1.2s ease-in-out infinite}
 header p b{color:var(--y);font-weight:700}
+/* 遊戲頁：四階標籤（文中教句→句中教詞→詞中教字→字中教形音義），目前這關黃底黑字放大發光 */
+header p .chain{display:inline-flex;align-items:center;gap:.35em;vertical-align:middle;margin:0 .4em}
+header p .chain i{font-style:normal;color:#666;font-size:.9em}
+header p .tg{display:inline-block;border-radius:8px;white-space:nowrap;line-height:1.25}
+header p .tg.off{color:#9a9a9a;border:1px solid #4a4a4a;padding:.05em .4em;font-size:.88em}
+header p .tg.on{color:#111;background:var(--y);font-weight:900;font-size:1.35em;padding:.06em .45em;letter-spacing:.04em;
+ box-shadow:0 0 0 2px #fff,0 0 16px 3px rgba(255,212,0,.85);animation:tgGlow 1.8s ease-in-out infinite}
+header p .tg.on u{text-decoration:none;color:#C62828}
+@keyframes tgGlow{50%{box-shadow:0 0 0 2px #fff,0 0 26px 7px rgba(255,212,0,.95)}}
+header p .gm{color:#fff;font-weight:700}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,212,0,.9)}50%{box-shadow:0 0 0 6px rgba(255,212,0,.9)}}
 /* 遊戲框 */
 #stage{position:relative;flex:1 1 auto;min-height:0;background:var(--w)}
@@ -132,6 +142,7 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
  #steps button{justify-content:center;padding:5px 2px}
 }
 @media (max-width:640px){
+ header p .tg.off,header p .chain i{display:none}
  #pg-cover .prompt{display:block;max-width:92vw;overflow:hidden;text-overflow:ellipsis;font-size:min(13px,3.4vw)}
  header p{display:block}
  #steps{gap:4px;padding:4px 6px}
@@ -255,7 +266,11 @@ function go(i){
  frames.forEach(function(f,k){if(f)f.hidden=(k!==i);});
  frame(i).hidden=false;
  [].forEach.call(steps.children,function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('ok',!!done[k]);});
- d.getElementById('hp').innerHTML=(s.kind==='cover')?'育達全1冊 第1課〈美食外送〉課堂示範':'<b>'+(i+1)+'/'+S.length+'　'+s.tag+'</b>｜'+s.game;
+ var hp=d.getElementById('hp');
+ if(s.kind==='cover')hp.innerHTML='育達全1冊 第1課〈美食外送〉課堂示範';
+ else if(s.kind==='game'){var tags=[];S.forEach(function(x){if(x.kind==='game'&&tags.indexOf(x.tag)<0)tags.push(x.tag);});
+  hp.innerHTML='<b>'+(i+1)+'/'+S.length+'</b><span class="chain">'+tags.map(function(t){return t===s.tag?'<span class="tg on">'+t.replace(/^(.)(中教)(.+)$/,'<u>$1</u>$2<u>$3</u>')+'</span>':'<span class="tg off">'+t+'</span>';}).join('<i>›</i>')+'</span><span class="gm">'+s.game+'</span>';}
+ else hp.innerHTML='<b>'+(i+1)+'/'+S.length+'　'+s.tag+'</b>｜'+s.game;
  prev.disabled=(i===0);
  next.disabled=(i===S.length-1);
  fitHp();
