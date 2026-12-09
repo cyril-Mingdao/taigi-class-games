@@ -14,6 +14,8 @@
 -->
 <html lang="zh-Hant">
 <head>
+<style id="combo-hide">html:not(.combo-ready) body{visibility:hidden}</style>
+
     <meta charset="UTF-8">
     <meta name="author" content="詹宗龍（臺中明道中學）">
 <meta name="copyright" content="© 2026 詹宗龍（臺中明道中學）。保留一切權利。">
@@ -21,7 +23,7 @@
     <title>第1課 美食外送</title>
 <link rel="icon" id="md-icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23FFD400%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2250%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111111%22%20font-family%3D%22Microsoft%20JhengHei%2CPingFang%20TC%2CNoto%20Sans%20TC%2Csans-serif%22%3E%E8%82%B2%3C/text%3E%3C/svg%3E">
     
-    <link href="https://tauhu.tw/tauhu-oo.css" rel="stylesheet">
+    <link href="../fonts/tauhu.css" rel="stylesheet">
     
     <style>/*md-dvh*/
         /* --- 動態背景動畫定義 --- */
@@ -1641,21 +1643,29 @@ addEventListener('resize',sched);place();
 #tqr,#md-fs-btn,#header-back-btn,#back-to-menu,#menuBtn,.credit-src,
 [onclick*="returnToMenu"],[onclick*="backToMenu"]{display:none!important}
 @media (orientation:portrait){html body .mm2-wrap .mm2-side{order:2}}
-.combo-tip{margin:0 0 4px;font-size:clamp(14px,1.4vw,18px);line-height:1.5;color:inherit}
+.combo-tip{margin:0 0 4px;font-size:clamp(14px,1.4vw,18px);line-height:1.5;color:#FFFFFF!important}
 html body .mm2-grid.combo-grid{display:flex!important}
 html body .mm2-grid.combo-grid #combo-start{flex:1 1 auto;white-space:nowrap;font-size:clamp(20px,2.4vw,30px);padding:.6em .8em;grid-column:auto!important}
 html body .mm2-grid.combo-grid #combo-start small{display:inline!important;font-size:.6em}
-#combo-done{position:fixed;inset:0;z-index:2147483640;display:flex;align-items:center;justify-content:center;background:rgba(17,17,17,.88);font-family:"Tauhu Oo","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+#combo-done{position:fixed;inset:0;z-index:2147483640;display:flex;align-items:center;justify-content:center;background:rgba(17,17,17,.88);font-family:tauhu-oo,"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
 #combo-done[hidden]{display:none}
 #combo-done .box{background:#fff;color:#111;border-radius:18px;padding:clamp(18px,4vh,36px) clamp(20px,5vw,48px);text-align:center;border:4px solid #FFD400;max-width:90vw}
 #combo-done h2{margin:0 0 .4em;font-size:clamp(22px,5vw,40px)}
 #combo-done p{margin:0 0 1em;font-size:clamp(14px,2.6vw,20px);color:#333}
 #combo-done button{white-space:nowrap;font:inherit;font-weight:700;font-size:clamp(15px,2.6vw,20px);padding:.5em 1.2em;border-radius:12px;border:0;cursor:pointer;margin:0 .3em}
 #combo-done .again{background:#111;color:#FFD400}
+#game-page button:disabled{color:#555!important}
 </style>
 <script id="combo-js">/* 複合式遊戲：跳過入口頁，直接出指定的一題 © 2026 詹宗龍（臺中明道中學） */
 (function(){
  var KEY="tauku";
+ /* 簡報筆：PageUp/PageDown（及左右方向鍵）交給外框切換上一關／下一關 */
+ document.addEventListener('keydown',function(e){
+  var k=e.key;if(k!=='PageDown'&&k!=='PageUp'&&k!=='ArrowRight'&&k!=='ArrowLeft')return;
+  var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+  e.preventDefault();e.stopPropagation();
+  try{parent.postMessage({combo:'key',dir:(k==='PageDown'||k==='ArrowRight')?1:-1},'*');}catch(_){}
+ },true);
  function begin(){
   try{
    var G=(function(){
@@ -1670,7 +1680,7 @@ html body .mm2-grid.combo-grid #combo-start small{display:inline!important;font-
    try{parent.postMessage({combo:'start',stage:KEY},'*');}catch(_){}
    /* 原遊戲一旦回到入口頁（作答完畢）就改顯示「本關完成」 */
    var ov=document.createElement('div');ov.id='combo-done';ov.hidden=true;
-   ov.innerHTML='<div class="box"><h2>本關完成！</h2><p>按上方「下一關 ▶」繼續，或再耍一擺。</p><button type="button" class="again">再耍一擺</button></div>';
+   ov.innerHTML='<div class="box"><h2>本關完成！</h2><p>按上方「下一頁 ▶」或簡報筆繼續，或再耍一擺。</p><button type="button" class="again">再耍一擺</button></div>';
    document.body.appendChild(ov);
    ov.querySelector('.again').addEventListener('click',function(){location.reload();});
    setInterval(function(){
@@ -1680,8 +1690,9 @@ html body .mm2-grid.combo-grid #combo-start small{display:inline!important;font-
    },300);
   }catch(e){console.error('combo start failed',e);}
  }
- if(document.readyState==='complete')setTimeout(begin,50);
- else window.addEventListener('load',function(){setTimeout(begin,50);});
+ function go(){setTimeout(function(){try{begin();}finally{document.documentElement.classList.add('combo-ready');}},0);}
+ if(document.readyState!=='loading')go();
+ else document.addEventListener('DOMContentLoaded',go);
 })();
 </script>
 </body>

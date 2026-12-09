@@ -14,6 +14,7 @@
 -->
 <html lang="zh-TW">
  <head>
+<style id="combo-hide">html:not(.combo-ready) body{visibility:hidden}</style>
 <script id="combo-zh5">/* 複合式遊戲：華語翻譯預設 5 秒公布 © 2026 詹宗龍（臺中明道中學） */
 (function(){var g=Storage.prototype.getItem,s=Storage.prototype.setItem;
 Storage.prototype.getItem=function(k){return k==='md-zh-mode'?'5':g.apply(this,arguments);};
@@ -26,8 +27,7 @@ Storage.prototype.setItem=function(k,v){if(k==='md-zh-mode')return;return s.appl
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第1課 美食外送</title>
 <link rel="icon" id="md-icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23FFD400%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2250%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111111%22%20font-family%3D%22Microsoft%20JhengHei%2CPingFang%20TC%2CNoto%20Sans%20TC%2Csans-serif%22%3E%E8%82%B2%3C/text%3E%3C/svg%3E">
-  <link href="https://tauhu.tw/tauhu-oo.css" rel="stylesheet">
-  <script src="/_sdk/element_sdk.js"></script>
+  <link href="../fonts/tauhu.css" rel="stylesheet">
   <style>
         body {
             box-sizing: border-box;
@@ -677,8 +677,6 @@ Storage.prototype.setItem=function(k,v){if(k==='md-zh-mode')return;return s.appl
         }
     </style>
   <style>@view-transition { navigation: auto; }</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
-  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
  <style>
   .md-quiz-link-wrap { text-align: center; margin-top: 14px; }
   a.md-quiz-link { display: inline-block; padding: 12px 26px; border-radius: 30px; background: #111; color: #ffd400 !important;
@@ -737,9 +735,10 @@ html body .nav-button{padding:1vh 2.6vw;padding:1dvh 2.6vw;font-size:clamp(12px,
 }
 </style>
 <style id="md-g3start-fix">/* 開始鈕舊閃光特效關閉，避免整頁閃爍 © 2026 詹宗龍（臺中明道中學） */html body #g3 .g3-start{position:relative!important;overflow:hidden!important}html body #g3 .g3-start::before,html body #g3 .g3-start::after{content:none!important;display:none!important}</style>
+<style id="tw-pre">/* Tailwind 預先編譯（precompile_tw.py） */
+*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width: 640px){.container{max-width:640px}}@media (min-width: 768px){.container{max-width:768px}}@media (min-width: 1024px){.container{max-width:1024px}}@media (min-width: 1280px){.container{max-width:1280px}}@media (min-width: 1536px){.container{max-width:1536px}}.hidden{display:none}.resize{resize:both}</style>
 </head>
  <body oncontextmenu="return false;">
-  <script src="/_sdk/element_sdk.js"></script>
   <div class="container"><!-- 選單畫面 -->
    <div id="menuScreen" class="menu-screen">
     <h1 class="title" id="mainTitle">選詞塌空</h1>
@@ -1695,21 +1694,30 @@ addEventListener('resize',sched);place();
 #tqr,#md-fs-btn,#header-back-btn,#back-to-menu,#menuBtn,.credit-src,
 [onclick*="returnToMenu"],[onclick*="backToMenu"]{display:none!important}
 @media (orientation:portrait){html body .mm2-wrap .mm2-side{order:2}}
-.combo-tip{margin:0 0 4px;font-size:clamp(14px,1.4vw,18px);line-height:1.5;color:inherit}
+.combo-tip{margin:0 0 4px;font-size:clamp(14px,1.4vw,18px);line-height:1.5;color:#FFFFFF!important}
 html body .mm2-grid.combo-grid{display:flex!important}
 html body .mm2-grid.combo-grid #combo-start{flex:1 1 auto;white-space:nowrap;font-size:clamp(20px,2.4vw,30px);padding:.6em .8em;grid-column:auto!important}
 html body .mm2-grid.combo-grid #combo-start small{display:inline!important;font-size:.6em}
-#combo-done{position:fixed;inset:0;z-index:2147483640;display:flex;align-items:center;justify-content:center;background:rgba(17,17,17,.88);font-family:"Tauhu Oo","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+#combo-done{position:fixed;inset:0;z-index:2147483640;display:flex;align-items:center;justify-content:center;background:rgba(17,17,17,.88);font-family:tauhu-oo,"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
 #combo-done[hidden]{display:none}
 #combo-done .box{background:#fff;color:#111;border-radius:18px;padding:clamp(18px,4vh,36px) clamp(20px,5vw,48px);text-align:center;border:4px solid #FFD400;max-width:90vw}
 #combo-done h2{margin:0 0 .4em;font-size:clamp(22px,5vw,40px)}
 #combo-done p{margin:0 0 1em;font-size:clamp(14px,2.6vw,20px);color:#333}
 #combo-done button{white-space:nowrap;font:inherit;font-weight:700;font-size:clamp(15px,2.6vw,20px);padding:.5em 1.2em;border-radius:12px;border:0;cursor:pointer;margin:0 .3em}
 #combo-done .again{background:#111;color:#FFD400}
+.option-button.correct{background:linear-gradient(135deg,#00695C 0%,#00897B 100%)!important;border-color:#00695C!important;color:#fff!important}
+.option-button.incorrect{background:linear-gradient(135deg,#AD1457 0%,#C2185B 100%)!important;border-color:#AD1457!important;color:#fff!important}
 </style>
 <script id="combo-js">/* 複合式遊戲：跳過入口頁，直接出指定的一題 © 2026 詹宗龍（臺中明道中學） */
 (function(){
  var KEY="suansu";
+ /* 簡報筆：PageUp/PageDown（及左右方向鍵）交給外框切換上一關／下一關 */
+ document.addEventListener('keydown',function(e){
+  var k=e.key;if(k!=='PageDown'&&k!=='PageUp'&&k!=='ArrowRight'&&k!=='ArrowLeft')return;
+  var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+  e.preventDefault();e.stopPropagation();
+  try{parent.postMessage({combo:'key',dir:(k==='PageDown'||k==='ArrowRight')?1:-1},'*');}catch(_){}
+ },true);
  function begin(){
   try{
    var G=(function(){
@@ -1724,7 +1732,7 @@ html body .mm2-grid.combo-grid #combo-start small{display:inline!important;font-
    try{parent.postMessage({combo:'start',stage:KEY},'*');}catch(_){}
    /* 原遊戲一旦回到入口頁（作答完畢）就改顯示「本關完成」 */
    var ov=document.createElement('div');ov.id='combo-done';ov.hidden=true;
-   ov.innerHTML='<div class="box"><h2>本關完成！</h2><p>按上方「下一關 ▶」繼續，或再耍一擺。</p><button type="button" class="again">再耍一擺</button></div>';
+   ov.innerHTML='<div class="box"><h2>本關完成！</h2><p>按上方「下一頁 ▶」或簡報筆繼續，或再耍一擺。</p><button type="button" class="again">再耍一擺</button></div>';
    document.body.appendChild(ov);
    ov.querySelector('.again').addEventListener('click',function(){location.reload();});
    setInterval(function(){
@@ -1734,8 +1742,9 @@ html body .mm2-grid.combo-grid #combo-start small{display:inline!important;font-
    },300);
   }catch(e){console.error('combo start failed',e);}
  }
- if(document.readyState==='complete')setTimeout(begin,50);
- else window.addEventListener('load',function(){setTimeout(begin,50);});
+ function go(){setTimeout(function(){try{begin();}finally{document.documentElement.classList.add('combo-ready');}},0);}
+ if(document.readyState!=='loading')go();
+ else document.addEventListener('DOMContentLoaded',go);
 })();
 </script>
 </body>
