@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<!--
+  【著作權聲明】
+  育達版高中全1冊 第1課 美食外送 — 台語課堂遊戲「選詞塌空」
+  本網頁使用之課文內容、圖片及聲音檔，著作財產權屬「育達文化事業股份有限公司」所有。
+  製作者詹宗龍已於 115 年 9 月 16 日取得該公司用印之《著作財產權授權同意書》，
+  授權於非營利之教育教學用途範圍內重製、改編課文、圖片及聲音檔。
+  本網頁之程式碼、版面與教案設計 Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  僅供非營利之教育教學使用。
+  詞條與拼音參考教育部《臺灣台語常用詞辭典》、《臺灣台語羅馬字拼音方案》；聲音播放引用之外部程式庫
+  （如 oikasu1.github.io/snd）、字型與樣式（如 tauhu.tw、Tailwind CSS）之著作權屬各原權利人。
+  除育達文化事業股份有限公司依前開授權使用外，任何人未經著作權人書面授權，
+  不得重製、改作、散布或修改本網頁之全部或一部分，違者將依著作權法追究民事及刑事責任。
+-->
+<html lang="zh-TW">
+ <head>
+<script id="combo-zh5">/* 複合式遊戲：華語翻譯預設 5 秒公布 © 2026 詹宗龍（臺中明道中學） */
+(function(){var g=Storage.prototype.getItem,s=Storage.prototype.setItem;
+Storage.prototype.getItem=function(k){return k==='md-zh-mode'?'5':g.apply(this,arguments);};
+Storage.prototype.setItem=function(k,v){if(k==='md-zh-mode')return;return s.apply(this,arguments);};})();
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="author" content="詹宗龍（臺中明道中學）">
+<meta name="copyright" content="© 2026 詹宗龍（臺中明道中學）。保留一切權利。">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第1課 美食外送</title>
+<link rel="icon" id="md-icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23FFD400%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2250%22%20font-size%3D%2248%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23111111%22%20font-family%3D%22Microsoft%20JhengHei%2CPingFang%20TC%2CNoto%20Sans%20TC%2Csans-serif%22%3E%E8%82%B2%3C/text%3E%3C/svg%3E">
+  <link href="https://tauhu.tw/tauhu-oo.css" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: tauhu-oo, sans-serif;
+            background: linear-gradient(135deg, #81ecec 0%, #74b9ff 25%, #a29bfe 50%, #00cec9 75%, #55efc4 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            height: 100%;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(129, 236, 236, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(116, 185, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(85, 239, 196, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        html {
+            height: 100%;
+        }
+
+        .container {
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .menu-screen {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .game-screen {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 25px 40px;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            width: 95%;
+            max-width: 1400px;
+            aspect-ratio: 16/7;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .title {
+            color: #4a5568;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            line-height: 1;
+        }
+
+        .menu-section {
+            margin: 12px 0;
+        }
+
+        .menu-label {
+            font-size: 1.3rem;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        .menu-button {
+            background: linear-gradient(135deg, #81ecec 0%, #74b9ff 100%);
+            color: white;
+            border: 2px solid transparent;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-family: tauhu-oo, sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+            box-shadow: 
+                0 4px 15px rgba(129, 236, 236, 0.4),
+                0 0 20px rgba(116, 185, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            line-height: 1;
+        }
+
+        .menu-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .menu-button:hover::before {
+            left: 100%;
+        }
+
+        .menu-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 8px 25px rgba(129, 236, 236, 0.6),
+                0 0 30px rgba(116, 185, 255, 0.5);
+            background: linear-gradient(135deg, #00cec9 0%, #55efc4 100%);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .menu-button.selected {
+            background: linear-gradient(135deg, #55efc4 0%, #81ecec 100%);
+            transform: scale(1.05);
+            box-shadow: 
+                0 6px 20px rgba(85, 239, 196, 0.6),
+                0 0 40px rgba(129, 236, 236, 0.5);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .start-button {
+            background: linear-gradient(135deg, #55efc4 0%, #81ecec 100%);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 32px;
+            border-radius: 30px;
+            font-size: 1.3rem;
+            font-family: tauhu-oo, sans-serif;
+            cursor: pointer;
+            margin-top: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 6px 20px rgba(85, 239, 196, 0.4),
+                0 0 30px rgba(129, 236, 236, 0.4);
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            line-height: 1;
+        }
+
+        .start-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .start-button:hover::before {
+            left: 100%;
+        }
+
+        .start-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 30px rgba(85, 239, 196, 0.6),
+                0 0 50px rgba(129, 236, 236, 0.6);
+            background: linear-gradient(135deg, #00cec9 0%, #74b9ff 100%);
+        }
+
+        .start-button:disabled {
+            background: #4a5568;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            border-color: #718096;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .game-info {
+            display: flex;
+            gap: 25px;
+            font-size: 1.1rem;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            flex: 1;
+            margin: 0 20px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #81ecec, #74b9ff, #55efc4);
+            height: 100%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(129, 236, 236, 0.5);
+        }
+
+        .question-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .question-text {
+            font-size: 2.2rem;
+            color: #2d3748;
+            margin-bottom: 18px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .blank {
+            color: #ff0000;
+            font-weight: bold;
+            margin: 0 8px;
+            display: inline;
+        }
+
+        .highlight-word {
+            background: linear-gradient(135deg, #55efc4 0%, #81ecec 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 0 5px;
+            box-shadow: 
+                0 2px 8px rgba(85, 239, 196, 0.4),
+                0 0 15px rgba(129, 236, 236, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+
+        .notice-text {
+            background: #fff9c4;
+            color: #d32f2f;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            text-align: center;
+            margin-top: 12px;
+            line-height: 1.4;
+            font-weight: 500;
+            border: 1px solid #ffd54f;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .option-button {
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 18px;
+            padding: 25px 20px;
+            font-size: 1.2rem;
+            font-family: tauhu-oo, sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 95px;
+            word-wrap: break-word;
+            hyphens: auto;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 4px 15px rgba(45, 55, 72, 0.3),
+                0 0 20px rgba(74, 85, 104, 0.2);
+        }
+
+        .option-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .option-button:hover::before {
+            left: 100%;
+        }
+
+        .option-button:hover {
+            border-color: #81ecec;
+            transform: translateY(-2px);
+            box-shadow: 
+                0 8px 25px rgba(129, 236, 236, 0.4),
+                0 0 30px rgba(116, 185, 255, 0.3);
+            background: linear-gradient(135deg, #4a5568 0%, #718096 100%);
+        }
+
+        .option-button.correct {
+            background: linear-gradient(135deg, #00b894 0%, #55efc4 100%);
+            color: white;
+            border-color: #00b894;
+            box-shadow: 
+                0 8px 25px rgba(0, 184, 148, 0.6),
+                0 0 40px rgba(85, 239, 196, 0.4);
+            font-weight: bold;
+        }
+
+        .option-button.incorrect {
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+            color: white;
+            border-color: #fd79a8;
+            box-shadow: 
+                0 8px 25px rgba(253, 121, 168, 0.6),
+                0 0 40px rgba(232, 67, 147, 0.4);
+            font-weight: bold;
+        }
+
+        .option-button.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .option-label {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 12px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #718096;
+        }
+
+        .option-button {
+            position: relative;
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #74b9ff 0%, #a29bfe 100%);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-family: tauhu-oo, sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 4px 15px rgba(116, 185, 255, 0.3),
+                0 0 20px rgba(162, 155, 254, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-button:hover::before {
+            left: 100%;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 8px 25px rgba(116, 185, 255, 0.5),
+                0 0 30px rgba(162, 155, 254, 0.4);
+            background: linear-gradient(135deg, #81ecec 0%, #55efc4 100%);
+        }
+
+        .nav-button:disabled {
+            background: #4a5568;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            border-color: #718096;
+        }
+
+        .back-button {
+            background: linear-gradient(135deg, #00cec9 0%, #55efc4 100%);
+        }
+
+        .back-button:hover {
+            box-shadow: 
+                0 8px 25px rgba(0, 206, 201, 0.5),
+                0 0 30px rgba(85, 239, 196, 0.4);
+            background: linear-gradient(135deg, #74b9ff 0%, #a29bfe 100%);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 1.6rem;
+                margin-bottom: 3px;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+                margin-bottom: 10px;
+            }
+
+            .menu-section {
+                margin: 8px 0;
+            }
+
+            .menu-label {
+                font-size: 1.1rem;
+                margin-bottom: 6px;
+            }
+
+            .menu-button {
+                padding: 6px 14px;
+                font-size: 0.95rem;
+                min-width: 100px;
+            }
+
+            .start-button {
+                padding: 8px 24px;
+                font-size: 1.1rem;
+                margin-top: 12px;
+            }
+            
+            .game-screen {
+                aspect-ratio: auto;
+                padding: 12px 15px;
+                height: auto;
+                min-height: auto;
+            }
+
+            .game-header {
+                margin-bottom: 8px;
+            }
+            
+            .game-info {
+                font-size: 0.75rem;
+                gap: 8px;
+            }
+
+            .progress-bar {
+                margin: 0 10px;
+                height: 6px;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+                margin-bottom: 10px;
+                line-height: 1.4;
+            }
+
+            .highlight-word {
+                padding: 4px 10px;
+                font-size: 1rem;
+            }
+
+            .options-grid {
+                gap: 8px;
+                margin-top: 8px;
+            }
+            
+            .option-button {
+                font-size: 1.1rem;
+                padding: 14px 12px;
+                min-height: 55px;
+                border-radius: 12px;
+            }
+
+            .option-label {
+                font-size: 1.5rem;
+                left: 10px;
+            }
+
+            .notice-text {
+                font-size: 0.7rem;
+                padding: 5px 10px;
+                margin-top: 8px;
+            }
+
+            .game-controls {
+                margin-top: 8px;
+            }
+
+            .nav-button {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+                border-radius: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+
+            .title {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 0.95rem;
+            }
+
+            .menu-screen {
+                padding: 15px;
+            }
+
+            .game-screen {
+                padding: 10px 12px;
+            }
+
+            .game-header {
+                flex-direction: column;
+                gap: 6px;
+                align-items: stretch;
+            }
+
+            .progress-bar {
+                margin: 0;
+                order: -1;
+            }
+
+            .game-info {
+                justify-content: space-between;
+            }
+
+            .question-text {
+                font-size: 1rem;
+                margin-bottom: 8px;
+            }
+
+            .options-grid {
+                gap: 6px;
+            }
+
+            .option-button {
+                padding: 8px 6px;
+                min-height: 45px;
+                font-size: 0.8rem;
+            }
+
+            .option-label {
+                font-size: 1.2rem;
+                left: 6px;
+            }
+
+            .notice-text {
+                font-size: 0.65rem;
+                padding: 4px 8px;
+                margin-top: 6px;
+            }
+
+            .nav-button {
+                padding: 7px 14px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ <style>
+  .md-quiz-link-wrap { text-align: center; margin-top: 14px; }
+  a.md-quiz-link { display: inline-block; padding: 12px 26px; border-radius: 30px; background: #111; color: #ffd400 !important;
+    border: 3px solid #ffd400; font-size: 18px; font-weight: bold; text-decoration: none !important; line-height: 1.3;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25); font-family: inherit; }
+  a.md-quiz-link:hover { background: #ffd400; color: #111 !important; }
+  .md-quiz-link-hint { display: block; margin-top: 6px; font-size: 13px; color: #555; }
+</style>
+<style id="md-fit">/*md-dvh*/
+/* 響應式修正（各種螢幕不溢出可顯示範圍；矮螢幕時字級隨高度縮放）— © 2026 詹宗龍 */
+@media (orientation: landscape) and (max-height: 640px){
+ html body .container{padding:1vh 1.5vw;padding:1dvh 1.5vw;min-height:0;height:100vh;height:100dvh;height:100dvh;box-sizing:border-box;justify-content:center}
+ html body .menu-screen{max-width:96vw;width:96vw;padding:1.6vh 2vw;padding:1.6dvh 2vw;border-radius:18px;box-sizing:border-box}
+ html body .title{font-size:clamp(18px,7vh,2.5rem);font-size:clamp(18px,7dvh,2.5rem);margin-bottom:0.4vh;margin-bottom:0.4dvh}
+ html body .subtitle{font-size:clamp(12px,4vh,1.2rem);font-size:clamp(12px,4dvh,1.2rem);margin-bottom:1vh;margin-bottom:1dvh}
+ html body .menu-section{margin:1vh 0;margin:1dvh 0}
+ html body .menu-label{font-size:clamp(13px,4.4vh,1.3rem);font-size:clamp(13px,4.4dvh,1.3rem);margin-bottom:0.8vh;margin-bottom:0.8dvh}
+ html body .menu-button{padding:1.2vh 1.6vw;padding:1.2dvh 1.6vw;font-size:clamp(12px,4vh,1.1rem);font-size:clamp(12px,4dvh,1.1rem);min-width:0}
+ html body .start-button{padding:1.4vh 3vw;padding:1.4dvh 3vw;font-size:clamp(13px,4.6vh,1.3rem);font-size:clamp(13px,4.6dvh,1.3rem);margin-top:1vh;margin-top:1dvh}
+ html body .md-quiz-link-wrap{margin-top:1vh;margin-top:1dvh}
+ html body a.md-quiz-link{font-size:clamp(12px,3.8vh,18px);font-size:clamp(12px,3.8dvh,18px);padding:0.8vh 2vw;padding:0.8dvh 2vw}
+ html body .md-quiz-link-hint{font-size:clamp(10px,2.8vh,13px);font-size:clamp(10px,2.8dvh,13px);margin-top:0.3vh;margin-top:0.3dvh}
+}
+/* 遊戲頁（v11）：滿版一屏；題目在上、選項區吃掉剩餘空間、選項字由 md-fit-js 自動放到最大 */
+html body .container:has(#gameScreen:not(.hidden)){width:100%;max-width:none;margin:0;padding:1vmin 1vmin 22px;height:100vh;height:100dvh;height:100dvh;min-height:0;box-sizing:border-box;justify-content:stretch;align-items:stretch}
+html body .game-screen{aspect-ratio:auto;width:100%;max-width:none;height:100%;min-height:0;padding:1.4vmin 2vmin;box-sizing:border-box;overflow:hidden;border-radius:clamp(12px,2vmin,20px);justify-content:flex-start;gap:1.2vmin}
+html body .game-header{flex:none;margin:0}
+html body .game-info{font-size:clamp(12px,min(3vh,1.7vw),30px);font-size:clamp(12px,min(3dvh,1.7vw),30px)}
+html body .progress-bar{height:clamp(6px,1.2vh,14px);height:clamp(6px,1.2dvh,14px)}
+html body .question-area{flex:1 1 0;min-height:0;width:100%;justify-content:flex-start;align-items:stretch}
+html body .question-text{flex:none;font-size:clamp(18px,min(8.5vh,4.4vw),110px);font-size:clamp(18px,min(8.5dvh,4.4vw),110px);margin:0.4vh 0 1.8vh;margin:0.4dvh 0 1.8dvh;line-height:1.3}
+html body .highlight-word{padding:0.2em 0.5em}
+html body .options-grid{flex:1 1 0;min-height:0;width:100%;max-width:none;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:2.2vh 1.6vw;gap:2.2dvh 1.6vw}
+html body .option-button{min-height:0;height:100%;box-sizing:border-box;overflow:hidden;padding:1vh calc(2vw + min(4.6vh,2.4vw) + 6px);padding:1dvh calc(2vw + min(4.6dvh,2.4vw) + 6px);border-radius:clamp(12px,2.4vh,26px);border-radius:clamp(12px,2.4dvh,26px)}
+html body .option-button>span[id^="optionText"]{display:block;min-width:0;max-width:100%;line-height:1.15;overflow-wrap:normal;word-break:keep-all}
+html body .option-label{font-size:clamp(16px,min(6.4vh,3.2vw),70px);font-size:clamp(16px,min(6.4dvh,3.2vw),70px);left:1.2vw}
+html body .notice-text{flex:none;align-self:center;font-size:clamp(11px,min(2.6vh,1.5vw),26px);font-size:clamp(11px,min(2.6dvh,1.5vw),26px);padding:0.5vh 1.2vw;padding:0.5dvh 1.2vw;margin:1.4vh 0 0;margin:1.4dvh 0 0}
+html body .game-controls{flex:none;margin:0}
+html body .nav-button{padding:1vh 2.6vw;padding:1dvh 2.6vw;font-size:clamp(12px,min(3.2vh,1.8vw),30px);font-size:clamp(12px,min(3.2dvh,1.8vw),30px)}
+@media (orientation: portrait){
+ html body .game-info{font-size:clamp(12px,min(2.2vh,3.4vw),28px);font-size:clamp(12px,min(2.2dvh,3.4vw),28px)}
+ html body .question-text{font-size:clamp(18px,min(5vh,6.6vw),90px);font-size:clamp(18px,min(5dvh,6.6vw),90px);margin:0.4vh 0 1.4vh;margin:0.4dvh 0 1.4dvh}
+ html body .options-grid{gap:1.4vh 2.4vw;gap:1.4dvh 2.4vw}
+ html body .option-button{padding:1vh calc(3vw + min(3.6vh,5vw) + 6px);padding:1dvh calc(3vw + min(3.6dvh,5vw) + 6px)}
+ html body .option-label{font-size:clamp(16px,min(4.6vh,6.4vw),60px);font-size:clamp(16px,min(4.6dvh,6.4vw),60px);left:2.4vw}
+ html body .notice-text{font-size:clamp(11px,min(1.8vh,3vw),24px);font-size:clamp(11px,min(1.8dvh,3vw),24px)}
+ html body .nav-button{padding:1vh 4vw;padding:1dvh 4vw;font-size:clamp(12px,min(2.2vh,3.8vw),28px);font-size:clamp(12px,min(2.2dvh,3.8vw),28px)}
+}
+@media (orientation: portrait) and (max-width: 560px){
+ html body .options-grid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<style id="md-optcol">/* 橫式：選項直排 左A B／右C D © 2026 詹宗龍（臺中明道中學） */
+@media (orientation: landscape){
+ html body .options-grid{grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+}
+</style>
+<style id="md-g3start-fix">/* 開始鈕舊閃光特效關閉，避免整頁閃爍 © 2026 詹宗龍（臺中明道中學） */html body #g3 .g3-start{position:relative!important;overflow:hidden!important}html body #g3 .g3-start::before,html body #g3 .g3-start::after{content:none!important;display:none!important}</style>
+</head>
+ <body oncontextmenu="return false;">
+  <script src="/_sdk/element_sdk.js"></script>
+  <div class="container"><!-- 選單畫面 -->
+   <div id="menuScreen" class="menu-screen">
+    <h1 class="title" id="mainTitle">選詞塌空</h1>
+    <p class="subtitle" id="subTitle">第1課 美食外送</p>
+    <div class="menu-section">
+     <div class="menu-label">
+      選擇遊戲方式
+     </div>
+     <div class="button-group"><button class="menu-button" onclick="selectGameMode('taiwanese')" id="mode1">台語語詞</button> <button class="menu-button" onclick="selectGameMode('romanization')" id="mode2">台羅拼音</button>
+     </div>
+    </div>
+    <div class="menu-section">
+     <div class="menu-label">
+      選擇測驗數量
+     </div>
+     <div class="button-group"><button class="menu-button" onclick="selectQuestionCount(5)" id="count5">5題</button> <button class="menu-button" onclick="selectQuestionCount(7)" id="count7">7題</button> <button class="menu-button" onclick="selectQuestionCount(9)" id="count9">9題</button> <button class="menu-button" onclick="selectQuestionCount(11)" id="count11">11題</button> <button class="menu-button" onclick="selectQuestionCount(13)" id="count13">13題</button> <button class="menu-button" id="md-all-btn" onclick="mdSelectAll(this)" title="題庫全部題目，亂數出題">全部</button>
+     </div>
+    </div><button class="start-button" onclick="startGame()" id="startButton" disabled>開始遊戲</button>
+<div class="md-quiz-link-wrap"><a class="md-quiz-link" href="https://cyril-mingdao.github.io/taigi-quiz/SUANSU-YUDA-B1L1.html" target="_blank" rel="noopener" title="另開視窗，用學校帳號登入作答並記錄成績">📝 線上測驗</a><span class="md-quiz-link-hint">另開視窗・用學校帳號登入・25 題記錄成績</span></div>
+   </div><!-- 遊戲畫面 -->
+   <div id="gameScreen" class="game-screen hidden">
+    <div class="game-header">
+     <div class="game-info"><span>項次: <span id="currentItem">-</span></span> <span>頁數: <span id="currentPage">-</span></span> <span>華語: <span id="chineseTranslation">-</span></span>
+     </div>
+     <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+     </div>
+     <div class="game-info"><span id="questionCounter">1/5</span>
+     </div>
+    </div>
+    <div class="question-area">
+     <div class="question-text" id="questionText">
+      載入中...
+     </div>
+     <div class="options-grid"><button class="option-button" onclick="selectAnswer(0)" id="option0"> <span class="option-label">A</span> <span id="optionText0">選項A</span> </button> <button class="option-button" onclick="selectAnswer(1)" id="option1"> <span class="option-label">B</span> <span id="optionText1">選項B</span> </button> <button class="option-button" onclick="selectAnswer(2)" id="option2"> <span class="option-label">C</span> <span id="optionText2">選項C</span> </button> <button class="option-button" onclick="selectAnswer(3)" id="option3"> <span class="option-label">D</span> <span id="optionText3">選項D</span> </button>
+     </div>
+     <div class="notice-text">
+      適合的答案可能毋但一个，若拄著才請老師共學生仔解說
+     </div>
+    </div>
+    <div class="game-controls"><button class="nav-button" onclick="previousQuestion()" id="prevButton" disabled>上一題</button> <button class="nav-button back-button" onclick="backToMenu()">返回選單</button> <button class="nav-button" onclick="nextQuestion()" id="nextButton" disabled>下一題</button>
+    </div>
+   </div>
+  </div>
+  <script>
+        // 題目資料庫 - 第1課 美食外送
+        const questionDatabase = [
+            {item: 1, page: 6, taiwanese: "誠濟", romanization: "tsiânn-tsē", chinese: "很多", sentence: "遮有誠濟好耍的物件"},
+            {item: 2, page: 6, taiwanese: "佮", romanization: "kah", chinese: "和", sentence: "老師愛你佮伊緊轉去教室"},
+            {item: 3, page: 6, taiwanese: "攏", romanization: "lóng", chinese: "都", sentence: "阮兩个攏穿仝色水的鞋仔"},
+            {item: 4, page: 6, taiwanese: "衝擊", romanization: "tshiong-kik", chinese: "衝擊", sentence: "疫情對國家的衝擊真大"},
+            {item: 5, page: 6, taiwanese: "趨勢", romanization: "tshu-sè", chinese: "趨勢", sentence: "你的報告愛照趨勢行"},
+            {item: 6, page: 6, taiwanese: "慢慢仔", romanization: "bān-bān-á", chinese: "慢慢的", sentence: "我慢慢仔共車駛入去"},
+            {item: 7, page: 6, taiwanese: "真濟", romanization: "tsin-tsē", chinese: "很多", sentence: "真濟人攏無法度食飽"},
+            {item: 8, page: 6, taiwanese: "逐家", romanization: "ta̍k-ke", chinese: "大家", sentence: "歡迎逐家參加這个活動"},
+            {item: 9, page: 6, taiwanese: "閣", romanization: "koh", chinese: "又", sentence: "這粒菝仔閣猶未熟啦"},
+            {item: 10, page: 6, taiwanese: "不止仔", romanization: "put-tsí-á", chinese: "非常", sentence: "伊佇遮閣不止仔受歡迎"},
+            {item: 11, page: 6, taiwanese: "懸", romanization: "kuân", chinese: "高", sentence: "彼个選手跳足懸的"},
+            {item: 12, page: 6, taiwanese: "見擺", romanization: "kiàn-pái", chinese: "每次", sentence: "你見擺攏講過去"},
+            {item: 13, page: 6, taiwanese: "oo-tóo-bái", romanization: "oo-tóo-bái", chinese: "機車", sentence: "我騎oo-tóo-bái來上班"},
+            {item: 14, page: 6, taiwanese: "較濟", romanization: "khah-tsē", chinese: "比較多", sentence: "這間店的人客會較濟"},
+            {item: 15, page: 6, taiwanese: "定定", romanization: "tiānn-tiānn", chinese: "常常", sentence: "伊定定嘛講白賊"},
+            {item: 16, page: 6, taiwanese: "拄著", romanization: "tú-tio̍h", chinese: "遇到", sentence: "你頭拄仔敢有拄著伊"},
+            {item: 17, page: 6, taiwanese: "个", romanization: "ê", chinese: "個", sentence: "這兩个攏欲予你的"},
+            {item: 18, page: 6, taiwanese: "𪜶", romanization: "in", chinese: "他們", sentence: "𪜶兜敢有馬椅通好借"},
+            {item: 19, page: 6, taiwanese: "嘛是", romanization: "mā-sī", chinese: "也是", sentence: "伊嘛是閣無來考試"},
+            {item: 20, page: 6, taiwanese: "仝款", romanization: "kāng-khuán", chinese: "相同", sentence: "咱兩个食仝款的就好"},
+            {item: 21, page: 6, taiwanese: "按呢", romanization: "án-ne", chinese: "這樣", sentence: "你莫閣按呢番矣"},
+            {item: 22, page: 6, taiwanese: "鼢", romanization: "bùn", chinese: "竄", sentence: "塗跤有一隻鼢鼠"},
+            {item: 23, page: 6, taiwanese: "四常", romanization: "sù-siông", chinese: "經常", sentence: "這个狀況真四常"},
+            {item: 24, page: 6, taiwanese: "啥物", romanization: "siánn-mi̍h", chinese: "什麼", sentence: "你欲買啥物物件"},
+            {item: 25, page: 6, taiwanese: "通", romanization: "thang", chinese: "可以", sentence: "菜熥燒通好食"},
+            {item: 26, page: 6, taiwanese: "共", romanization: "kā", chinese: "把", sentence: "你共這罐啉落去"},
+            {item: 27, page: 6, taiwanese: "踮", romanization: "tiàm", chinese: "在", sentence: "伊踮遮欲創啥"},
+            {item: 28, page: 6, taiwanese: "斟酌", romanization: "tsim-tsiok", chinese: "仔細", sentence: "你著愛斟酌看"},
+            {item: 29, page: 6, taiwanese: "抑是", romanization: "ia̍h/iah/a̍h/ah-sī", chinese: "還是", sentence: "是我抑是伊愛離開"},
+            {item: 30, page: 6, taiwanese: "敲", romanization: "khà", chinese: "打", sentence: "電話欲敲幾番"},
+            {item: 31, page: 7, taiwanese: "工課", romanization: "khang-khuè", chinese: "工作", sentence: "這種工課無簡單做"},
+            {item: 32, page: 7, taiwanese: "毋過", romanization: "m̄-koh", chinese: "不過", sentence: "彼誠臭，毋過真好食"},
+            {item: 33, page: 7, taiwanese: "著", romanization: "tio̍h", chinese: "就", sentence: "伊吵著欲人抱"},
+            {item: 34, page: 7, taiwanese: "愛", romanization: "ài", chinese: "要", sentence: "你愛先去樓跤開門"},
+            {item: 35, page: 7, taiwanese: "熱人", romanization: "jua̍h--lâng", chinese: "夏天", sentence: "熱人的果子較好食"},
+            {item: 36, page: 7, taiwanese: "燒唿唿", romanization: "sio-hut-hut", chinese: "酷熱", sentence: "來一碗燒唿唿的仙草"},
+            {item: 37, page: 7, taiwanese: "佮", romanization: "kah", chinese: "和", sentence: "你佮我來去拍籃球"},
+            {item: 38, page: 7, taiwanese: "寒人", romanization: "kuânn--lâng", chinese: "冬天", sentence: "寒人的天氣使人擋袂牢"},
+            {item: 39, page: 7, taiwanese: "冷sih-sih", romanization: "冷sih-sih", chinese: "寒冷", sentence: "外口真正冷sih-sih"},
+            {item: 40, page: 7, taiwanese: "有當時仔", romanization: "ū-tang-sî-á", chinese: "有時候", sentence: "彼隻狗有當時仔會出現"},
+            {item: 41, page: 7, taiwanese: "物件", romanization: "mi̍h-kiānn", chinese: "東西", sentence: "好的物件人人愛"},
+            {item: 42, page: 7, taiwanese: "延延", romanization: "iân-tshiân", chinese: "延宕", sentence: "你毋通去延延著"},
+            {item: 43, page: 7, taiwanese: "閣會", romanization: "koh-ē", chinese: "還會", sentence: "伊毋但會飛閣會吼"},
+            {item: 44, page: 7, taiwanese: "工", romanization: "kang", chinese: "天", sentence: "我愛去下港兩工"},
+            {item: 45, page: 7, taiwanese: "揣", romanization: "tshuē", chinese: "找", sentence: "你到底咧揣啥"},
+            {item: 46, page: 7, taiwanese: "當咧", romanization: "tng-leh", chinese: "正在", sentence: "阿母當咧煮飯"},
+            {item: 47, page: 7, taiwanese: "掛", romanization: "kuà", chinese: "戴", sentence: "喙罨愛掛予好"},
+            {item: 48, page: 7, taiwanese: "喙罨", romanization: "tshuì-am", chinese: "口罩", sentence: "你的喙罨的花草誠媠"},
+            {item: 49, page: 7, taiwanese: "手囊", romanization: "tshiú-lông", chinese: "袖套", sentence: "愛掛手囊才袂曝傷"},
+            {item: 50, page: 7, taiwanese: "目鏡", romanization: "ba̍k-kiànn", chinese: "眼鏡", sentence: "這支目鏡真正有貴"},
+            {item: 51, page: 7, taiwanese: "貯", romanization: "té", chinese: "裝", sentence: "共這支罐仔貯予滿"},
+            {item: 52, page: 7, taiwanese: "滇", romanization: "tīnn", chinese: "滿", sentence: "你斟傷滇矣"},
+            {item: 53, page: 7, taiwanese: "按呢", romanization: "án-ne", chinese: "這樣", sentence: "我按呢講敢會使"},
+            {item: 54, page: 7, taiwanese: "規身軀", romanization: "kui-sing-khu", chinese: "全身", sentence: "我規身軀攏足疼的"},
+            {item: 55, page: 7, taiwanese: "密喌喌", romanization: "ba̍t-tsiuh-tsiuh", chinese: "緊密", sentence: "窗仔關甲密喌喌"},
+            {item: 56, page: 7, taiwanese: "傱", romanization: "tsông", chinese: "衝", sentence: "莫佇遐傱來傱去"},
+            {item: 57, page: 7, taiwanese: "規工", romanization: "kui-kang", chinese: "整天", sentence: "伊已經吼規工矣"},
+            {item: 58, page: 7, taiwanese: "呔", romanization: "thài", chinese: "怎麼", sentence: "呔有可能會按呢咧"},
+            {item: 59, page: 7, taiwanese: "袂", romanization: "bē/buē", chinese: "不", sentence: "我強欲袂赴矣"},
+            {item: 60, page: 7, taiwanese: "忝頭", romanization: "thiam-thâu", chinese: "累", sentence: "今仔日真正有忝頭"},
+            {item: 61, page: 8, taiwanese: "兜", romanization: "tau", chinese: "家", sentence: "阮兜欲搬厝矣"},
+            {item: 62, page: 8, taiwanese: "阮", romanization: "gún", chinese: "我們", sentence: "阮厝邊攏真好鬥陣"},
+            {item: 63, page: 8, taiwanese: "佇", romanization: "tī", chinese: "在", sentence: "你莫佇遐講人的閒仔話"},
+            {item: 64, page: 8, taiwanese: "開講", romanization: "khai-káng", chinese: "聊天", sentence: "伊定定來揣你開講"},
+            {item: 65, page: 8, taiwanese: "雄雄", romanization: "hiông-hiông", chinese: "突然", sentence: "伊雄雄走出來，驚著人"},
+            {item: 66, page: 8, taiwanese: "放送", romanization: "hòng-sàng", chinese: "播放", sentence: "彼齣戲是逐禮拜三放送的"},
+            {item: 67, page: 8, taiwanese: "䆀", romanization: "bái", chinese: "不好", sentence: "我感覺這袂䆀食"},
+            {item: 68, page: 8, taiwanese: "透早", romanization: "thàu-tsá", chinese: "早上", sentence: "透早誠冷，愛加疊一領"},
+            {item: 69, page: 8, taiwanese: "予", romanization: "hōo", chinese: "給", sentence: "這是阿母欲予你的"},
+            {item: 70, page: 8, taiwanese: "毋甘", romanization: "m̄-kam", chinese: "心疼", sentence: "真正毋甘彼隻狗仔"},
+            {item: 71, page: 8, taiwanese: "遐", romanization: "hia", chinese: "那裡", sentence: "遐的攏隨在你提"},
+            {item: 72, page: 8, taiwanese: "會使", romanization: "ē-sái", chinese: "可以", sentence: "你會使食飽才轉去"},
+            {item: 73, page: 8, taiwanese: "莫", romanization: "mài", chinese: "不要", sentence: "莫閣講彼種話矣"},
+            {item: 74, page: 8, taiwanese: "遮爾", romanization: "tsiah-nī", chinese: "這麼", sentence: "遮的風景是遮爾仔媠"},
+            {item: 75, page: 8, taiwanese: "煞", romanization: "suah", chinese: "卻", sentence: "伊今仔來，煞欲隨轉去"},
+            {item: 76, page: 8, taiwanese: "落去", romanization: "lo̍h-khì", chinese: "下去", sentence: "足懸的，毋通按呢跳落去"},
+            {item: 77, page: 8, taiwanese: "彼", romanization: "hit", chinese: "那", sentence: "彼種物件毋通磕"},
+            {item: 78, page: 8, taiwanese: "翁仔某", romanization: "ang-á-bóo", chinese: "夫妻", sentence: "𪜶翁仔某感情誠好"},
+            {item: 79, page: 8, taiwanese: "三不五時", romanization: "sam-put-gōo-sî", chinese: "不時", sentence: "你三不五時就愛來行行咧"},
+            {item: 80, page: 8, taiwanese: "窒", romanization: "that", chinese: "塞", sentence: "這馬當咧窒車"},
+            {item: 81, page: 8, taiwanese: "莫怪", romanization: "bo̍k-kuài", chinese: "難怪", sentence: "鑿著釘仔矣莫怪會無風"},
+            {item: 82, page: 8, taiwanese: "開拓", romanization: "khai-thok", chinese: "開拓", sentence: "若欲著等咱就愛開拓眼界"},
+            {item: 83, page: 8, taiwanese: "利純", romanization: "lī-sûn", chinese: "利益", sentence: "賣冰的利純誠好"},
+            {item: 84, page: 8, taiwanese: "好好仔", romanization: "hó-hó-á", chinese: "好好地", sentence: "你著好好仔佮伊參詳"},
+            {item: 85, page: 8, taiwanese: "較", romanization: "khah", chinese: "比較", sentence: "按呢敢有較好？"}
+        ];
+
+        // 遊戲狀態
+        let gameMode = null;
+        let questionCount = null;
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let selectedAnswer = null;
+
+        // 音效創建函數
+        function createAudioContext() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            return audioContext;
+        }
+
+        function playCorrectSound() {
+            try {
+                const audioContext = createAudioContext();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1);
+                oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2);
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log('Audio not supported');
+            }
+        }
+
+        function playIncorrectSound() {
+            try {
+                const audioContext = createAudioContext();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(220, audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(196, audioContext.currentTime + 0.15);
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.4);
+            } catch (e) {
+                console.log('Audio not supported');
+            }
+        }
+
+        // 選單功能
+        function selectGameMode(mode) {
+            gameMode = mode;
+            document.getElementById('mode1').parentNode.querySelectorAll('.menu-button').forEach(btn => btn.classList.remove('selected'));
+            document.getElementById(mode === 'taiwanese' ? 'mode1' : 'mode2').classList.add('selected');
+            updateStartButton();
+        }
+
+        function selectQuestionCount(count) {
+            questionCount = count;
+            document.getElementById(`count${count}`).parentNode.querySelectorAll('.menu-button').forEach(btn => btn.classList.remove('selected'));
+            document.getElementById(`count${count}`).classList.add('selected');
+            updateStartButton();
+        }
+
+        function updateStartButton() {
+            const startButton = document.getElementById('startButton');
+            if (gameMode && questionCount) {
+                startButton.disabled = false;
+            } else {
+                startButton.disabled = true;
+            }
+        }
+
+        function startGame() {
+            if (!gameMode || !questionCount) return;
+            
+            const shuffled = [...questionDatabase].sort(() => 0.5 - Math.random());
+            currentQuestions = shuffled.slice(0, questionCount);
+            currentQuestionIndex = 0;
+            userAnswers = new Array(questionCount).fill(null);
+            
+            document.getElementById('menuScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = currentQuestions[currentQuestionIndex];
+            const correctAnswer = gameMode === 'taiwanese' ? question.taiwanese : question.romanization;
+            
+            document.getElementById('currentItem').textContent = question.item;
+            document.getElementById('currentPage').textContent = question.page;
+            document.getElementById('chineseTranslation').textContent = question.chinese;
+            document.getElementById('questionCounter').textContent = `${currentQuestionIndex + 1}/${questionCount}`;
+            
+            const progress = ((currentQuestionIndex + 1) / questionCount) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+            
+            const options = [correctAnswer];
+            const otherQuestions = questionDatabase.filter(q => q !== question);
+            
+            while (options.length < 4) {
+                const randomQuestion = otherQuestions[Math.floor(Math.random() * otherQuestions.length)];
+                const wrongAnswer = gameMode === 'taiwanese' ? randomQuestion.taiwanese : randomQuestion.romanization;
+                if (!options.includes(wrongAnswer)) {
+                    options.push(wrongAnswer);
+                }
+            }
+            
+            const shuffledOptions = options.sort(() => 0.5 - Math.random());
+            
+            let questionText;
+            if (gameMode === 'taiwanese') {
+                questionText = question.sentence.replace(correctAnswer, '<span class="blank">______</span>');
+            } else {
+                questionText = question.sentence.replace(question.taiwanese, '<span class="blank">______</span>');
+            }
+            document.getElementById('questionText').innerHTML = questionText;
+            
+            shuffledOptions.forEach((option, index) => {
+                const button = document.getElementById(`option${index}`);
+                const textElement = document.getElementById(`optionText${index}`);
+                textElement.textContent = option;
+                
+                button.className = 'option-button';
+                button.disabled = false;
+                
+                adjustFontSize(textElement, option);
+            });
+            
+            selectedAnswer = null;
+            updateNavigationButtons();
+        }
+
+        function adjustFontSize(element, text) {
+            let fontSize = 1.8;
+            
+            const screenWidth = window.innerWidth;
+            if (screenWidth <= 480) {
+                fontSize = 1.8;
+            } else if (screenWidth <= 768) {
+                fontSize = 1.9;
+            }
+            
+            if (text.length > 15) {
+                fontSize *= 0.85;
+            } else if (text.length > 10) {
+                fontSize *= 0.92;
+            }
+            
+            if (/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(text) || text.includes('/')) {
+                fontSize *= 0.92;
+            }
+            
+            element.style.fontSize = `${fontSize}rem`;
+        }
+
+        function selectAnswer(optionIndex) {
+            const question = currentQuestions[currentQuestionIndex];
+            const correctAnswer = gameMode === 'taiwanese' ? question.taiwanese : question.romanization;
+            const selectedText = document.getElementById(`optionText${optionIndex}`).textContent;
+            const button = document.getElementById(`option${optionIndex}`);
+            
+            if (selectedText === correctAnswer) {
+                selectedAnswer = optionIndex;
+                userAnswers[currentQuestionIndex] = selectedText;
+                
+                for (let i = 0; i < 4; i++) {
+                    const btn = document.getElementById(`option${i}`);
+                    const text = document.getElementById(`optionText${i}`).textContent;
+                    btn.disabled = true;
+                    
+                    if (text === correctAnswer) {
+                        btn.classList.add('correct');
+                    }
+                }
+                
+                playCorrectSound();
+                updateNavigationButtons();
+            } else {
+                button.classList.add('incorrect');
+                button.disabled = true;
+                playIncorrectSound();
+            }
+        }
+
+        function updateNavigationButtons() {
+            const prevButton = document.getElementById('prevButton');
+            const nextButton = document.getElementById('nextButton');
+            
+            prevButton.disabled = currentQuestionIndex === 0;
+            nextButton.disabled = currentQuestionIndex === questionCount - 1;
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+                
+                if (userAnswers[currentQuestionIndex] !== null) {
+                    showPreviousAnswer();
+                }
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questionCount - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+                
+                if (userAnswers[currentQuestionIndex] !== null) {
+                    showPreviousAnswer();
+                }
+            }
+        }
+
+        function showPreviousAnswer() {
+            const question = currentQuestions[currentQuestionIndex];
+            const correctAnswer = gameMode === 'taiwanese' ? question.taiwanese : question.romanization;
+            const userAnswer = userAnswers[currentQuestionIndex];
+            
+            for (let i = 0; i < 4; i++) {
+                const button = document.getElementById(`option${i}`);
+                const text = document.getElementById(`optionText${i}`).textContent;
+                button.disabled = true;
+                
+                if (text === correctAnswer) {
+                    button.classList.add('correct');
+                } else if (text === userAnswer) {
+                    button.classList.add('incorrect');
+                    selectedAnswer = i;
+                }
+            }
+        }
+
+        function backToMenu() {
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('menuScreen').classList.remove('hidden');
+            
+            gameMode = null;
+            questionCount = null;
+            document.querySelectorAll('.menu-button').forEach(btn => btn.classList.remove('selected'));
+            updateStartButton();
+        }
+
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('selectstart', e => e.preventDefault());
+        document.addEventListener('dragstart', e => e.preventDefault());
+
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('gameScreen').classList.contains('hidden')) return;
+            
+            if (e.key >= '1' && e.key <= '4') {
+                const optionIndex = parseInt(e.key) - 1;
+                if (selectedAnswer === null) {
+                    selectAnswer(optionIndex);
+                }
+            } else if (e.key === 'ArrowLeft') {
+                previousQuestion();
+            } else if (e.key === 'ArrowRight') {
+                nextQuestion();
+            }
+        });
+
+        window.addEventListener('resize', function() {
+            if (!document.getElementById('gameScreen').classList.contains('hidden')) {
+                for (let i = 0; i < 4; i++) {
+                    const textElement = document.getElementById(`optionText${i}`);
+                    if (textElement && textElement.textContent) {
+                        adjustFontSize(textElement, textElement.textContent);
+                    }
+                }
+            }
+        });
+
+        // Element SDK 配置
+        const defaultConfig = {
+            main_title: "選詞塌空",
+            sub_title: "第1課 美食外送"
+        };
+
+        async function onConfigChange(config) {
+            document.getElementById('mainTitle').textContent = config.main_title || defaultConfig.main_title;
+            document.getElementById('subTitle').textContent = config.sub_title || defaultConfig.sub_title;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["main_title", config.main_title || defaultConfig.main_title],
+                ["sub_title", config.sub_title || defaultConfig.sub_title]
+            ]);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+    </script>
+ <div class="credit-src" style="position:fixed;right:4px;bottom:2px;z-index:2147483647;max-width:calc(100% - 8px);pointer-events:none;font:11px/1.4 sans-serif;color:#333;background:rgba(255,255,255,.72);padding:1px 6px;border-radius:4px;text-align:right;">育達文化事業股份有限公司授權使用｜© 2026 詹宗龍</div>
+<script id="md-fit-js">
+/* 選項文字配合外框自動放大縮小（儘可能最大化）— © 2026 詹宗龍 */
+(function(){
+function fitOne(b){var t=b.querySelector('[id^="optionText"]');if(!t||!b.offsetWidth)return;
+var cs=getComputedStyle(b);
+var w=b.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2,h=b.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2;
+if(w<20||h<10)return;w=Math.floor(w);t.style.maxWidth=w+'px';t.style.fontWeight='bold';
+var lo=10,hi=Math.max(12,Math.min(h*0.8,260)),best=lo;
+for(var i=0;i<14;i++){var m=(lo+hi)/2;t.style.fontSize=m+'px';if(t.scrollWidth<=t.clientWidth+1&&t.offsetHeight<=h*0.94){best=m;lo=m;}else hi=m;}
+t.style.fontWeight='';t.style.fontSize=Math.floor(best)+'px';}
+function fitAll(){document.querySelectorAll('.option-button').forEach(fitOne);}
+var raf=0;function later(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){raf=requestAnimationFrame(fitAll);});}
+window.mdFitOptions=later;
+if(typeof window.adjustFontSize==='function'){var o=window.adjustFontSize;window.adjustFontSize=function(e,s){o(e,s);later();};}
+if(window.ResizeObserver){var g=document.querySelector('.options-grid');if(g)new ResizeObserver(later).observe(g);}
+window.addEventListener('resize',later);window.addEventListener('orientationchange',later);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+})();
+</script>
+<!-- md-fs：浮動全螢幕切換鈕 © 2026 詹宗龍（臺中市明道中學） -->
+<style id="md-fs-css">
+#md-fs-btn{position:fixed;right:4px;top:4px;left:auto;bottom:auto;z-index:2147483646;width:40px;height:40px;padding:0;margin:0;border:2px solid #FFD400;border-radius:50%;background:rgba(17,17,17,.8);color:#FFD400;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.55;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:opacity .15s;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#md-fs-btn[hidden]{display:none}
+#md-fs-btn:hover,#md-fs-btn:focus-visible,#md-fs-btn.drag{opacity:1;outline:none}
+#md-fs-btn.drag{cursor:grabbing}
+#md-fs-btn svg{width:22px;height:22px;display:block;pointer-events:none}
+#md-fs-btn .md-fs-exit{display:none}
+#md-fs-btn.on .md-fs-enter{display:none}
+#md-fs-btn.on .md-fs-exit{display:block}
+@media print{#md-fs-btn{display:none}}
+</style>
+<button type="button" id="md-fs-btn" title="全螢幕（可拖曳移位）" aria-label="全螢幕" hidden>
+<svg class="md-fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+<svg class="md-fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+</button>
+<script id="md-fs-js">
+(function(){
+ var b=document.getElementById('md-fs-btn'),d=document,e=d.documentElement,K='md-fs-pos';
+ var req=e.requestFullscreen||e.webkitRequestFullscreen||e.msRequestFullscreen;
+ var ok=d.fullscreenEnabled||d.webkitFullscreenEnabled||d.msFullscreenEnabled;
+ if(!b||!req||ok===false){return;}
+ b.hidden=false;
+ function cur(){return d.fullscreenElement||d.webkitFullscreenElement||d.msFullscreenElement;}
+ function sync(){var on=!!cur();b.classList.toggle('on',on);var t=on?'取消全螢幕':'全螢幕';b.title=t+'（可拖曳移位）';b.setAttribute('aria-label',t);}
+ function toggle(){
+  if(cur()){(d.exitFullscreen||d.webkitExitFullscreen||d.msExitFullscreen).call(d);}
+  else{var p=req.call(e);if(p&&p.catch){p.catch(function(){});}}
+ }
+ var pos=null;
+ function place(){
+  if(!pos)return;
+  var w=b.offsetWidth||40,h=b.offsetHeight||40;
+  var x=Math.max(0,Math.min(innerWidth-w,pos.x*innerWidth)),y=Math.max(0,Math.min(innerHeight-h,pos.y*innerHeight));
+  b.style.left=x+'px';b.style.top=y+'px';b.style.right='auto';b.style.bottom='auto';
+ }
+ try{var s=JSON.parse(localStorage.getItem(K)||'null');if(s&&isFinite(s.x)&&isFinite(s.y))pos=s;}catch(_){}
+ place();addEventListener('resize',place);
+ var st=null,moved=false;
+ b.addEventListener('pointerdown',function(ev){if(ev.button>0)return;var r=b.getBoundingClientRect();st={x:ev.clientX,y:ev.clientY,ox:ev.clientX-r.left,oy:ev.clientY-r.top};moved=false;try{b.setPointerCapture(ev.pointerId);}catch(_){}});
+ b.addEventListener('pointermove',function(ev){
+  if(!st)return;
+  if(!moved&&Math.abs(ev.clientX-st.x)+Math.abs(ev.clientY-st.y)<8)return;
+  moved=true;b.classList.add('drag');
+  pos={x:(ev.clientX-st.ox)/innerWidth,y:(ev.clientY-st.oy)/innerHeight};place();
+ });
+ function end(){if(!st)return;st=null;b.classList.remove('drag');if(moved){try{localStorage.setItem(K,JSON.stringify(pos));}catch(_){}}}
+ b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
+ b.addEventListener('click',function(ev){
+  ev.preventDefault();ev.stopPropagation();
+  if(moved){moved=false;return;}
+  toggle();b.blur();
+ });
+ d.addEventListener('fullscreenchange',sync);d.addEventListener('webkitfullscreenchange',sync);
+ sync();
+})();
+</script>
+<!-- /md-fs -->
+<!-- md-all：入口頁「全部」題數鈕，題庫全部亂數出題（© 2026 詹宗龍） -->
+<script id="md-all-js">
+function mdSelectAll(btn){
+ questionCount=questionDatabase.length;
+ btn.parentNode.querySelectorAll('.menu-button').forEach(function(b){b.classList.remove('selected');});
+ btn.classList.add('selected');
+ updateStartButton();
+}
+</script>
+<!-- /md-all -->
+<!-- md-menufull：入口頁橫放滿版、物件隨螢幕放大（© 2026 詹宗龍） -->
+<style id="md-menufull">/*md-dvh*/
+@media (orientation: landscape){
+ html body .container:has(#menuScreen:not(.hidden)){width:100%;max-width:none;margin:0;height:calc(100vh - 22px);min-height:0;padding:1.6vh 2vw 0;box-sizing:border-box;justify-content:stretch;align-items:stretch;overflow:hidden}
+ html body .menu-screen:not(.hidden){flex:1 1 auto;min-height:0;width:100%;max-width:none;margin:0 0 1vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-evenly;align-items:stretch;padding:2vh 3vw;border-radius:clamp(16px,2.4vh,30px)}
+ html body .menu-screen .title{margin:0;line-height:1.15;font-size:clamp(20px,min(4.8vw,9vh),88px)}
+ html body .menu-screen .subtitle{margin:0;font-size:clamp(12px,min(2.4vw,4.4vh),40px)}
+ html body .menu-screen .menu-section{margin:0}
+ html body .menu-screen .menu-label{font-size:clamp(13px,min(2.4vw,4.6vh),44px);margin-bottom:1.4vh}
+ html body .menu-screen .button-group{gap:1.4vw;flex-wrap:nowrap}
+ html body .menu-screen .menu-button{flex:1 1 0;min-width:0;padding:2.4vh 0.6vw;white-space:nowrap;font-size:clamp(12px,min(2.6vw,5.4vh),52px)}
+ html body .menu-screen .start-button{align-self:center;margin:0;padding:2vh 8vw;font-size:clamp(13px,min(2.8vw,5.8vh),56px)}
+ html body .menu-screen .md-quiz-link-wrap{margin:0}
+ html body .menu-screen a.md-quiz-link{font-size:clamp(12px,min(2.2vw,4.4vh),40px);padding:0.9vh 2.6vw}
+ html body .menu-screen .md-quiz-link-hint{font-size:clamp(10px,min(1.3vw,2.8vh),24px);margin-top:0.6vh}
+}
+</style>
+<!-- /md-menufull -->
+<!-- md-gmenu3 -->
+<!-- md-gmenu3：課堂遊戲入口頁黑黃白版型 © 2026 詹宗龍（臺中明道中學） -->
+<style id="md-gmenu3-css">
+#g3{--k:#111111;--k2:#2A2A2A;--k3:#3a3a3a;--y:#FFD400;--w:#FFFFFF;--g:#F5F5F5;display:none}
+html body.g3-menu{overflow:hidden!important;background:#111111!important}
+html body.g3-menu #g3{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:var(--k);color:var(--w);font-family:tauhu-oo,"Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden}
+#g3 *{box-sizing:border-box}
+#g3 .g3-head{flex:none;display:flex;align-items:center;gap:clamp(10px,1.2vw,18px);padding:clamp(8px,1.6vh,16px) clamp(70px,6vw,90px) clamp(8px,1.6vh,16px) clamp(16px,2.4vw,32px);border-bottom:4px solid var(--y)}
+#g3 .g3-tag{flex:none;background:var(--y);color:var(--k);font-weight:900;font-size:clamp(13px,min(1.6vw,3vh),24px);padding:.3em .9em;border-radius:999px;letter-spacing:.08em}
+html body #g3 .g3-title{flex:1 1 auto;min-width:0;margin:0;text-align:left;background:none!important;-webkit-text-fill-color:var(--y)!important;color:var(--y)!important;text-shadow:none!important;font-weight:900;font-size:clamp(20px,min(3.2vw,6.4vh),52px);line-height:1.2;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#g3 .g3-book{flex:none;color:var(--w);border:2px solid var(--w);border-radius:999px;padding:.25em .9em;font-weight:700;font-size:clamp(12px,min(1.3vw,2.6vh),20px);opacity:.9}
+#g3 .g3-body{flex:1 1 0;min-height:0;display:flex;gap:clamp(12px,2vw,28px);padding:clamp(10px,2.2vh,26px) clamp(16px,2.4vw,32px) 28px}
+#g3 .g3-main{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column;gap:clamp(10px,2vh,22px)}
+#g3 .g3-step{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.6vh,18px);background:var(--k2);border:2px solid var(--k3);border-radius:18px;padding:clamp(10px,2vh,22px) clamp(12px,1.6vw,24px)}
+#g3 .g3-h{flex:none;color:var(--y);font-weight:900;font-size:clamp(14px,min(1.8vw,3.4vh),30px);letter-spacing:.06em;display:flex;align-items:center;gap:.5em}
+#g3 .g3-h b{display:inline-flex;align-items:center;justify-content:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--y);color:var(--k);font-size:.85em}
+#g3 .g3-side{flex:0 0 clamp(240px,27vw,420px);min-height:0;display:flex;flex-direction:column;gap:clamp(8px,1.8vh,18px);background:var(--k2);border:2px solid var(--k3);border-radius:18px;padding:clamp(12px,2.2vh,24px) clamp(12px,1.4vw,22px);overflow:auto}
+#g3 .g3-sum{display:flex;flex-direction:column;gap:.4em;background:var(--k);border-radius:12px;padding:.8em 1em;font-size:clamp(13px,min(1.4vw,2.8vh),22px);line-height:1.3}
+#g3 .g3-sum div{display:flex;gap:.6em}
+#g3 .g3-sum span{flex:none;color:#aaa}
+#g3 .g3-sum strong{color:var(--w);font-weight:900;min-width:0;overflow-wrap:anywhere}
+#g3 .g3-sum strong.off{color:#777;font-weight:500}
+#g3 .g3-sep{flex:none;height:1px;background:#444}
+#g3 .g3-gap{flex:1 1 0}
+#g3 .g3-main.g3-one{justify-content:center}
+#g3 .g3-main.g3-one .g3-step{flex:none;padding-top:clamp(16px,4vh,48px);padding-bottom:clamp(16px,4vh,48px)}
+html body #g3 .g3-main.g3-one .g3-grp{flex:none;height:clamp(70px,34vh,320px);max-height:none}
+/* 按鈕群組（原容器搬進來） */
+html body #g3 .g3-grp{all:unset;box-sizing:border-box;display:grid;gap:clamp(8px,1.2vw,16px);width:100%;flex:1 1 0;min-height:0;max-height:clamp(60px,30vh,260px)}
+html body #g3 .g3-grp>*:not(button):not(.qty-btn){display:none!important}
+html body #g3 .g3-grp>button,html body #g3 .g3-grp>.qty-btn{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex!important;align-items:center;justify-content:center;gap:.5em;min-width:0;min-height:0;margin:0;text-align:center;overflow:visible;background:var(--w);color:var(--k);border:3px solid var(--w);border-radius:16px;font-family:tauhu-oo,"Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:900;line-height:1.15;white-space:nowrap;transition:transform .12s,background .12s,border-color .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
+html body #g3 .g3-grp>[hidden]{display:none!important}
+html body #g3 .g3-grp>*>*{pointer-events:none}
+html body #g3 .g3-grp>*:hover,html body #g3 .g3-grp>*:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 3px var(--y);outline:none}
+html body #g3 .g3-grp>.selected{background:var(--y)!important;border-color:var(--y)!important;color:var(--k)!important;box-shadow:0 0 0 4px var(--w)!important}
+html body #g3 .g3-grp>*::before,html body #g3 .g3-grp>*::after{content:none!important;animation:none!important}
+html body #g3 .g3-grp>.selected::before{all:unset;content:"✓"!important;position:absolute;top:-.55em;right:-.4em;width:1.5em;height:1.5em;border-radius:50%;background:var(--k);color:var(--y);border:3px solid var(--y);display:flex;align-items:center;justify-content:center;font-size:clamp(11px,min(1.1vw,2.2vh),18px);font-weight:900}
+/* 題數 */
+html body #g3 .g3-grp.g3-cnt>*{font-size:clamp(18px,min(3vw,6.4vh),58px)}
+html body #g3 .g3-grp.g3-cnt>.g3-n::after{all:unset;content:"題"!important;font-size:.45em;font-weight:700;margin-left:.15em;opacity:.65;align-self:center;margin-top:.45em}
+html body #g3 .g3-grp.g3-cnt>.g3-all{font-size:clamp(16px,min(2.4vw,5.2vh),46px)}
+/* 遊戲方式 */
+html body #g3 .g3-grp.g3-mode>*{justify-content:flex-start;padding:0 clamp(8px,1.1vw,20px);font-size:clamp(14px,min(1.9vw,4.4vh),40px);white-space:nowrap}
+html body #g3 .g3-grp.g3-mode.g3-m4{grid-template-columns:repeat(2,1fr)!important;grid-auto-rows:1fr;max-height:clamp(90px,34vh,300px)}
+#g3 .g3-ico{flex:none;width:2em;height:2em;border-radius:50%;background:var(--k);color:var(--y);display:inline-flex;align-items:center;justify-content:center;font-size:.9em;font-weight:900;letter-spacing:0}
+#g3 .g3-ico svg{width:58%;height:58%}
+#g3 .g3-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;text-align:left;white-space:nowrap}
+#g3 .g3-txt small{font-size:.58em;font-weight:700;opacity:.65;margin-top:.25em}
+/* 開始鈕 */
+html body #g3 .g3-start{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:clamp(54px,13vh,130px);padding:.4em .6em;border-radius:16px;background:var(--y)!important;color:var(--k)!important;border:3px solid var(--y)!important;font-family:tauhu-oo,"Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:900;font-size:clamp(18px,min(2.4vw,5vh),44px);line-height:1.2;letter-spacing:.06em;transition:transform .12s,background .12s;box-shadow:0 6px 0 #b39500!important;opacity:1!important}
+html body #g3 .g3-start:not(:disabled):hover,html body #g3 .g3-start:not(:disabled):focus-visible{transform:translateY(-2px);outline:none;background:#ffe14d!important}
+html body #g3 .g3-start:not(:disabled):active{transform:translateY(4px);box-shadow:0 2px 0 #b39500!important}
+html body #g3 .g3-start:disabled{cursor:not-allowed;background:transparent!important;color:#888!important;border:3px dashed #555!important;box-shadow:none!important;font-size:clamp(14px,min(1.6vw,3.4vh),28px);letter-spacing:.02em}
+/* 線上測驗 */
+html body #g3 .md-quiz-link-wrap{all:unset;display:block}
+html body #g3 a.md-quiz-link{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:.6em;width:100%;padding:clamp(8px,1.6vh,16px) clamp(10px,1vw,16px);border-radius:14px;background:var(--k);color:var(--y);border:3px solid var(--y);font-family:tauhu-oo,"Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:900;font-size:clamp(14px,min(1.6vw,3.2vh),26px);line-height:1.2;transition:background .12s,color .12s,transform .12s}
+html body #g3 a.md-quiz-link:hover,html body #g3 a.md-quiz-link:focus-visible{background:var(--y);color:var(--k);transform:translateY(-2px);outline:none}
+html body #g3 a.md-quiz-link .g3-sub{display:block;text-wrap:balance;font-size:.6em;font-weight:500;opacity:.8;margin-top:.2em}
+html body #g3 .md-quiz-link-hint{display:none}
+/* 矮螢幕橫放（手機橫拿） */
+@media (orientation:landscape) and (max-height:520px){
+ #g3 .g3-head{padding-top:4px;padding-bottom:4px;border-bottom-width:3px}
+ #g3 .g3-body{padding:8px 12px 24px;gap:10px}
+ #g3 .g3-main{gap:8px}
+ #g3 .g3-step{padding:6px 10px;gap:6px;border-radius:12px}
+ #g3 .g3-side{padding:8px 10px;gap:6px;border-radius:12px}
+ #g3 .g3-sum{padding:.4em .7em;font-size:12px}
+ #g3 .g3-sep,#g3 .g3-txt small,html body #g3 a.md-quiz-link .g3-sub{display:none}
+ html body #g3 .g3-grp>button,html body #g3 .g3-grp>.qty-btn{border-radius:10px;border-width:2px}
+ html body #g3 .g3-start{min-height:44px;border-radius:12px;box-shadow:0 3px 0 #b39500}
+ html body #g3 a.md-quiz-link{padding:6px 10px;border-width:2px;border-radius:12px}
+}
+/* 直放（手機） */
+@media (orientation:portrait){
+ html body.g3-menu #g3{overflow-y:auto}
+ #g3 .g3-head{flex-wrap:wrap;padding-right:64px;row-gap:6px}
+ html body #g3 .g3-title{white-space:normal;font-size:clamp(20px,6vw,40px);flex-basis:100%;order:3}
+ #g3 .g3-body{flex:none;flex-direction:column;padding:12px 14px 44px}
+ #g3 .g3-main{flex:none}
+ #g3 .g3-step{flex:none}
+ #g3 .g3-side{flex:none;overflow:visible}
+ #g3 .g3-gap{display:none}
+ html body #g3 .g3-grp,html body #g3 .g3-main.g3-one .g3-grp{flex:none;max-height:none;height:auto}
+ html body #g3 .g3-grp.g3-mode,html body #g3 .g3-grp.g3-mode.g3-m4{grid-template-columns:1fr!important;max-height:none}
+ html body #g3 .g3-grp.g3-mode>*{min-height:clamp(52px,8vh,80px);font-size:clamp(17px,5vw,30px)}
+ html body #g3 .g3-grp.g3-cnt{grid-template-columns:repeat(3,1fr)!important}
+ html body #g3 .g3-grp.g3-cnt>.g3-all{grid-column:span var(--g3span,1)}
+ html body #g3 .g3-grp.g3-cnt>*{min-height:clamp(52px,8vh,80px);font-size:clamp(20px,6.4vw,36px)}
+ html body #g3 .g3-grp.g3-cnt>.g3-all{font-size:clamp(17px,5vw,30px)}
+ #g3 .g3-h{font-size:clamp(16px,4.6vw,24px)}
+ #g3 .g3-sum{font-size:clamp(14px,4vw,20px)}
+ html body #g3 .g3-start{font-size:clamp(20px,6vw,32px);min-height:64px}
+ html body #g3 .g3-start:disabled{font-size:clamp(16px,4.4vw,24px)}
+ html body #g3 a.md-quiz-link{font-size:clamp(17px,4.8vw,24px)}
+}
+@media (orientation:portrait) and (min-width:600px){
+ html body #g3 .g3-grp.g3-mode,html body #g3 .g3-grp.g3-mode.g3-m4{grid-template-columns:repeat(2,1fr)!important}
+}
+</style>
+<script id="md-gmenu3-js">
+(function(){
+ var d=document;if(d.getElementById('g3'))return;
+ var menu=['menu-screen','menuContainer','menuScreen','menu-page'].map(function(i){return d.getElementById(i);}).filter(Boolean)[0];
+ if(!menu)return;
+ var byClass=menu.id==='menuScreen'||menu.id==='menu-page';
+ function isMenu(){return byClass?!menu.classList.contains('hidden'):menu.style.display!=='none';}
+ function txt(sel){var e=menu.querySelector(sel);return e?e.textContent.replace(/\s+/g,' ').trim():'';}
+ var game=txt('h1,.menu-main-title,.title')||'課堂遊戲';
+ var sub=txt('h2,.menu-sub-title,.subtitle');var m=sub.match(/第\s*\d.*$/);if(m)sub=m[0];
+ /* 冊別（由網址代號判斷） */
+ var book='',pm=location.pathname.match(/\/(CHINPING|KANGHSUAN|CHUANHWA|YUDA)-B(\d+)\//);
+ if(pm){var B={'YUDA-B1':'育達全1冊','YUDA-B2':'育達創世紀全1冊','YUDA-B3':'育達長鴻第1冊','YUDA-B4':'育達長鴻第2冊','YUDA-B5':'育達長鴻第3冊','YUDA-B6':'育達長鴻第4冊'},P={CHINPING:'真平',KANGHSUAN:'康軒',CHUANHWA:'全華',YUDA:'育達'};book=B[pm[1]+'-B'+pm[2]]||(P[pm[1]]+'第'+pm[2]+'冊');}
+ /* 找原本元件 */
+ var cntGrp=menu.querySelector('.qty-grid,.question-count-grid,#count-selection');
+ if(!cntGrp){var b5=menu.querySelector('#count5');cntGrp=b5&&b5.parentElement;}
+ var modeGrp=menu.querySelector('.game-mode-grid,#mode-selection');
+ if(!modeGrp){var m1=menu.querySelector('#mode1');modeGrp=m1&&m1.parentElement;}
+ var start=menu.querySelector('.btn-start,#startGameButton,#startButton,#start-game');
+ var quiz=menu.querySelector('.md-quiz-link-wrap');
+ if(!cntGrp||!start)return;
+ /* 版面 */
+ var g=d.createElement('div');g.id='g3';g.setAttribute('role','main');
+ g.innerHTML='<header class="g3-head"><span class="g3-tag"></span><div class="g3-title"></div>'+(book?'<span class="g3-book"></span>':'')+'</header>'+
+  '<div class="g3-body"><section class="g3-main"></section><aside class="g3-side"></aside></div>';
+ g.querySelector('.g3-tag').textContent=game;g.querySelector('.g3-title').textContent=sub;
+ if(book)g.querySelector('.g3-book').textContent=book;
+ var main=g.querySelector('.g3-main'),side=g.querySelector('.g3-side'),n=0;
+ function step(title,grp,cls){var s=d.createElement('div');s.className='g3-step';s.innerHTML='<div class="g3-h"><b>'+(++n)+'</b>'+title+'</div>';
+  grp.classList.add('g3-grp',cls);s.appendChild(grp);main.appendChild(s);}
+ var SVG={ear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-7h3zM3 19a2 2 0 0 0 2 2h1v-7H3z"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>'};
+ var modeNames=[],fitModes=null;
+ if(modeGrp){
+  [].slice.call(modeGrp.children).forEach(function(b){
+   var t=b.textContent.replace(/[🎧👀]/g,'').replace(/\s+/g,'').trim(),ico,small='';
+   if(/^聽/.test(t))ico=SVG.ear;else if(/^看/.test(t))ico=SVG.eye;
+   else if(/台羅|臺羅/.test(t)){ico='Lô';small=game.indexOf('鬥句')>=0?'用台羅拼音鬥句':'選項用台羅拼音';}
+   else {ico='漢';small=game.indexOf('鬥句')>=0?'用台語漢字鬥句':'選項用台語漢字';}
+   b.innerHTML='<span class="g3-ico">'+ico+'</span><span class="g3-txt">'+t+(small?'<small>'+small+'</small>':'')+'</span>';
+   b.setAttribute('data-g3', t);
+  });
+  modeGrp.style.gridTemplateColumns='repeat('+Math.min(modeGrp.children.length,3)+',1fr)';
+  if(modeGrp.children.length>=4)modeGrp.classList.add('g3-m4');
+  /* 方式鈕文字不斷行：放不下就自動縮小字級（老師 2026-11-23） */
+  fitModes=function(){if(!d.body.classList.contains('g3-menu'))return;[].slice.call(modeGrp.children).forEach(function(b){
+   var t=b.querySelector('.g3-txt');if(!t)return;b.style.fontSize='';var fs=parseFloat(getComputedStyle(b).fontSize),i=0;
+   while(t.scrollWidth>t.clientWidth+1&&i<40&&fs>9){fs*=0.95;b.style.fontSize=fs+'px';i++;}});};
+  window.addEventListener('resize',function(){requestAnimationFrame(fitModes);});
+  if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(fitModes);}).observe(modeGrp);
+  if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fitModes);
+  step('選擇遊戲方式',modeGrp,'g3-mode');
+ }
+ var cnts=[].slice.call(cntGrp.children).filter(function(b){return b.matches('button,.qty-btn');});
+ /* 題庫不多於題數時隱藏該題數鈕（用「全部」即可） */
+ var bank=0;try{bank=(typeof db!=='undefined'&&db.length)||(typeof gameData!=='undefined'&&gameData.length)||(typeof questionDatabase!=='undefined'&&questionDatabase.length)||(typeof FULL_GAME_DATA!=='undefined'&&FULL_GAME_DATA.length)||0;}catch(_){}
+ cnts.forEach(function(b){var k=b.textContent.match(/\d+/);if(bank&&k&&b.id!=='md-all-btn'&&+k[0]>=bank&&+k[0]!==5){b.hidden=true;b.classList.remove('selected');}});
+ cnts=cnts.filter(function(b){return !b.hidden;});
+ cnts.forEach(function(b){var k=b.textContent.match(/\d+/);if(k&&b.id!=='md-all-btn'){b.textContent=k[0];b.classList.add('g3-n');b.setAttribute('aria-label',k[0]+'題');}else b.classList.add('g3-all');});
+ cntGrp.style.gridTemplateColumns='repeat('+cnts.length+',1fr)';
+ var al=cntGrp.querySelector('.g3-all');if(al)al.style.setProperty('--g3span',3-(cnts.length-1)%3);
+ step('選擇題數',cntGrp,'g3-cnt');
+ if(!modeGrp)main.classList.add('g3-one');
+ /* 右側面板 */
+ side.innerHTML='<div class="g3-h"><b>'+(++n)+'</b>開始練習</div><div class="g3-sum">'+(modeGrp?'<div><span>方式</span><strong class="g3-sm"></strong></div>':'')+'<div><span>題數</span><strong class="g3-sc"></strong></div></div>';
+ start.classList.add('g3-start');side.appendChild(start);
+ /* 開始鈕文字統一「開始遊戲」（老師 2026-11-23；鬥句原本會被程式改成「開始 N 題測驗」） */
+ function lab(){if(start.textContent!=='開始遊戲')start.textContent='開始遊戲';}
+ lab();new MutationObserver(lab).observe(start,{childList:true,characterData:true,subtree:true});
+ var gp=d.createElement('div');gp.className='g3-gap';side.appendChild(gp);
+ if(quiz){var a=quiz.querySelector('a');if(a){var h=quiz.querySelector('.md-quiz-link-hint');a.innerHTML='<span aria-hidden="true">📝</span><span>線上測驗<span class="g3-sub">'+(h?h.textContent:'另開視窗作答，成績上傳給老師')+'</span></span>';}
+  side.appendChild(quiz);}
+ d.body.appendChild(g);
+ /* 已選摘要 */
+ var sm=side.querySelector('.g3-sm'),sc=side.querySelector('.g3-sc');
+ function sum(){
+  if(sm){var x=modeGrp.querySelector('.selected');sm.textContent=x?x.getAttribute('data-g3'):'尚未選擇';sm.classList.toggle('off',!x);}
+  var y=cntGrp.querySelector('.selected');sc.textContent=y?(y.classList.contains('g3-all')?'全部題目':y.textContent+' 題'):'尚未選擇';sc.classList.toggle('off',!y);
+ }
+ new MutationObserver(sum).observe(g,{subtree:true,attributes:true,attributeFilter:['class']});
+ function sync(){d.body.classList.toggle('g3-menu',isMenu());sum();if(typeof fitModes==='function')requestAnimationFrame(fitModes);}
+ new MutationObserver(sync).observe(menu,{attributes:true,attributeFilter:['style','class']});
+ sync();
+})();
+</script>
+<!-- /md-gmenu3 -->
+
+<!-- md-zh：句子華語翻譯鈕＋全螢幕鈕移到底部按鈕列 © 2026 詹宗龍（臺中明道中學） -->
+<style id="md-zh-css">
+html body .question-text{margin-bottom:0.6vh;margin-bottom:0.6dvh}
+#md-zh-row{flex:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0.8vh 1.2vw;gap:0.8dvh 1.2vw;margin:0 0 1.4vh;margin:0 0 1.4dvh;min-width:0}
+#md-zh-row[hidden]{display:none}
+#md-zh-btn{flex:none;background:#111111;color:#FFD400;border:2px solid #FFD400;border-radius:999px;font-family:inherit;font-weight:bold;cursor:pointer;line-height:1.25;
+ padding:0.5vh 1.8vw;padding:0.5dvh 1.8vw;font-size:clamp(13px,min(3.2vh,1.8vw),30px);font-size:clamp(13px,min(3.2dvh,1.8vw),30px);box-shadow:0 2px 6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+#md-zh-btn:hover{background:#2A2A2A}
+#md-zh-btn[hidden]{display:none}
+#md-zh-text{text-align:center;max-width:100%}
+#md-zh-text{min-width:0;color:#111111;background:#FFFFFF;border:3px solid #111111;border-radius:10px;line-height:1.3;font-weight:bold;
+ padding:0.4vh 1.2vw;padding:0.4dvh 1.2vw;font-size:clamp(14px,min(4vh,2.4vw),48px);font-size:clamp(14px,min(4dvh,2.4vw),48px)}
+#md-zh-text[hidden]{display:none}
+/* 底部按鈕列：返回選單＋全螢幕鈕一組置中，各鈕不重疊 */
+html body .game-controls{display:flex;align-items:stretch;justify-content:space-between;gap:2vw}
+.md-ctl-mid{display:flex;align-items:stretch;gap:1.2vw;flex:none}
+.md-ctl-mid #md-fs-btn{position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;
+ width:auto;height:auto;aspect-ratio:1/1;min-width:36px;opacity:1;border-radius:50%;background:#111111;touch-action:manipulation;cursor:pointer}
+@media (orientation: portrait){
+ #md-zh-row{gap:0.8vh 2.4vw;gap:0.8dvh 2.4vw;margin-bottom:1.2vh;margin-bottom:1.2dvh}
+ #md-zh-btn{padding:0.5vh 4vw;padding:0.5dvh 4vw;font-size:clamp(13px,min(2.4vh,4vw),30px);font-size:clamp(13px,min(2.4dvh,4vw),30px)}
+ #md-zh-text{padding:0.4vh 3vw;padding:0.4dvh 3vw;font-size:clamp(14px,min(3vh,5.2vw),44px);font-size:clamp(14px,min(3dvh,5.2vw),44px)}
+ .md-ctl-mid{gap:2.4vw}
+}
+</style>
+<script id="md-zh-js">
+(function(){
+ var ZH={"遮有誠濟好耍的物件": "這裡有很多好玩的東西", "老師愛你佮伊緊轉去教室": "老師要你和他趕快回教室", "阮兩个攏穿仝色水的鞋仔": "我們兩個都穿同樣顏色的鞋子", "疫情對國家的衝擊真大": "疫情對國家的衝擊很大", "你的報告愛照趨勢行": "你的報告要照著趨勢走", "我慢慢仔共車駛入去": "我慢慢地把車開進去", "真濟人攏無法度食飽": "很多人都沒辦法吃飽", "歡迎逐家參加這个活動": "歡迎大家參加這個活動", "這粒菝仔閣猶未熟啦": "這顆芭樂還沒熟啦", "伊佇遮閣不止仔受歡迎": "他在這裡還非常受歡迎", "彼个選手跳足懸的": "那個選手跳得很高", "你見擺攏講過去": "你每次都說過去了", "我騎oo-tóo-bái來上班": "我騎機車來上班", "這間店的人客會較濟": "這間店的客人會比較多", "伊定定嘛講白賊": "他也常常說謊", "你頭拄仔敢有拄著伊": "你剛才有沒有遇到他", "這兩个攏欲予你的": "這兩個都是要給你的", "𪜶兜敢有馬椅通好借": "他們家有沒有板凳可以借", "伊嘛是閣無來考試": "他也是又沒來考試", "咱兩个食仝款的就好": "我們兩個吃一樣的就好", "你莫閣按呢番矣": "你不要再這樣胡鬧了", "塗跤有一隻鼢鼠": "地上有一隻鼴鼠", "這个狀況真四常": "這種狀況很常見", "你欲買啥物物件": "你要買什麼東西", "菜熥燒通好食": "菜熱一熱才好吃", "你共這罐啉落去": "你把這瓶喝下去", "伊踮遮欲創啥": "他在這裡要做什麼", "你著愛斟酌看": "你要仔細看", "是我抑是伊愛離開": "是我還是他要離開", "電話欲敲幾番": "電話要打幾次", "這種工課無簡單做": "這種工作不容易做", "彼誠臭，毋過真好食": "那個很臭，不過很好吃", "伊吵著欲人抱": "他吵著要人抱", "你愛先去樓跤開門": "你要先去樓下開門", "熱人的果子較好食": "夏天的水果比較好吃", "來一碗燒唿唿的仙草": "來一碗熱呼呼的仙草", "你佮我來去拍籃球": "你和我一起去打籃球", "寒人的天氣使人擋袂牢": "冬天的天氣讓人受不了", "外口真正冷sih-sih": "外面真的冷颼颼", "彼隻狗有當時仔會出現": "那隻狗有時候會出現", "好的物件人人愛": "好的東西人人愛", "你毋通去延延著": "你不可以拖拖拉拉", "伊毋但會飛閣會吼": "牠不但會飛還會叫", "我愛去下港兩工": "我要去南部兩天", "你到底咧揣啥": "你到底在找什麼", "阿母當咧煮飯": "媽媽正在煮飯", "喙罨愛掛予好": "口罩要戴好", "你的喙罨的花草誠媠": "你的口罩花樣很漂亮", "愛掛手囊才袂曝傷": "要戴袖套才不會曬傷", "這支目鏡真正有貴": "這副眼鏡真的很貴", "共這支罐仔貯予滿": "把這個罐子裝滿", "你斟傷滇矣": "你倒得太滿了", "我按呢講敢會使": "我這樣說可以嗎", "我規身軀攏足疼的": "我全身都很痛", "窗仔關甲密喌喌": "窗戶關得緊緊的", "莫佇遐傱來傱去": "不要在那裡衝來衝去", "伊已經吼規工矣": "他已經哭一整天了", "呔有可能會按呢咧": "怎麼可能會這樣呢", "我強欲袂赴矣": "我快要來不及了", "今仔日真正有忝頭": "今天真的很累", "阮兜欲搬厝矣": "我們家要搬家了", "阮厝邊攏真好鬥陣": "我們的鄰居都很好相處", "你莫佇遐講人的閒仔話": "你不要在那裡說別人的閒話", "伊定定來揣你開講": "他常常來找你聊天", "伊雄雄走出來，驚著人": "他突然跑出來，嚇到人", "彼齣戲是逐禮拜三放送的": "那齣戲是每個星期三播出的", "我感覺這袂䆀食": "我覺得這還不錯吃", "透早誠冷，愛加疊一領": "早上很冷，要多加一件衣服", "這是阿母欲予你的": "這是媽媽要給你的", "真正毋甘彼隻狗仔": "真的很心疼那隻小狗", "遐的攏隨在你提": "那些都隨你拿", "你會使食飽才轉去": "你可以吃飽再回去", "莫閣講彼種話矣": "不要再說那種話了", "遮的風景是遮爾仔媠": "這裡的風景是這麼漂亮", "伊今仔來，煞欲隨轉去": "他剛來，卻要馬上回去", "足懸的，毋通按呢跳落去": "很高的，不可以這樣跳下去", "彼種物件毋通磕": "那種東西不可以碰", "𪜶翁仔某感情誠好": "他們夫妻感情很好", "你三不五時就愛來行行咧": "你要時常來走走", "這馬當咧窒車": "現在正在塞車", "鑿著釘仔矣莫怪會無風": "刺到釘子了，難怪會沒氣", "若欲著等咱就愛開拓眼界": "如果想得獎，我們就要開拓眼界", "賣冰的利純誠好": "賣冰的利潤很好", "你著好好仔佮伊參詳": "你要好好地和他商量", "按呢敢有較好？": "這樣有沒有比較好？"};
+ var d=document,qt=d.getElementById('questionText'),gs=d.getElementById('gameScreen');
+ if(!qt||!gs)return;
+ var row=d.createElement('div');row.id='md-zh-row';row.hidden=true;
+ row.innerHTML='<button type="button" id="md-zh-btn" aria-expanded="false">華語翻譯</button><span id="md-zh-text" hidden></span>';
+ qt.parentNode.insertBefore(row,qt.nextSibling);
+ var btn=d.getElementById('md-zh-btn'),txt=d.getElementById('md-zh-text');
+ function show(on){txt.hidden=!on;btn.hidden=on;if(window.mdFitOptions)window.mdFitOptions();}
+ btn.addEventListener('click',function(){show(true);});
+ function upd(){
+  var q=null;try{q=currentQuestions[currentQuestionIndex];}catch(_){}
+  var z=q&&ZH[q.sentence];
+  txt.textContent=z||'';row.hidden=!z;show(false);
+ }
+ if(typeof window.loadQuestion==='function'){var o=window.loadQuestion;window.loadQuestion=function(){var r=o.apply(this,arguments);upd();return r;};}
+ /* 全螢幕鈕：遊戲畫面時放進底部按鈕列（返回選單右邊），選單畫面維持浮動 */
+ var fs=d.getElementById('md-fs-btn'),back=gs.querySelector('.game-controls .back-button');
+ if(fs&&back){
+  var mid=d.createElement('div');mid.className='md-ctl-mid';
+  back.parentNode.insertBefore(mid,back);mid.appendChild(back);
+  mid.addEventListener('pointerdown',function(ev){if(ev.target.closest&&ev.target.closest('#md-fs-btn'))ev.stopPropagation();},true);
+  function dock(){var inGame=!gs.classList.contains('hidden');
+   if(inGame&&fs.parentNode!==mid)mid.appendChild(fs);
+   else if(!inGame&&fs.parentNode===mid)d.body.appendChild(fs);
+   if(window.mdFitOptions)window.mdFitOptions();}
+  new MutationObserver(dock).observe(gs,{attributes:true,attributeFilter:['class']});dock();
+ }
+})();
+</script>
+<!-- /md-zh -->
+<!-- md-zhmode：入口頁華語翻譯公布方式（手動／即時／3秒／5秒／10秒） © 2026 詹宗龍（臺中明道中學） -->
+<style id="md-zhmode-css">
+html body #g3 .g3-grp.g3-zh{grid-template-columns:repeat(5,1fr)!important;max-height:clamp(52px,18vh,150px)}
+html body #g3 .g3-grp.g3-zh>*{justify-content:center;padding:0 clamp(6px,.8vw,14px);font-size:clamp(14px,min(1.7vw,3.8vh),34px);white-space:nowrap}
+#g3 .g3-zh .g3-ico{font-size:.8em}
+#md-zh-btn .md-zh-cd{display:inline-block;margin-left:.4em;min-width:1.4em;padding:0 .3em;border-radius:999px;background:#FFD400;color:#111111}
+@media (orientation:portrait){
+ html body #g3 .g3-grp.g3-zh{grid-template-columns:repeat(6,1fr)!important;max-height:none}
+ html body #g3 .g3-grp.g3-zh>*{grid-column:span 2}
+ html body #g3 .g3-grp.g3-zh>:nth-child(-n+2){grid-column:span 3}
+ html body #g3 .g3-grp.g3-zh>*{min-height:clamp(52px,8vh,80px);font-size:clamp(16px,4.6vw,28px)}
+}
+@media (orientation:landscape) and (max-height:520px){
+ html body #g3 .g3-grp.g3-zh{max-height:none}
+}
+</style>
+<script id="md-zhmode-js">
+(function(){
+ var d=document,g=d.getElementById('g3'),btn=d.getElementById('md-zh-btn'),txt=d.getElementById('md-zh-text');
+ if(!g||!btn||!txt)return;
+ var main=g.querySelector('.g3-main'),side=g.querySelector('.g3-side');if(!main||!side)return;
+ var K='md-zh-mode',OPT=[['manual','手動','手','按鈕才公布'],['now','即時','即','出題就公布'],['3','3 秒','3','3 秒後公布'],['5','5 秒','5','5 秒後公布'],['10','10 秒','10','10 秒後公布']];
+ var mode='manual';try{var s=localStorage.getItem(K);if(s&&OPT.some(function(o){return o[0]===s;}))mode=s;}catch(_){}
+ /* 入口頁：第 3 步「華語翻譯」 */
+ var n=main.querySelectorAll('.g3-step').length+1;
+ var st=d.createElement('div');st.className='g3-step';st.innerHTML='<div class="g3-h"><b>'+n+'</b>華語翻譯</div>';
+ var grp=d.createElement('div');grp.className='g3-grp g3-zh';
+ OPT.forEach(function(o){var b=d.createElement('button');b.type='button';b.setAttribute('data-zh',o[0]);b.setAttribute('data-g3',o[1]);
+  b.innerHTML='<span class="g3-ico">'+o[2]+'</span><span class="g3-txt">'+o[1]+'<small>'+o[3]+'</small></span>';
+  b.addEventListener('click',function(){mode=o[0];try{localStorage.setItem(K,mode);}catch(_){}mark();});grp.appendChild(b);});
+ st.appendChild(grp);main.appendChild(st);
+ var sh=side.querySelector('.g3-h b');if(sh)sh.textContent=n+1;
+ var sum=side.querySelector('.g3-sum'),row=d.createElement('div');row.innerHTML='<span>翻譯</span><strong class="g3-sz"></strong>';if(sum)sum.appendChild(row);
+ function mark(){[].slice.call(grp.children).forEach(function(b){b.classList.toggle('selected',b.getAttribute('data-zh')===mode);});
+  var z=row.querySelector('.g3-sz');if(z)z.textContent=OPT.filter(function(o){return o[0]===mode;})[0][1]+(mode==='manual'?'':'公布');}
+ mark();
+ /* 文字放不下就縮字級 */
+ function fit(){if(!d.body.classList.contains('g3-menu'))return;[].slice.call(grp.children).forEach(function(b){var t=b.querySelector('.g3-txt');b.style.fontSize='';
+  var fs=parseFloat(getComputedStyle(b).fontSize),i=0;while(t&&t.scrollWidth>t.clientWidth+1&&i<40&&fs>9){fs*=0.95;b.style.fontSize=fs+'px';i++;}});}
+ window.addEventListener('resize',function(){requestAnimationFrame(fit);});
+ if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(fit);}).observe(grp);
+ if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);
+ /* 遊戲中：依公布方式自動顯示翻譯（倒數期間仍可按鈕提前公布） */
+ var timer=null,cd=null,LAB='華語翻譯';
+ function stop(){clearInterval(timer);timer=null;if(cd){cd.remove();cd=null;}}
+ function reveal(){stop();if(!btn.hidden)btn.click();}
+ btn.addEventListener('click',stop);
+ function go(){stop();var row=d.getElementById('md-zh-row');if(!row||row.hidden||!txt.textContent)return;
+  if(mode==='now'){reveal();return;}
+  var sec=+mode;if(!sec)return;
+  cd=d.createElement('span');cd.className='md-zh-cd';cd.textContent=sec;btn.appendChild(cd);
+  timer=setInterval(function(){sec--;if(sec<=0)reveal();else if(cd)cd.textContent=sec;},1000);}
+ if(typeof window.loadQuestion==='function'){var o=window.loadQuestion;window.loadQuestion=function(){var r=o.apply(this,arguments);go();return r;};}
+ var gs=d.getElementById('gameScreen');
+ if(gs)new MutationObserver(function(){if(gs.classList.contains('hidden'))stop();}).observe(gs,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+<!-- /md-zhmode -->
+<!--GAMEQR-->
+<!-- 房子鈕（連宗龍的台語課網站，另開分頁）＋全螢幕鈕（按一下進入、再按一下解除）＋QR code 鈕（點了全螢幕顯示本頁 QR code，再點一下畫面或 Esc 關閉）；按鈕固定在頂欄／右上角／播放列，不擋物件。© 2026 詹宗龍（臺中明道中學） -->
+<style>#md-fs-btn{display:none!important}
+#tqr{display:inline-flex;align-items:center;gap:8px;flex:none;margin:0;padding:0}
+#tqr[hidden]{display:none}
+#tqr.float{position:fixed;top:10px;right:10px;z-index:2147483000}
+#g3 .g3-head > .g3-book{margin-left:auto}
+#tqr.inhead{margin:0}
+/* v107：三顆鈕（多房子）→ 手機鈕 32px／≤400px 30px／≤360px 28px、間距縮小；冊別標籤 flex-basis 0＋max-width:max-content，太長時以…縮短而不換行（育達創世紀全1冊）。v100：頁籤＋冊別＋兩顆鈕一律同一列（老師 12-02 手機實測）。舊浮動全螢幕鈕已藏，頂欄右側不必再預留 70px；
+   太窄時冊別標籤可縮（…省略），按鈕不換行 */
+#g3 .g3-head{padding-right:clamp(16px,2.4vw,32px)!important}
+#g3 .g3-head > .g3-book{white-space:nowrap}
+#g3 .g3-head > .g3-tag{white-space:nowrap}
+@media (max-width:480px){#g3 .g3-head > .g3-book{flex:1 1 0px;min-width:0;max-width:-webkit-max-content;max-width:max-content;overflow:hidden;text-overflow:ellipsis}#g3 .g3-head{column-gap:6px!important}#tqr.inhead{gap:4px}#tqr.inhead .tb{width:32px;height:32px;border-radius:8px}#tqr.inhead .qi{width:17px;height:17px}}
+@media (max-width:400px){#g3 .g3-head{column-gap:5px!important}#g3 .g3-head > .g3-book{font-size:12px!important;padding:.28em .6em!important}#tqr.inhead{gap:3px}#tqr.inhead .tb{width:30px;height:30px}#tqr.inhead .qi{width:16px;height:16px}}
+@media (max-width:360px){#g3 .g3-head{column-gap:4px!important;padding-left:8px!important;padding-right:8px!important}#g3 .g3-head > .g3-tag{font-size:12px!important;letter-spacing:.02em!important;padding:.3em .7em!important}#g3 .g3-head > .g3-book{font-size:11px!important;padding:.25em .6em!important}#tqr.inhead{gap:2px}#tqr.inhead .tb{width:28px;height:28px;border-radius:7px}#tqr.inhead .qi{width:15px;height:15px}}
+.tqr-host{position:relative!important;padding-right:160px!important}
+#tqr.mmhead{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:5}
+#tqr.inbar{margin-right:4px}
+#tqr.inrow{margin-left:10px}
+#tqr.incnt{margin-left:auto;gap:6px}
+#tqr.incnt .tb{width:34px;height:34px;border-radius:9px}
+#tqr.incnt .qi{width:18px;height:18px}
+#tqr.inzh{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}
+#tqr.inzh .tb{width:34px;height:34px;border-radius:9px}
+#tqr.inzh .qi{width:18px;height:18px}
+@media (max-width:400px){#tqr.inzh{gap:4px;margin-left:6px}#tqr.inzh .tb{width:30px;height:30px;border-radius:8px}#tqr.inzh .qi{width:16px;height:16px}}
+@media (max-width:360px){#tqr.inzh{gap:3px;margin-left:4px}#tqr.inzh .tb{width:27px;height:27px;border-radius:7px}#tqr.inzh .qi{width:15px;height:15px}}
+/* v105：不用 :has()（舊 Safari 不支援），改由 JS 加 class */
+.tqr-zhspan{display:inline-flex!important;align-items:center;white-space:nowrap;column-gap:.3em}
+.tqr-zhrow{align-items:center!important}
+#tqr.pnow{float:right;margin:0 0 2px 8px;gap:6px}
+#tqr.pnow .tb{width:34px;height:34px}
+#tqr .tb{display:inline-flex;text-decoration:none;align-items:center;justify-content:center;box-sizing:border-box;width:40px;height:40px;margin:0;padding:0;background:#111;color:#FFD400;border:2px solid #FFD400;border-radius:10px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+#tqr.inbar .tb{height:43px;width:43px}
+#tqr .qi{width:20px;height:20px;flex:none}
+#tqr .tb span{display:none}
+#tqr .tb:hover,#tqr .tb:focus-visible{background:#FFD400;color:#111;outline:none}
+#tqrf .ex{display:none}#tqrf.on .en{display:none}#tqrf.on .ex{display:inline}
+#tqrfull{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;background:#fff;color:#111;cursor:pointer;padding:1.5vh 2vw 1vh;box-sizing:border-box;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+#tqrfull[hidden]{display:none}
+#tqrfull .qrimg{width:94vw;height:94vw;max-width:calc(100vh - 48px);max-height:calc(100vh - 48px)}
+@supports (width:min(1px,2px)){#tqrfull .qrimg{width:min(96vw,calc(100vh - 48px));height:min(96vw,calc(100vh - 48px));max-width:none;max-height:none}}
+#tqrfull .qrimg svg{display:block;width:100%;height:100%}
+#tqrfull .qrh{font-size:clamp(12px,1.8vh,18px);color:#777;white-space:nowrap}
+@media (max-width:480px){#tqr.inbar .tb{width:36px;height:36px}.tqr-host{padding-right:136px!important}#tqr.mmhead{right:8px}}
+@media print{#tqr,#tqrfull{display:none!important}}</style>
+<div id="tqr" class="float"><a class="tb" id="tqrh" href="https://sites.google.com/ms.mingdao.edu.tw/tsiam" target="_blank" rel="noopener" title="宗龍的台語課網站" aria-label="宗龍的台語課網站"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>網站首頁</span></a><button type="button" class="tb" id="tqrf" title="全螢幕" aria-label="全螢幕"><svg class="qi en" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h7v2.5H5.5V10H3zm11 0h7v7h-2.5V5.5H14zM3 14h2.5v4.5H10V21H3zm15.5 0H21v7h-7v-2.5h4.5z"/></svg><svg class="qi ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 3H10v7H3V7.5h4.5zM14 3h2.5v4.5H21V10h-7zM3 14h7v7H7.5v-4.5H3zm11 0h7v2.5h-4.5V21H14z"/></svg><span>全螢幕</span></button><button type="button" class="tb" id="tqrb" title="全螢幕顯示本頁 QR code" aria-label="全螢幕顯示本頁 QR code"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm3-3h2v3h-2zm-6 6h3v2h-3zm5 0h3v2h-3z"/></svg><span>QR code</span></button></div>
+<div id="tqrfull" hidden title="點一下關閉"><div class="qrimg"><svg viewBox="0 0 51 51" role="img" aria-label="本頁 QR code：第1課 美食外送"><rect width="51" height="51" fill="#fff"/><path fill="#000" shape-rendering="crispEdges" d="M9 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM18 1h2v1h-2zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM29 1h3v1h-3zM33 1h1v1h-1zM35 1h1v1h-1zM37 1h2v1h-2zM41 1h1v1h-1zM10 2h2v1h-2zM14 2h4v1h-4zM19 2h2v1h-2zM24 2h2v1h-2zM28 2h1v1h-1zM31 2h2v1h-2zM34 2h2v1h-2zM38 2h4v1h-4zM9 3h1v1h-1zM11 3h1v1h-1zM13 3h2v1h-2zM16 3h1v1h-1zM18 3h2v1h-2zM22 3h2v1h-2zM25 3h3v1h-3zM29 3h1v1h-1zM33 3h1v1h-1zM35 3h2v1h-2zM40 3h2v1h-2zM10 4h1v1h-1zM13 4h4v1h-4zM20 4h6v1h-6zM27 4h1v1h-1zM30 4h2v1h-2zM33 4h6v1h-6zM40 4h1v1h-1zM9 5h4v1h-4zM14 5h1v1h-1zM18 5h1v1h-1zM20 5h2v1h-2zM23 5h5v1h-5zM30 5h1v1h-1zM32 5h2v1h-2zM36 5h3v1h-3zM10 6h1v1h-1zM13 6h2v1h-2zM17 6h2v1h-2zM23 6h1v1h-1zM27 6h1v1h-1zM29 6h2v1h-2zM32 6h2v1h-2zM35 6h1v1h-1zM39 6h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM31 7h1v1h-1zM33 7h1v1h-1zM35 7h1v1h-1zM37 7h1v1h-1zM39 7h1v1h-1zM41 7h1v1h-1zM9 8h2v1h-2zM12 8h5v1h-5zM20 8h2v1h-2zM23 8h1v1h-1zM27 8h1v1h-1zM29 8h3v1h-3zM33 8h2v1h-2zM36 8h3v1h-3zM6 9h2v1h-2zM11 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM23 9h5v1h-5zM29 9h1v1h-1zM31 9h2v1h-2zM37 9h2v1h-2zM40 9h2v1h-2zM43 9h1v1h-1zM45 9h1v1h-1zM47 9h1v1h-1zM49 9h1v1h-1zM3 10h1v1h-1zM5 10h2v1h-2zM9 10h1v1h-1zM11 10h4v1h-4zM16 10h3v1h-3zM20 10h3v1h-3zM24 10h2v1h-2zM28 10h1v1h-1zM30 10h1v1h-1zM34 10h11v1h-11zM46 10h3v1h-3zM6 11h2v1h-2zM9 11h1v1h-1zM12 11h2v1h-2zM15 11h1v1h-1zM18 11h3v1h-3zM22 11h6v1h-6zM29 11h2v1h-2zM32 11h1v1h-1zM34 11h2v1h-2zM37 11h3v1h-3zM44 11h1v1h-1zM48 11h2v1h-2zM2 12h5v1h-5zM11 12h2v1h-2zM15 12h2v1h-2zM18 12h1v1h-1zM21 12h1v1h-1zM24 12h3v1h-3zM28 12h2v1h-2zM31 12h5v1h-5zM37 12h3v1h-3zM42 12h2v1h-2zM45 12h1v1h-1zM48 12h1v1h-1zM2 13h2v1h-2zM7 13h2v1h-2zM12 13h1v1h-1zM14 13h4v1h-4zM21 13h2v1h-2zM24 13h2v1h-2zM27 13h5v1h-5zM33 13h3v1h-3zM37 13h1v1h-1zM39 13h2v1h-2zM43 13h4v1h-4zM48 13h2v1h-2zM1 14h1v1h-1zM8 14h1v1h-1zM10 14h6v1h-6zM17 14h1v1h-1zM19 14h2v1h-2zM22 14h1v1h-1zM24 14h3v1h-3zM33 14h1v1h-1zM36 14h1v1h-1zM38 14h1v1h-1zM42 14h6v1h-6zM2 15h1v1h-1zM4 15h4v1h-4zM9 15h1v1h-1zM12 15h2v1h-2zM17 15h6v1h-6zM29 15h2v1h-2zM35 15h2v1h-2zM40 15h2v1h-2zM43 15h3v1h-3zM49 15h1v1h-1zM1 16h1v1h-1zM3 16h4v1h-4zM12 16h1v1h-1zM16 16h1v1h-1zM18 16h4v1h-4zM23 16h2v1h-2zM27 16h1v1h-1zM29 16h1v1h-1zM32 16h3v1h-3zM36 16h1v1h-1zM38 16h1v1h-1zM43 16h1v1h-1zM46 16h2v1h-2zM5 17h1v1h-1zM7 17h1v1h-1zM10 17h2v1h-2zM14 17h4v1h-4zM19 17h1v1h-1zM21 17h1v1h-1zM26 17h2v1h-2zM29 17h9v1h-9zM39 17h1v1h-1zM42 17h3v1h-3zM46 17h2v1h-2zM49 17h1v1h-1zM1 18h1v1h-1zM3 18h1v1h-1zM5 18h2v1h-2zM8 18h3v1h-3zM14 18h1v1h-1zM19 18h1v1h-1zM23 18h3v1h-3zM28 18h1v1h-1zM30 18h2v1h-2zM33 18h4v1h-4zM38 18h2v1h-2zM43 18h1v1h-1zM45 18h1v1h-1zM47 18h1v1h-1zM1 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM19 19h2v1h-2zM22 19h2v1h-2zM25 19h1v1h-1zM29 19h2v1h-2zM34 19h6v1h-6zM41 19h1v1h-1zM43 19h1v1h-1zM46 19h2v1h-2zM49 19h1v1h-1zM1 20h4v1h-4zM8 20h1v1h-1zM11 20h1v1h-1zM21 20h1v1h-1zM25 20h1v1h-1zM30 20h1v1h-1zM33 20h1v1h-1zM38 20h2v1h-2zM43 20h4v1h-4zM48 20h2v1h-2zM4 21h6v1h-6zM12 21h2v1h-2zM15 21h2v1h-2zM18 21h1v1h-1zM24 21h3v1h-3zM29 21h3v1h-3zM33 21h3v1h-3zM37 21h5v1h-5zM43 21h2v1h-2zM47 21h2v1h-2zM4 22h3v1h-3zM10 22h3v1h-3zM14 22h4v1h-4zM24 22h3v1h-3zM28 22h1v1h-1zM30 22h1v1h-1zM32 22h6v1h-6zM39 22h1v1h-1zM41 22h3v1h-3zM45 22h2v1h-2zM1 23h1v1h-1zM3 23h1v1h-1zM5 23h7v1h-7zM13 23h2v1h-2zM16 23h6v1h-6zM23 23h5v1h-5zM29 23h4v1h-4zM34 23h2v1h-2zM39 23h1v1h-1zM41 23h5v1h-5zM48 23h2v1h-2zM2 24h1v1h-1zM4 24h2v1h-2zM9 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM23 24h1v1h-1zM27 24h1v1h-1zM30 24h3v1h-3zM34 24h1v1h-1zM38 24h2v1h-2zM41 24h1v1h-1zM45 24h2v1h-2zM49 24h1v1h-1zM1 25h5v1h-5zM7 25h1v1h-1zM9 25h2v1h-2zM17 25h2v1h-2zM20 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM27 25h2v1h-2zM32 25h4v1h-4zM37 25h1v1h-1zM40 25h2v1h-2zM43 25h1v1h-1zM45 25h2v1h-2zM48 25h1v1h-1zM1 26h1v1h-1zM4 26h2v1h-2zM9 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM22 26h2v1h-2zM27 26h1v1h-1zM30 26h1v1h-1zM32 26h1v1h-1zM34 26h1v1h-1zM36 26h1v1h-1zM41 26h1v1h-1zM45 26h3v1h-3zM1 27h1v1h-1zM4 27h6v1h-6zM11 27h1v1h-1zM13 27h1v1h-1zM20 27h2v1h-2zM23 27h6v1h-6zM34 27h4v1h-4zM39 27h11v1h-11zM1 28h3v1h-3zM5 28h1v1h-1zM8 28h2v1h-2zM11 28h3v1h-3zM16 28h2v1h-2zM19 28h1v1h-1zM21 28h1v1h-1zM23 28h2v1h-2zM26 28h2v1h-2zM32 28h1v1h-1zM35 28h2v1h-2zM40 28h1v1h-1zM42 28h1v1h-1zM44 28h4v1h-4zM49 28h1v1h-1zM1 29h1v1h-1zM3 29h6v1h-6zM14 29h1v1h-1zM18 29h1v1h-1zM21 29h1v1h-1zM24 29h3v1h-3zM30 29h1v1h-1zM32 29h1v1h-1zM35 29h4v1h-4zM40 29h4v1h-4zM46 29h4v1h-4zM1 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM11 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM21 30h4v1h-4zM27 30h1v1h-1zM30 30h2v1h-2zM34 30h1v1h-1zM36 30h1v1h-1zM38 30h1v1h-1zM41 30h2v1h-2zM44 30h2v1h-2zM48 30h1v1h-1zM1 31h2v1h-2zM4 31h4v1h-4zM9 31h1v1h-1zM12 31h1v1h-1zM14 31h3v1h-3zM18 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h2v1h-2zM31 31h2v1h-2zM34 31h1v1h-1zM36 31h3v1h-3zM41 31h1v1h-1zM43 31h2v1h-2zM49 31h1v1h-1zM1 32h1v1h-1zM3 32h1v1h-1zM5 32h1v1h-1zM9 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM15 32h2v1h-2zM18 32h1v1h-1zM20 32h1v1h-1zM22 32h1v1h-1zM24 32h2v1h-2zM28 32h1v1h-1zM37 32h1v1h-1zM40 32h2v1h-2zM44 32h2v1h-2zM48 32h1v1h-1zM1 33h1v1h-1zM7 33h1v1h-1zM9 33h2v1h-2zM13 33h1v1h-1zM16 33h1v1h-1zM19 33h2v1h-2zM23 33h6v1h-6zM30 33h1v1h-1zM32 33h2v1h-2zM36 33h1v1h-1zM38 33h3v1h-3zM42 33h1v1h-1zM44 33h1v1h-1zM46 33h2v1h-2zM49 33h1v1h-1zM1 34h6v1h-6zM8 34h1v1h-1zM11 34h1v1h-1zM13 34h2v1h-2zM18 34h1v1h-1zM20 34h2v1h-2zM24 34h2v1h-2zM27 34h2v1h-2zM30 34h2v1h-2zM34 34h2v1h-2zM39 34h1v1h-1zM42 34h1v1h-1zM44 34h3v1h-3zM48 34h1v1h-1zM5 35h1v1h-1zM7 35h1v1h-1zM9 35h1v1h-1zM11 35h1v1h-1zM15 35h1v1h-1zM18 35h3v1h-3zM26 35h1v1h-1zM30 35h7v1h-7zM39 35h2v1h-2zM42 35h3v1h-3zM47 35h3v1h-3zM3 36h1v1h-1zM6 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM14 36h2v1h-2zM18 36h4v1h-4zM23 36h1v1h-1zM25 36h3v1h-3zM29 36h2v1h-2zM33 36h1v1h-1zM40 36h3v1h-3zM45 36h2v1h-2zM48 36h2v1h-2zM3 37h1v1h-1zM5 37h3v1h-3zM12 37h1v1h-1zM16 37h2v1h-2zM23 37h1v1h-1zM25 37h2v1h-2zM29 37h3v1h-3zM33 37h1v1h-1zM35 37h4v1h-4zM40 37h5v1h-5zM47 37h3v1h-3zM1 38h3v1h-3zM5 38h2v1h-2zM8 38h1v1h-1zM13 38h4v1h-4zM19 38h2v1h-2zM22 38h1v1h-1zM24 38h2v1h-2zM28 38h2v1h-2zM31 38h1v1h-1zM33 38h1v1h-1zM36 38h2v1h-2zM41 38h4v1h-4zM46 38h2v1h-2zM2 39h1v1h-1zM6 39h3v1h-3zM10 39h2v1h-2zM15 39h2v1h-2zM18 39h2v1h-2zM22 39h2v1h-2zM26 39h2v1h-2zM29 39h2v1h-2zM32 39h4v1h-4zM37 39h8v1h-8zM46 39h1v1h-1zM48 39h2v1h-2zM2 40h3v1h-3zM9 40h1v1h-1zM11 40h2v1h-2zM14 40h2v1h-2zM18 40h1v1h-1zM20 40h2v1h-2zM23 40h1v1h-1zM25 40h1v1h-1zM30 40h3v1h-3zM35 40h2v1h-2zM39 40h3v1h-3zM44 40h1v1h-1zM47 40h3v1h-3zM1 41h3v1h-3zM7 41h1v1h-1zM11 41h1v1h-1zM14 41h1v1h-1zM16 41h1v1h-1zM18 41h2v1h-2zM21 41h1v1h-1zM23 41h5v1h-5zM31 41h2v1h-2zM36 41h3v1h-3zM40 41h7v1h-7zM48 41h2v1h-2zM9 42h1v1h-1zM11 42h2v1h-2zM15 42h1v1h-1zM18 42h3v1h-3zM22 42h2v1h-2zM27 42h1v1h-1zM29 42h1v1h-1zM33 42h1v1h-1zM36 42h1v1h-1zM40 42h2v1h-2zM45 42h2v1h-2zM11 43h1v1h-1zM13 43h2v1h-2zM16 43h1v1h-1zM19 43h2v1h-2zM22 43h2v1h-2zM25 43h1v1h-1zM27 43h2v1h-2zM35 43h1v1h-1zM39 43h1v1h-1zM41 43h1v1h-1zM43 43h1v1h-1zM45 43h5v1h-5zM9 44h1v1h-1zM13 44h3v1h-3zM20 44h1v1h-1zM23 44h1v1h-1zM27 44h1v1h-1zM30 44h2v1h-2zM33 44h1v1h-1zM35 44h1v1h-1zM38 44h2v1h-2zM41 44h1v1h-1zM45 44h2v1h-2zM49 44h1v1h-1zM10 45h1v1h-1zM12 45h1v1h-1zM14 45h1v1h-1zM17 45h11v1h-11zM29 45h2v1h-2zM32 45h1v1h-1zM36 45h10v1h-10zM47 45h2v1h-2zM10 46h2v1h-2zM13 46h1v1h-1zM19 46h1v1h-1zM22 46h1v1h-1zM24 46h4v1h-4zM29 46h2v1h-2zM33 46h4v1h-4zM38 46h2v1h-2zM41 46h3v1h-3zM49 46h1v1h-1zM10 47h2v1h-2zM13 47h1v1h-1zM16 47h2v1h-2zM21 47h3v1h-3zM25 47h1v1h-1zM27 47h1v1h-1zM29 47h2v1h-2zM32 47h6v1h-6zM39 47h1v1h-1zM41 47h1v1h-1zM43 47h2v1h-2zM48 47h2v1h-2zM10 48h2v1h-2zM14 48h3v1h-3zM19 48h1v1h-1zM21 48h1v1h-1zM23 48h3v1h-3zM27 48h1v1h-1zM29 48h5v1h-5zM35 48h1v1h-1zM38 48h2v1h-2zM41 48h4v1h-4zM46 48h1v1h-1zM49 48h1v1h-1zM10 49h5v1h-5zM16 49h2v1h-2zM21 49h1v1h-1zM23 49h2v1h-2zM26 49h3v1h-3zM30 49h1v1h-1zM33 49h3v1h-3zM37 49h2v1h-2zM42 49h3v1h-3zM46 49h1v1h-1zM49 49h1v1h-1z"/><path fill="#000" fill-rule="evenodd" d="M3.2 1h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-2.6a2.2 2.2 0 0 1 2.2 -2.2zM3.4 2h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1 -1.4 1.4h-2.2a1.4 1.4 0 0 1 -1.4 -1.4v-2.2a1.4 1.4 0 0 1 1.4 -1.4zM3.9 3h1.2a0.9 0.9 0 0 1 0.9 0.9v1.2a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-1.2a0.9 0.9 0 0 1 0.9 -0.9zM45.2 1h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-2.6a2.2 2.2 0 0 1 2.2 -2.2zM45.4 2h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1 -1.4 1.4h-2.2a1.4 1.4 0 0 1 -1.4 -1.4v-2.2a1.4 1.4 0 0 1 1.4 -1.4zM45.9 3h1.2a0.9 0.9 0 0 1 0.9 0.9v1.2a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-1.2a0.9 0.9 0 0 1 0.9 -0.9zM3.2 43h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-2.6a2.2 2.2 0 0 1 2.2 -2.2zM3.4 44h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1 -1.4 1.4h-2.2a1.4 1.4 0 0 1 -1.4 -1.4v-2.2a1.4 1.4 0 0 1 1.4 -1.4zM3.9 45h1.2a0.9 0.9 0 0 1 0.9 0.9v1.2a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-1.2a0.9 0.9 0 0 1 0.9 -0.9z"/><text text-anchor="middle" dominant-baseline="central" font-family='"Microsoft JhengHei","PingFang TC","Noto Sans TC","IansuiHak",sans-serif' font-weight="700" font-size="5.20" fill="#FF0033" stroke="#fff" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke"><tspan x="25.5" y="25.50">第1課 美食外送</tspan></text></svg></div><div class="qrft"><div class="qrh">點一下畫面關閉</div></div></div>
+<script>(function(){
+var d=document,g=d.getElementById('tqr'),b=d.getElementById('tqrb'),fb=d.getElementById('tqrf'),f=d.getElementById('tqrfull');if(!g||!b||!f)return;
+var de=d.documentElement,fs=false;
+function fsEl(){return d.fullscreenElement||d.webkitFullscreenElement;}
+function fsReq(){var r=de.requestFullscreen||de.webkitRequestFullscreen;if(!r)return Promise.reject();var p=r.call(de);return p&&p.then?p:Promise.resolve();}
+function fsExit(){var x=d.exitFullscreen||d.webkitExitFullscreen;if(x&&fsEl()){var p=x.call(d);if(p&&p.catch)p.catch(function(){});}}
+if(!(de.requestFullscreen||de.webkitRequestFullscreen)||(d.fullscreenEnabled===false&&!d.webkitFullscreenEnabled))fb.parentNode.removeChild(fb);
+function stop(e){e.stopPropagation();}
+['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','dblclick','click'].forEach(function(t){g.addEventListener(t,stop);f.addEventListener(t,stop);});
+function close(){if(f.hidden)return;f.hidden=true;if(fs)fsExit();fs=false;}
+b.addEventListener('click',function(e){e.preventDefault();b.blur();f.hidden=false;if(!fsEl())fsReq().then(function(){fs=true;}).catch(function(){});});
+fb.addEventListener('click',function(e){e.preventDefault();fb.blur();if(fsEl())fsExit();else fsReq().catch(function(){});});
+f.addEventListener('click',close);
+d.addEventListener('keydown',function(e){if(!f.hidden&&e.key==='Escape'){e.stopPropagation();close();}},true);
+function fsc(){var on=!!fsEl(),t=on?'離開全螢幕':'全螢幕';fb.classList.toggle('on',on);fb.title=t;fb.setAttribute('aria-label',t);if(!on&&fs){fs=false;f.hidden=true;}}
+d.addEventListener('fullscreenchange',fsc);d.addEventListener('webkitfullscreenchange',fsc);
+/* 固定位置：入口頁頂欄（冊別標籤右邊）→ 點讀筆播放列 → 都看不到就固定在右上角。只在畫面切換時換位置。 */
+function shown(el){return !!(el&&el.getClientRects().length&&el.getBoundingClientRect().width>0);}
+function spot(){var h=d.querySelector('#player-bar .player-controls');   /* 點讀筆：固定在下方播放列（手機寬放第一行右側，避免按鈕擠成兩行） */
+  if(h){var pi=d.querySelector('#player-bar .player-info');if(innerWidth<=480&&pi)return [pi,pi.firstChild,'pnow'];return [h,h.firstChild,'inbar'];}
+  h=d.querySelector('#g3 .g3-head');if(shown(h)){var bk=h.querySelector('.g3-book');return [h,bk?bk.nextSibling:null,'inhead'];}   /* 入口頁：冊別標籤右邊（老師 12-02 指定對調） */
+  h=d.querySelector('.container > .header');if(shown(h))return [h,null,'mmhead'];   /* 心智圖：入口與作答畫面都在頂欄，和標題同一列靠右 */
+  h=d.querySelector('.game-header');if(shown(h)&&h.querySelector('#questionCounter')){var qc=d.getElementById('questionCounter').parentNode;if(getComputedStyle(h).flexDirection==='column'){var zh=d.getElementById('chineseTranslation');if(zh&&zh.parentNode)return [zh.parentNode,null,'inzh'];if(qc)return [qc,null,'incnt'];}return [h,null,'inrow'];}   /* 手機（頂列直排）：v103 放頂列「華語：○○」右邊（老師 12-03 指定） */   /* 選詞塌空作答畫面：頂列（進度條＋題數）最右邊 */
+  h=d.querySelector('#game-screen .footer-right');if(shown(h))return [h,h.firstChild,'inbar'];   /* 形音義作答畫面：右上角有「變調」框 → 放底列「上一題」左邊 */
+  return [d.body,null,'float'];}
+var busy=false;
+function place(){busy=false;var s=spot(),ref=s[1];if(ref===g)ref=g.nextSibling;   /* 已在原位就不動：Safari／Firefox 的 insertBefore(g,g) 會真的拔掉重插，造成無限重插、點不到 */
+  if(g.parentNode!==s[0]||(ref&&g.nextSibling!==ref)){s[0].insertBefore(g,ref||null);}if(g.className!==s[2])g.className=s[2];
+  var hs=d.querySelectorAll('.tqr-host');for(var i=0;i<hs.length;i++)if(hs[i]!==s[0]||s[2]!=='mmhead')hs[i].classList.remove('tqr-host');
+  if(s[2]==='mmhead'&&!s[0].classList.contains('tqr-host'))s[0].classList.add('tqr-host');
+  var zs=d.querySelectorAll('.tqr-zhspan,.tqr-zhrow');for(i=0;i<zs.length;i++)if(s[2]!=='inzh'||(zs[i]!==s[0]&&zs[i]!==s[0].parentNode)){zs[i].classList.remove('tqr-zhspan');zs[i].classList.remove('tqr-zhrow');}
+  if(s[2]==='inzh'){if(!s[0].classList.contains('tqr-zhspan'))s[0].classList.add('tqr-zhspan');if(!s[0].parentNode.classList.contains('tqr-zhrow'))s[0].parentNode.classList.add('tqr-zhrow');}}
+function sched(){if(busy)return;busy=true;requestAnimationFrame(place);}
+function mine(m){var a=m.addedNodes,r=m.removedNodes,k;for(k=0;k<a.length;k++)if(a[k]===g)return true;for(k=0;k<r.length;k++)if(r[k]===g)return true;return false;}
+new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t!==g&&!g.contains(t)&&t!==f&&!f.contains(t)&&!mine(ms[i])){sched();return;}}})
+  .observe(d.body,{attributes:true,attributeFilter:['class','style','hidden'],subtree:true,childList:true});
+addEventListener('resize',sched);place();
+})();</script>
+<!--/GAMEQR-->
+<style id="combo-css">/* 複合式遊戲：嵌入外框時隱藏各遊戲自己的返回選單、全螢幕、房子、QR 鈕 © 2026 詹宗龍（臺中明道中學） */
+#tqr,#md-fs-btn,#header-back-btn,#back-to-menu,#menuBtn,.credit-src,
+[onclick*="returnToMenu"],[onclick*="backToMenu"]{display:none!important}
+@media (orientation:portrait){html body .mm2-wrap .mm2-side{order:2}}
+.combo-tip{margin:0 0 4px;font-size:clamp(14px,1.4vw,18px);line-height:1.5;color:inherit}
+html body .mm2-grid.combo-grid{display:flex!important}
+html body .mm2-grid.combo-grid #combo-start{flex:1 1 auto;white-space:nowrap;font-size:clamp(20px,2.4vw,30px);padding:.6em .8em;grid-column:auto!important}
+html body .mm2-grid.combo-grid #combo-start small{display:inline!important;font-size:.6em}
+#combo-done{position:fixed;inset:0;z-index:2147483640;display:flex;align-items:center;justify-content:center;background:rgba(17,17,17,.88);font-family:"Tauhu Oo","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+#combo-done[hidden]{display:none}
+#combo-done .box{background:#fff;color:#111;border-radius:18px;padding:clamp(18px,4vh,36px) clamp(20px,5vw,48px);text-align:center;border:4px solid #FFD400;max-width:90vw}
+#combo-done h2{margin:0 0 .4em;font-size:clamp(22px,5vw,40px)}
+#combo-done p{margin:0 0 1em;font-size:clamp(14px,2.6vw,20px);color:#333}
+#combo-done button{white-space:nowrap;font:inherit;font-weight:700;font-size:clamp(15px,2.6vw,20px);padding:.5em 1.2em;border-radius:12px;border:0;cursor:pointer;margin:0 .3em}
+#combo-done .again{background:#111;color:#FFD400}
+</style>
+<script id="combo-js">/* 複合式遊戲：跳過入口頁，直接出指定的一題 © 2026 詹宗龍（臺中明道中學） */
+(function(){
+ var KEY="suansu";
+ function begin(){
+  try{
+   var G=(function(){
+  gameMode = 'taiwanese'; questionCount = 1;
+  currentQuestions = [questionDatabase.find(q => q.item === 51)];
+  currentQuestionIndex = 0; userAnswers = [null];
+  document.getElementById('menuScreen').classList.add('hidden');
+  document.getElementById('gameScreen').classList.remove('hidden');
+  window.loadQuestion();
+  return { solved: function(){ return !!document.querySelector('.option-button.correct'); }, menu: function(){ return !document.getElementById('menuScreen').classList.contains('hidden'); } };
+})(),sent=false;
+   try{parent.postMessage({combo:'start',stage:KEY},'*');}catch(_){}
+   /* 原遊戲一旦回到入口頁（作答完畢）就改顯示「本關完成」 */
+   var ov=document.createElement('div');ov.id='combo-done';ov.hidden=true;
+   ov.innerHTML='<div class="box"><h2>本關完成！</h2><p>按上方「下一關 ▶」繼續，或再耍一擺。</p><button type="button" class="again">再耍一擺</button></div>';
+   document.body.appendChild(ov);
+   ov.querySelector('.again').addEventListener('click',function(){location.reload();});
+   setInterval(function(){
+    var m=false,ok=false;try{m=G.menu();ok=G.solved();}catch(_){}
+    if(ov.hidden&&m)ov.hidden=false;
+    if(!sent&&(m||ok)){sent=true;try{parent.postMessage({combo:'done',stage:KEY},'*');}catch(_){}}
+   },300);
+  }catch(e){console.error('combo start failed',e);}
+ }
+ if(document.readyState==='complete')setTimeout(begin,50);
+ else window.addEventListener('load',function(){setTimeout(begin,50);});
+})();
+</script>
+</body>
+</html>
