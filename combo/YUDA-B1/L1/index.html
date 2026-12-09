@@ -59,7 +59,7 @@ header p{margin:0;font-size:clamp(12px,1.3vw,15px);color:#ddd;white-space:nowrap
 /* 遊戲框 */
 #stage{position:relative;flex:1 1 auto;min-height:0;background:var(--w)}
 #stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--w)}
-#stage iframe[hidden],#stage .pg[hidden]{display:none}
+#stage iframe[hidden],#stage .pg[hidden]{display:none!important}
 #stage .pg{position:absolute;inset:0;overflow:hidden}
 body.is-cover #stagebar{display:none}
 /* 封面：AI 感（神經網路粒子＋掃描光＋提示詞打字） */
@@ -94,18 +94,8 @@ body.is-cover #stagebar{display:none}
 @media (max-width:640px){#pg-buzzer .card{grid-template-columns:1fr;text-align:center}#pg-buzzer svg{margin:0 auto}#pg-cover h1 .br{display:block}}
 footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;background:var(--k)}
 /* 全部完成 */
-#fin{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(17,17,17,.94);padding:2vh 3vw}
-#fin[hidden]{display:none}
-#fin .card{background:var(--w);color:var(--k);border-radius:18px;border:5px solid var(--y);padding:clamp(16px,3vh,32px) clamp(18px,4vw,44px);width:min(860px,100%);max-height:96vh;overflow:auto}
-#fin h2{margin:0 0 .5em;text-align:center;font-size:clamp(22px,4vw,38px)}
-#fin ol{list-style:none;margin:0 0 1em;padding:0;display:grid;gap:8px}
-#fin li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:var(--g2);border-radius:10px;padding:8px 12px;font-size:clamp(14px,2vw,20px)}
-#fin li b{background:var(--k);color:var(--y);border-radius:8px;padding:.2em .5em;white-space:nowrap;font-size:.9em}
-#fin mark{background:var(--y);color:var(--k);padding:0 .1em;border-radius:3px;font-weight:700}
-#fin .acts{text-align:center}
-#fin .acts button{white-space:nowrap;font:inherit;font-weight:700;font-size:clamp(15px,2.2vw,20px);padding:.5em 1.3em;border-radius:12px;border:0;cursor:pointer;margin:.2em}
-#fin .acts .re{background:var(--k);color:var(--y)}
-#fin .acts .cl{background:var(--y);color:var(--k)}
+#stage .pg.img{background:#000;display:flex;align-items:center;justify-content:center}
+#stage .pg.img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 /* 窄螢幕 */
 @media (max-width:1500px){
  #steps button small{display:none}
@@ -188,25 +178,13 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
 </main>
 <footer>育達文化事業股份有限公司授權使用｜© 2026 詹宗龍（臺中明道中學）</footer>
 
-<div id="fin" hidden>
- <div class="card">
-  <h2>🎉 五關攏過關矣！</h2>
-  <ol>
-   <li><b>文</b><span>我看著兩个送餐員……車後的保溫袋仔嘛<mark>貯</mark>甲滇滿滿的餐點。</span></li>
-   <li><b>句</b><span>共這支罐仔<mark>貯</mark>予滿</span></li>
-   <li><b>詞</b><span><mark>貯</mark>（té）＝華語「裝」</span></li>
-   <li><b>字</b><span><mark>貯</mark>：聲母 t｜韻母 e｜第 2 調</span></li>
-  </ol>
-  <div class="acts"><button type="button" class="re" id="restart">↺ 重新試玩</button><button type="button" class="cl" id="finClose">繼續看這關</button></div>
- </div>
-</div>
 
 <script>
 /* 複合式遊戲外框 © 2026 詹宗龍（臺中明道中學） */
 (function(){
-var S=[{"kind": "cover", "el": "pg-cover", "tag": "封面", "game": "AI 驅動的台語新課堂", "note": ""}, {"kind": "link", "el": "pg-buzzer", "tag": "線頂答題", "game": "課堂即時答題", "note": "按鈕另開新分頁"}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/taigi-class-games/hakstat/YUDA-B1/L1.html", "tag": "學思達講義", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/pen/YUDA-B1L1.html", "tag": "自學點讀筆", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "game", "src": "games/mindmap.html", "tag": "文中教句", "game": "心智圖配對", "note": "先看心智圖，閣判斷這句屬於佗一類"}, {"kind": "game", "src": "games/tauku.html", "tag": "文中教句", "game": "咱來鬥句", "note": "把語詞照順序排成完整的句"}, {"kind": "game", "src": "games/suansu.html", "tag": "句中教詞", "game": "選詞塌空", "note": "揀正確的語詞填入句中空格（5 秒公布華語翻譯）"}, {"kind": "game", "src": "games/siann.html", "tag": "詞中教字", "game": "咱來餾生份字", "note": "聽音檔，揀出正確的台語生份字"}, {"kind": "game", "src": "games/hingim.html", "tag": "字中教形音義", "game": "形音義配對", "note": "拆解「貯」的聲母、韻母、聲調、變調"}];
+var S=[{"kind": "cover", "el": "pg-cover", "tag": "封面", "game": "AI 驅動的台語新課堂", "note": ""}, {"kind": "image", "src": "img/award.webp", "tag": "AI 創課師", "game": "第二組 誠致程有威先生教育科技獎 佳作", "note": "親子天下「我是 AI 創課師」"}, {"kind": "image", "src": "img/visits.webp", "tag": "數位影響力", "game": "平台造訪次數 393377", "note": "截至 115.12.09"}, {"kind": "link", "el": "pg-buzzer", "tag": "線頂答題", "game": "課堂即時答題", "note": "按鈕另開新分頁"}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/taigi-class-games/hakstat/YUDA-B1/L1.html", "tag": "學思達講義", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/pen/YUDA-B1L1.html", "tag": "自學點讀筆", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "game", "src": "games/mindmap.html", "tag": "文中教句", "game": "心智圖配對", "note": "先看心智圖，閣判斷這句屬於佗一類"}, {"kind": "game", "src": "games/tauku.html", "tag": "文中教句", "game": "咱來鬥句", "note": "把語詞照順序排成完整的句"}, {"kind": "game", "src": "games/suansu.html", "tag": "句中教詞", "game": "選詞塌空", "note": "揀正確的語詞填入句中空格（5 秒公布華語翻譯）"}, {"kind": "game", "src": "games/siann.html", "tag": "詞中教字", "game": "咱來餾生份字", "note": "聽音檔，揀出正確的台語生份字"}, {"kind": "game", "src": "games/hingim.html", "tag": "字中教形音義", "game": "形音義配對", "note": "拆解「貯」的聲母、韻母、聲調、變調"}, {"kind": "frame", "src": "pages/theme.html", "tag": "主題教學", "game": "宗龍的台語課・主題教學入口", "note": "點卡片另開新分頁"}];
 var d=document,steps=d.getElementById('steps'),stage=d.getElementById('stage'),
-    prev=d.getElementById('prev'),next=d.getElementById('next'),fin=d.getElementById('fin'),
+    prev=d.getElementById('prev'),next=d.getElementById('next'),
     frames=[],done=[],cur=-1;
 steps.style.setProperty('--n',S.length);
 S.forEach(function(s,i){
@@ -222,6 +200,8 @@ function hook(f){f.addEventListener('load',function(){try{f.contentDocument.addE
 function frame(i){
  if(!frames[i]){var s=S[i],f;
   if(s.kind==='cover'||s.kind==='link'){f=d.getElementById(s.el);}
+  else if(s.kind==='image'){f=d.createElement('section');f.className='pg img';
+   var im=d.createElement('img');im.src=s.src;im.alt=s.game;im.decoding='async';f.appendChild(im);stage.appendChild(f);}
   else{f=d.createElement('iframe');f.src=s.src;f.title=s.tag+'：'+s.game;
    f.setAttribute('allow','autoplay; fullscreen; microphone');if(s.kind==='frame')hook(f);stage.appendChild(f);}
   frames[i]=f;}
@@ -240,19 +220,15 @@ function go(i){
  d.getElementById('sGame').textContent=s.game;
  d.getElementById('sNote').textContent=s.note;
  prev.disabled=(i===0);
- next.textContent=(i===S.length-1)?'完成 ✔':'下一頁 ▶';
+ next.disabled=(i===S.length-1);
  next.classList.toggle('pulse',!!done[i]);
  try{history.replaceState(null,'','#'+(i+1));}catch(_){}
 }
 prev.addEventListener('click',function(){go(cur-1);});
-next.addEventListener('click',function(){if(cur===S.length-1){fin.hidden=false;}else go(cur+1);});
-d.getElementById('finClose').addEventListener('click',function(){fin.hidden=true;});
-d.getElementById('restart').addEventListener('click',function(){
- frames.forEach(function(f,k){if(f&&f.tagName==='IFRAME')f.remove();else if(f)f.hidden=true;});frames=[];done=[];fin.hidden=true;go(0);});
+next.addEventListener('click',function(){go(cur+1);});
 /* 簡報筆：PageDown／→ 下一頁，PageUp／← 上一頁（焦點在框內時由該頁轉送） */
 function step(dir){
- if(dir>0){if(!fin.hidden)return;if(cur===S.length-1)fin.hidden=false;else go(cur+1);}
- else{if(!fin.hidden){fin.hidden=true;return;}go(cur-1);}
+ go(cur+dir);
 }
 d.addEventListener('keydown',function(e){
  var k=e.key;if(k==='PageDown'||k==='ArrowRight'){e.preventDefault();step(1);}
@@ -273,7 +249,7 @@ function prefetch(){
  list.forEach(function(u){var l=d.createElement('link');l.rel='prefetch';l.href=u;d.head.appendChild(l);});
  S.forEach(function(s){if(s.kind==='game')try{fetch(s.src,{priority:'low'}).catch(function(){});}catch(_){}});
  /* 講義、點讀筆圖片多：先在背景建好框（隱藏、不出聲），翻到就能直接看 */
- S.forEach(function(s,i){if(s.kind==='frame'&&!frames[i]){var f=frame(i);if(i!==cur)f.hidden=true;}});
+ S.forEach(function(s,i){if((s.kind==='frame'||s.kind==='image')&&!frames[i]){var f=frame(i);if(i!==cur)f.hidden=true;}});
 }
 (window.requestIdleCallback||function(f){setTimeout(f,1500);})(function(){setTimeout(prefetch,800);});
 d.getElementById('coverGo').addEventListener('click',function(){go(cur+1);});

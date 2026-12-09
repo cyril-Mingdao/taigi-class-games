@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!--
+  【著作權聲明】
+  宗龍的台語課｜主題教學 — 依學習內容分類、標示難度星等的台語主題教學網頁入口
+  Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  本網頁之程式碼、版面與教案設計著作權屬詹宗龍所有，僅供非營利之教育教學使用。
+  未經著作權人書面授權，不得重製、改作、散布或修改本網頁之全部或一部分。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="詹宗龍（臺中明道中學）">
+<meta name="copyright" content="© 2026 詹宗龍（臺中明道中學）。保留一切權利。">
+<title>主題教學</title>
+<style>
+:root{--black:#111111;--yellow:#FFD400;--white:#FFFFFF;--gray:#2A2A2A;--light:#F5F5F5;--muted:#A8A8A8;--line:#3a3a3a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--black)}
+body{color:var(--white);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;min-height:100vh;
+  background-image:radial-gradient(circle at 100% 0,rgba(255,212,0,.10),transparent 42%),radial-gradient(circle at 0 100%,rgba(255,255,255,.05),transparent 40%);
+  user-select:none;-webkit-user-select:none}
+.wrap{width:100%;max-width:none;margin:0;padding:12px clamp(10px,1.4vw,28px) 16px}
+header.top{position:relative;overflow:hidden;text-align:center;margin:0 0 14px;padding:16px 16px 14px;border-radius:16px;
+  background:linear-gradient(115deg,transparent 0 58%,rgba(255,255,255,.05) 58% 72%,transparent 72%),linear-gradient(245deg,transparent 0 70%,rgba(255,212,0,.08) 70% 82%,transparent 82%),var(--gray);
+  border:1px solid var(--line);box-shadow:inset 0 -4px 0 var(--yellow)}
+header.top h1{margin:0;display:flex;align-items:center;justify-content:center;gap:.3em;font-size:clamp(26px,4.6vw,40px);font-weight:900;line-height:1.15;color:var(--white);letter-spacing:.08em}
+header.top h1 .hl{color:var(--yellow)}
+header.top h1 img{height:1.05em;width:auto;border-radius:6px;background:var(--white);padding:2px}
+header.top .roma{display:block;margin-top:5px;color:var(--yellow);font-weight:700;font-size:clamp(14px,2.2vw,19px);letter-spacing:.02em}
+.sec{margin-top:14px}
+.sec:first-of-type{margin-top:0}
+.sechead{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:18px;font-weight:900;color:var(--white)}
+.sechead::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--yellow)}
+.lv{display:inline-flex;gap:4px;margin-left:2px}
+.lv i{width:12px;height:12px;border-radius:50%;border:2px solid var(--yellow)}
+.lv i.on{background:var(--yellow)}
+.sechead .n{color:var(--muted);font-size:13px;font-weight:400}
+.sechead .sub{color:var(--yellow);font-size:.72em;font-weight:700}
+.card .body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.card .meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.st{color:var(--black);font-size:15px;letter-spacing:1px;white-space:nowrap;line-height:1}
+.st .off{color:#C8C8C8}
+.card:hover .st .off,.card:focus-visible .st .off,.card.multi:hover .st .off{color:rgba(0,0,0,.25)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--black);color:var(--yellow);font-size:15px;font-weight:800;text-decoration:none;white-space:nowrap;
+  transition:background .15s,color .15s}
+.pill:hover,.pill:focus-visible{background:var(--white);color:var(--black);outline:2px solid var(--black)}
+.card.multi{padding-right:20px}
+.card.multi:hover{transform:translateY(-4px);background:var(--yellow);box-shadow:0 10px 22px rgba(0,0,0,.45)}
+.card.multi:hover::before{background:var(--black)}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:-4px 0 6px;color:var(--muted);font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend .st{color:var(--yellow);font-size:14px}.legend .st .off{color:#555}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,auto-fill),minmax(250px,1fr));gap:12px}
+.card{position:relative;display:flex;align-items:center;gap:14px;min-height:96px;padding:14px 30px 14px 20px;border-radius:14px;background:var(--white);color:var(--black);
+  text-decoration:none;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.4);transition:transform .15s,box-shadow .15s,background .15s}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--yellow)}
+.card .ic{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--black);font-size:30px;line-height:1;box-shadow:0 0 0 3px var(--yellow);
+  font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.card .ic img{width:36px;height:24px;object-fit:cover;border-radius:3px}
+.card .t{font-size:20px;font-weight:800;line-height:1.35;overflow-wrap:anywhere;text-wrap:balance}
+.card .go{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:900;opacity:.25;transition:opacity .15s,transform .15s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);background:var(--yellow);box-shadow:0 10px 22px rgba(0,0,0,.45);outline:none}
+.card:hover::before,.card:focus-visible::before{background:var(--black)}
+.card:hover .go,.card:focus-visible .go{opacity:1;transform:translate(3px,-50%)}
+.card:active{transform:translateY(0)}
+/* 工具少的頁（3～6 張）：大卡片、圖示在上 */
+.big .card{flex-direction:column;justify-content:center;text-align:center;min-height:clamp(150px,22vh,260px);padding:18px 18px 40px}
+.big .card::before{left:0;right:0;top:auto;bottom:0;width:auto;height:8px}
+.big .card .ic{width:78px;height:78px;font-size:42px}
+.big .card .t{font-size:24px}
+.big .card .go{top:auto;bottom:16px;right:16px;transform:none}
+.big .card:hover .go,.big .card:focus-visible .go{transform:translateX(3px)}
+footer{margin-top:18px;padding:12px 12px 2px;border-top:2px solid var(--yellow);color:var(--muted);font-size:13px;line-height:1.7;text-align:center}
+.counter{display:flex;justify-content:center;margin:0 0 6px}
+.counter img{height:30px}
+@media (orientation:landscape) and (min-width:900px){
+  header.top{padding:clamp(16px,1.4vw,28px) 16px clamp(14px,1.1vw,22px);margin-bottom:clamp(14px,1vw,20px)}
+  header.top h1{font-size:clamp(34px,3.3vw,64px)}
+  header.top .roma{font-size:clamp(17px,1.5vw,30px)}
+  .sec{margin-top:clamp(14px,1.2vw,24px)}
+  .sechead{font-size:clamp(18px,1.35vw,28px)}
+  .lv i{width:clamp(12px,.8vw,16px);height:clamp(12px,.8vw,16px)}
+  .sechead .n{font-size:clamp(13px,.95vw,19px)}
+  .grid{grid-template-columns:repeat(var(--cols,auto-fill),minmax(clamp(240px,17vw,420px),1fr));gap:clamp(12px,1vw,22px)}
+  .card{min-height:clamp(96px,6.6vw,150px);gap:clamp(14px,1vw,22px)}
+  .card .ic{width:clamp(54px,3.2vw,76px);height:clamp(54px,3.2vw,76px);font-size:clamp(28px,1.75vw,42px)}
+  .card .ic img{width:clamp(36px,2.4vw,54px);height:clamp(24px,1.6vw,36px)}
+  .card .t{font-size:clamp(19px,1.3vw,30px)}
+  .st{font-size:clamp(15px,1vw,22px)}
+  .pill{font-size:clamp(15px,.95vw,21px);padding:clamp(5px,.35vw,8px) clamp(12px,.9vw,18px)}
+  .legend,.legend .st{font-size:clamp(14px,.95vw,19px)}
+  .big .card{min-height:clamp(170px,24vh,340px)}
+  .big .card .ic{width:clamp(78px,5.4vw,124px);height:clamp(78px,5.4vw,124px);font-size:clamp(42px,3vw,68px)}
+  .big .card .t{font-size:clamp(24px,1.9vw,40px)}
+  footer{font-size:clamp(13px,.9vw,17px)}
+}
+@media (max-width:899px){
+  .card .ic{width:50px;height:50px;font-size:26px}
+  .card .t{font-size:19px}
+  .big .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+}
+@media (min-width:700px) and (max-width:899px){ .big .grid{grid-template-columns:repeat(var(--cols),1fr)} .big .card .t{font-size:22px} }
+@media (max-width:520px){
+  .wrap{padding:8px 8px 12px}
+  header.top{padding:11px 10px 10px;margin-bottom:10px;border-radius:12px}
+  .grid,.big .grid{grid-template-columns:1fr;gap:8px}
+  .card,.big .card{flex-direction:row;text-align:left;justify-content:flex-start;min-height:0;padding:10px 36px 10px 18px;gap:12px}
+  .big .card::before{left:0;right:auto;top:0;bottom:0;width:8px;height:auto}
+  .card .ic,.big .card .ic{width:46px;height:46px;font-size:24px}
+  .card .t,.big .card .t{font-size:18px}
+  .big .card .go{top:50%;bottom:auto;transform:translateY(-50%)}
+  .sechead{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1><span><span class="hl">主題</span>教學</span></h1><span class="roma">Tsú-tê kà-ha̍k</span></header>
+  <p class="legend">難度　<span><span class="st" title="難度：入門" aria-label="難度 1/3：入門">★<span class="off">★★</span></span>入門</span><span><span class="st" title="難度：進階" aria-label="難度 2/3：進階">★★<span class="off">★</span></span>進階</span><span><span class="st" title="難度：挑戰" aria-label="難度 3/3：挑戰">★★★<span class="off"></span></span>挑戰</span></p>
+  <section class="sec"><h2 class="sechead">生活語詞<span class="sub">看圖認詞・聽音選詞</span><span class="n">9 項</span></h2><div class="grid">
+      <a class="card" href="https://cyril-mingdao.github.io/colors/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎨</span><span class="body"><span class="t">色水叫啥名</span><span class="meta"><span class="st" title="難度：入門" aria-label="難度 1/3：入門">★<span class="off">★★</span></span></span></span><span class="go" aria-hidden="true">→</span></a>
+      <div class="card multi"><span class="ic" aria-hidden="true">🥦</span><span class="body"><span class="t">菜蔬</span><span class="meta"><span class="st" title="難度：入門" aria-label="難度 1/3：入門">★<span class="off">★★</span></span><span class="pills"><a class="pill" href="https://cyril-mingdao.github.io/vegetable/" target="_blank" rel="noopener">叫啥名</a><a class="pill" href="https://cyril-mingdao.github.io/VagetableRandom/" target="_blank" rel="noopener">亂數</a></span></span></span></div>
+      <div class="card multi"><span class="ic" aria-hidden="true">🍜</span><span class="body"><span class="t">美食</span><span class="meta"><span class="st" title="難度：入門" aria-label="難度 1/3：入門">★<span class="off">★★</span></span><span class="pills"><a class="pill" href="https://cyril-mingdao.github.io/foods/" target="_blank" rel="noopener">叫啥名</a><a class="pill" href="https://cyril-mingdao.github.io/FoodsRandom/" target="_blank" rel="noopener">亂數</a></span></span></span></div>
+      <div class="card multi"><span class="ic" aria-hidden="true">🐶</span><span class="body"><span class="t">動物</span><span class="meta"><span class="st" title="難度：進階" aria-label="難度 2/3：進階">★★<span class="off">★</span></span><span class="pills"><a class="pill" href="https://cyril-mingdao.github.io/index/" target="_blank" rel="noopener">叫啥名</a><a class="pill" href="https://cyril-mingdao.github.io/AnimalRandom/" target="_blank" rel="noopener">亂數</a></span></span></span></div>
+      <div class="card multi"><span class="ic" aria-hidden="true">🏀</span><span class="body"><span class="t">運動</span><span class="meta"><span class="st" title="難度：進階" aria-label="難度 2/3：進階">★★<span class="off">★</span></span><span class="pills"><a class="pill" href="https://cyril-mingdao.github.io/sports/" target="_blank" rel="noopener">叫啥名</a><a class="pill" href="https://cyril-mingdao.github.io/SportsRandom/" target="_blank" rel="noopener">亂數</a></span></span></span></div>
+      <a class="card" href="https://cyril-mingdao.github.io/phone/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📱</span><span class="body"><span class="t">咱來耍手機仔</span><span class="meta"><span class="st" title="難度：進階" aria-label="難度 2/3：進階">★★<span class="off">★</span></span></span></span><span class="go" aria-hidden="true">→</span></a>
+      <div class="card multi"><span class="ic" aria-hidden="true">🚗</span><span class="body"><span class="t">交通工具</span><span class="meta"><span class="st" title="難度：挑戰" aria-label="難度 3/3：挑戰">★★★<span class="off"></span></span><span class="pills"><a class="pill" href="https://cyril-mingdao.github.io/vhicles/" target="_blank" rel="noopener">叫啥名</a><a class="pill" href="https://cyril-mingdao.github.io/VhiclesRandom/" target="_blank" rel="noopener">亂數</a></span></span></span></div>
+      <div class="card multi"><span class="ic" aria-hidden="true">🫀</span><span class="body"><span class="t">器官</span><span class="meta"><span class="st" title="難度：挑戰" aria-label="難度 3/3：挑戰">★★★<span class="off"></span></span><span class="pills"><a class="pill" href="https://cyril-mingdao.github.io/organ/" target="_blank" rel="noopener">叫啥名</a><a class="pill" href="https://cyril-mingdao.github.io/OrganRandom/" target="_blank" rel="noopener">亂數</a></span></span></span></div>
+      <a class="card" href="https://cyril-mingdao.github.io/human-body/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🧍</span><span class="body"><span class="t">人體外觀圖</span><span class="meta"><span class="st" title="難度：挑戰" aria-label="難度 3/3：挑戰">★★★<span class="off"></span></span></span></span><span class="go" aria-hidden="true">→</span></a>
+    </div></section>
+  <section class="sec"><h2 class="sechead">語音規則<span class="sub">聽有・講正</span><span class="n">3 項</span></h2><div class="grid">
+      <div class="card multi"><span class="ic" aria-hidden="true">🚨</span><span class="body"><span class="t">俗唸</span><span class="meta"><span class="st" title="難度：進階" aria-label="難度 2/3：進階">★★<span class="off">★</span></span><span class="pills"><a class="pill" href="https://cyril-mingdao.github.io/Incorrect-pronunciation-I/" target="_blank" rel="noopener">Part 1</a><a class="pill" href="https://cyril-mingdao.github.io/Incorrect-pronunciation-II/" target="_blank" rel="noopener">Part 2</a></span></span></span></div>
+      <a class="card" href="https://cyril-mingdao.github.io/softly/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🔈</span><span class="body"><span class="t">輕聲</span><span class="meta"><span class="st" title="難度：挑戰" aria-label="難度 3/3：挑戰">★★★<span class="off"></span></span></span></span><span class="go" aria-hidden="true">→</span></a>
+      <a class="card" href="https://cyril-mingdao.github.io/Harmony/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗣️</span><span class="body"><span class="t">台語合音</span><span class="meta"><span class="st" title="難度：挑戰" aria-label="難度 3/3：挑戰">★★★<span class="off"></span></span></span></span><span class="go" aria-hidden="true">→</span></a>
+    </div></section>
+  <section class="sec"><h2 class="sechead">文化與生活智慧<span class="sub">節令・職業・外來詞</span><span class="n">5 項</span></h2><div class="grid">
+      <a class="card" href="https://cyril-mingdao.github.io/Zodiac/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🐉</span><span class="body"><span class="t">十二生相</span><span class="meta"><span class="st" title="難度：入門" aria-label="難度 1/3：入門">★<span class="off">★★</span></span></span></span><span class="go" aria-hidden="true">→</span></a>
+      <a class="card" href="https://cyril-mingdao.github.io/foreign-words/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span><span class="body"><span class="t">台語外來詞大挑戰</span><span class="meta"><span class="st" title="難度：入門" aria-label="難度 1/3：入門">★<span class="off">★★</span></span></span></span><span class="go" aria-hidden="true">→</span></a>
+      <a class="card" href="https://cyril-mingdao.github.io/A-Hundred-Kinds-of-People/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">👥</span><span class="body"><span class="t">台語百樣人大挑戰</span><span class="meta"><span class="st" title="難度：進階" aria-label="難度 2/3：進階">★★<span class="off">★</span></span></span></span><span class="go" aria-hidden="true">→</span></a>
+      <div class="card multi"><span class="ic" aria-hidden="true">👨🏻‍🍳</span><span class="body"><span class="t">廚子</span><span class="meta"><span class="st" title="難度：挑戰" aria-label="難度 3/3：挑戰">★★★<span class="off"></span></span><span class="pills"><a class="pill" href="https://cyril-mingdao.github.io/chef-I/" target="_blank" rel="noopener">Part 1</a><a class="pill" href="https://cyril-mingdao.github.io/chef-II/" target="_blank" rel="noopener">Part 2</a></span></span></span></div>
+      <a class="card" href="https://cyril-mingdao.github.io/Solar-Terms/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">⛅</span><span class="body"><span class="t">二十四節氣</span><span class="meta"><span class="st" title="難度：挑戰" aria-label="難度 3/3：挑戰">★★★<span class="off"></span></span></span></span><span class="go" aria-hidden="true">→</span></a>
+    </div></section>
+  <section class="sec"><h2 class="sechead">情意與素養<span class="sub">情緒表達・AI 素養</span><span class="n">2 項</span></h2><div class="grid">
+      <a class="card" href="https://cyril-mingdao.github.io/emotion-quadrant/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💗</span><span class="body"><span class="t">情緒象限</span><span class="meta"><span class="st" title="難度：進階" aria-label="難度 2/3：進階">★★<span class="off">★</span></span></span></span><span class="go" aria-hidden="true">→</span></a>
+      <a class="card" href="https://cyril-mingdao.github.io/ai-level/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🤖</span><span class="body"><span class="t">AI 協作力五級檢測</span><span class="meta"><span class="st" title="難度：進階" aria-label="難度 2/3：進階">★★<span class="off">★</span></span></span></span><span class="go" aria-hidden="true">→</span></a>
+    </div></section>
+  <footer>
+    <div class="counter"><img src="https://visitcounter.charliemoomoo.workers.dev/badge/tsongliongtaigi" decoding="async" alt="造訪人數"></div>
+    © 2026 詹宗龍（臺中明道中學）
+  </footer>
+</div>
+<script>
+document.addEventListener('contextmenu',function(e){e.preventDefault();});
+document.onselectstart=function(){return false;};
+</script>
+</body>
+</html>
