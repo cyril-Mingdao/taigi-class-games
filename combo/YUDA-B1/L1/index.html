@@ -106,7 +106,8 @@ header p .gm{color:#fff;font-weight:700}
 #pg-back .qr{background:var(--w);color:var(--k);border:5px solid var(--y);border-radius:22px;padding:clamp(12px,1.6vw,26px);text-align:center;box-shadow:0 0 0 6px rgba(255,212,0,.15),0 0 50px rgba(255,212,0,.35)}
 #pg-back .qr img{display:block;width:clamp(170px,min(24vw,46vh),420px);height:auto;margin:0 auto}
 #pg-back .qr b{display:block;margin-top:.45em;font-size:clamp(17px,min(2vw,3.6vh),30px);white-space:nowrap}
-#pg-back .qr span{display:block;font-size:clamp(12px,min(1.2vw,2.2vh),17px);color:#555;white-space:nowrap}
+#pg-back .qr a{display:block;padding:.35em .3em;border-radius:8px;text-decoration:underline;text-underline-offset:.2em;font-size:clamp(12px,min(1.2vw,2.2vh),17px);color:#0B57D0;white-space:nowrap}
+#pg-back .qr a:hover,#pg-back .qr a:focus-visible{background:var(--y);color:var(--k);outline:none}
 @media (max-width:760px){#pg-back .in{grid-template-columns:1fr;text-align:center;gap:22px}#pg-back .line{margin:1em auto}}
 /* 連結頁（線頂答題） */
 /* 數位影響力（造訪次數自動讀 stats/visits.json） */
@@ -203,7 +204,7 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
    <div class="qr">
     <img src="img/feedback_qr.png" alt="課程回饋問卷 QR code" width="600" height="600">
     <b>📝 請掃描填寫課程回饋</b>
-    <span>forms.gle/9dCyiiqaZUsprDy37</span>
+    <a href="https://forms.gle/9dCyiiqaZUsprDy37" target="_blank" rel="noopener">forms.gle/9dCyiiqaZUsprDy37</a>
    </div>
   </div>
  </section>
