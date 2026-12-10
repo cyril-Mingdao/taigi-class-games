@@ -2251,12 +2251,12 @@ html body .mm2-grid.combo-grid #combo-start small{display:inline!important;font-
  function begin(){
   try{
    var G=(function(){
-  selectedGameMode = 1; selectedQuestionCount = 1;
+  selectedGameMode = 3; selectedQuestionCount = 1; /* 看台語選台羅 */
   currentQuestions = [gameData.find(q => q.id === 51)];
   currentQuestionIndex = 0; correctAnswers = 0;
   document.getElementById('menuContainer').style.display = 'none';
   document.getElementById('gameContainer').classList.add('active');
-  document.getElementById('audioSection').style.display = 'block';
+  document.getElementById('audioSection').style.display = 'none';
   showQuestion();
   return { solved: function(){ return !!document.querySelector('#optionsGrid .option-button.correct'); }, menu: function(){ return document.getElementById('menuContainer').style.display !== 'none'; } };
 })(),sent=false;
