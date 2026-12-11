@@ -122,6 +122,62 @@ header p .gm{color:#fff;font-weight:700}
 #pg-visits .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,70px);text-align:left;font-size:clamp(14px,min(2.1vw,3.6vh),32px);line-height:1.45;max-width:1500px;margin:0 auto}
 #pg-visits .two b{color:var(--y);font-weight:700}
 @media (max-width:640px){#pg-visits .two{grid-template-columns:1fr}}
+/* 第 12 頁：聽發音輸入羅馬字（作答示範動畫） */
+#pg-spell{font-family:"Segoe UI","Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;background:var(--k);color:var(--w);padding:1.2vh clamp(8px,5vw,96px);display:flex}
+#pg-spell[hidden]{display:none}
+#pg-spell .wrap{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:clamp(6px,1.2vh,14px)}
+#pg-spell h3{margin:0;text-align:center;font-weight:900;font-size:clamp(19px,min(3vw,5.2vh),54px);line-height:1.25}
+#pg-spell h3 em{font-style:normal;color:var(--y)}#pg-spell h3 span{display:inline-block}
+#pg-spell .sts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(4px,.8vw,14px)}
+#pg-spell .sts li{display:flex;align-items:center;justify-content:center;gap:.35em;min-width:0;padding:.28em .2em;border-radius:999px;background:var(--g1);border:2px solid #444;font-weight:700;font-size:clamp(12px,min(1.7vw,3vh),28px);white-space:nowrap;color:#ddd;transition:background .25s,color .25s}
+#pg-spell .sts li i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;border-radius:50%;background:#444;color:#fff;font-size:.85em}
+#pg-spell .sts li.on{background:var(--y);border-color:var(--y);color:var(--k);box-shadow:0 0 16px rgba(255,212,0,.6)}
+#pg-spell .sts li.on i{background:var(--k);color:var(--y)}#pg-spell .sts li.ok{border-color:var(--y);color:var(--y)}#pg-spell .sts li.ok i{background:var(--y);color:var(--k)}
+#pg-spell .box{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}
+#pg-spell .phone{position:relative;width:min(99cqw,calc(98cqh*2));aspect-ratio:2/1;container-type:inline-size;background:#111;border:3px solid #777;border-radius:clamp(12px,2cqw,34px);box-shadow:0 0 0 4px #000,0 0 0 6px #555,0 0 40px rgba(255,212,0,.18)}
+#pg-spell .scr{position:absolute;inset:0;padding:1cqw 1.4cqw;display:flex;flex-direction:column;gap:1cqw;font-weight:700;overflow:hidden;border-radius:inherit}
+#pg-spell .scr *{white-space:nowrap}
+#pg-spell .top{display:flex;gap:1.2cqw;height:6.4cqw;align-items:stretch}
+#pg-spell .top>*{display:flex;align-items:center;justify-content:center;border-radius:1.2cqw}
+#pg-spell .who{border:.22cqw solid var(--y);color:var(--y);font-size:2.2cqw;padding:0 1.4cqw}
+#pg-spell .cmb{flex:1;gap:.8cqw;color:#777;font-size:2.4cqw}
+#pg-spell .slot{display:flex;align-items:center;justify-content:center;width:11cqw;height:100%;border:.22cqw dashed #444;border-radius:1.2cqw;font-size:1.7cqw;font-weight:400}
+#pg-spell .slot.filled{border:.25cqw solid var(--y);color:var(--y);font-size:3.2cqw;font-weight:800}
+#pg-spell .clr{background:var(--g1);border:.22cqw solid #444;font-size:2.1cqw;padding:0 1.8cqw}
+#pg-spell .snd{background:#333;color:#777;font-size:2.6cqw;padding:0 2.2cqw;font-weight:900}
+#pg-spell .snd.ready{background:var(--y);color:var(--k);animation:spPulse 1s ease-in-out infinite alternate}
+@keyframes spPulse{to{box-shadow:0 0 0 .7cqw rgba(255,212,0,.35)}}
+#pg-spell .pans{flex:1;min-height:0;display:flex;gap:1cqw}
+#pg-spell .pan{display:flex;flex-direction:column;gap:.7cqw;min-width:0;min-height:0;background:#1A1A1A;border:.22cqw solid var(--g1);border-radius:1.4cqw;padding:.8cqw;overflow:hidden}
+#pg-spell .pan.a{flex:3}#pg-spell .pan.b{flex:6.9}#pg-spell .pan.c{flex:1.1}
+#pg-spell .pt{flex:none;background:var(--y);color:var(--k);text-align:center;border-radius:.8cqw;font-size:2cqw;font-weight:900;line-height:3.2cqw;letter-spacing:.3em;text-indent:.3em}
+#pg-spell .pan.c .pt{letter-spacing:.06em;text-indent:0}
+#pg-spell .rows{flex:1;min-height:0;display:flex;flex-direction:column;gap:.7cqw}#pg-spell .rw{flex:1;min-height:0;display:flex;gap:.7cqw}
+#pg-spell .k{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:.6cqw;background:var(--g1);border:.2cqw solid #3A3A3A;border-radius:1cqw;font-size:2.8cqw;line-height:1;transition:transform .12s,background .15s,color .15s}
+#pg-spell .k small{font-size:1.8cqw;font-weight:400;opacity:.85}
+#pg-spell .k.sel{background:var(--y);border-color:var(--y);color:var(--k)}#pg-spell .k.tap{transform:scale(.9)}
+#pg-spell .tabs{flex:none;display:flex;gap:.6cqw;height:4.6cqw}#pg-spell .tabs .k{font-size:1.9cqw;color:#ddd}#pg-spell .tabs .k.w{background:#fff;color:#111;border-color:#fff}
+#pg-spell .sec{flex:none;color:var(--y);font-size:1.9cqw;line-height:2.6cqw;display:flex;align-items:center;gap:1cqw}#pg-spell .sec::after{content:'';flex:1;height:.2cqw;background:#3A3A3A}
+#pg-spell .fg{flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:.7cqw}#pg-spell .fg .k{height:6.9cqw;font-size:3cqw}
+/* 亮出目前該看的區塊，其他變暗 */
+#pg-spell .dim{transition:opacity .3s}#pg-spell .phone[data-s] .dim{opacity:.35}
+#pg-spell .phone[data-s="2"] .pan.a,#pg-spell .phone[data-s="3"] .pan.b,#pg-spell .phone[data-s="4"] .pan.c{opacity:1;border-color:var(--y);box-shadow:0 0 0 .3cqw rgba(255,212,0,.5)}
+#pg-spell .say{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;background:var(--w);color:var(--k);border:.5cqw solid var(--y);border-radius:2.4cqw;padding:1.4cqw 3cqw;text-align:center;transition:opacity .3s,transform .3s;box-shadow:0 1cqw 4cqw rgba(0,0,0,.7);white-space:nowrap}
+#pg-spell .say.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#pg-spell .say b{display:flex;align-items:center;justify-content:center;gap:1.4cqw;font-size:5.4cqw;line-height:1.2}#pg-spell .say small{font-size:2.3cqw;color:#444}
+#pg-spell .wv{display:inline-flex;align-items:center;gap:.5cqw;height:4cqw}#pg-spell .wv i{width:.7cqw;height:100%;border-radius:1cqw;background:#111;animation:spWv .7s ease-in-out infinite alternate}#pg-spell .wv i:nth-child(2){animation-delay:.2s}#pg-spell .wv i:nth-child(3){animation-delay:.4s}
+@keyframes spWv{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+#pg-spell .res{position:absolute;inset:0;background:#111;border-radius:inherit;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s}
+#pg-spell .res.on{opacity:1}
+#pg-spell .res .wd{display:flex;gap:.8cqw}#pg-spell .res .wd span{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17cqw;line-height:1.1;font-weight:800;border-radius:2cqw;padding:1cqw 4cqw 1.6cqw}
+#pg-spell .res .wd small{font-size:2.4cqw;line-height:1.5;background:rgba(0,0,0,.78);color:#fff;border-radius:9cqw;padding:0 1.4cqw}
+#pg-spell .res p{position:absolute;margin:0;bottom:1.4cqw;left:2.4cqw;font-size:2.9cqw;font-weight:800;color:#fff;white-space:nowrap}#pg-spell .res .tn{left:auto;right:2.4cqw}#pg-spell .res .tn b{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--y);color:#111}
+#pg-spell .res .nm{bottom:auto;top:1.4cqw;left:50%;transform:translateX(-50%);color:var(--y)}
+#pg-spell .hand{position:absolute;left:60%;top:105%;width:6.2cqw;z-index:5;pointer-events:none;margin:-.4cqw 0 0 -2.3cqw;transition:left .8s cubic-bezier(.4,0,.2,1),top .8s cubic-bezier(.4,0,.2,1),opacity .3s;filter:drop-shadow(0 .4cqw .6cqw rgba(0,0,0,.6))}
+#pg-spell .hand svg{display:block;width:100%;height:auto;transform-origin:37% 4%;transition:transform .14s}#pg-spell .hand.tap svg{transform:scale(.8)}
+#pg-spell .hand::before{content:'';position:absolute;left:37%;top:4%;width:8cqw;height:8cqw;margin:-4cqw 0 0 -4cqw;border-radius:50%;border:.6cqw solid #fff;opacity:0}
+#pg-spell .hand.tap::before{animation:spRip .5s ease-out}@keyframes spRip{from{transform:scale(.15);opacity:1}to{transform:scale(1);opacity:0}}
+@media (max-width:640px){#pg-spell{padding:1vh 10px}#pg-spell .sts{grid-template-columns:repeat(5,auto);gap:3px}#pg-spell .sts li{font-size:min(3vw,12px);padding:.3em .1em;gap:.15em}}
 /* 自動縮放，內容一律留在可顯示範圍內 */
 #stage .pg>.fit{transform-origin:center center}
 #pg-buzzer{background:var(--k);color:var(--w);display:flex;align-items:center;justify-content:center;padding:1.5vh clamp(8px,5vw,96px)}
@@ -234,6 +290,23 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
    <div class="two"><p><b>第一線教學現場受惠</b>：〈宗龍的台語課〉成為全國台語教學師生共創的數位樞紐。</p><p><b>高度活躍證明</b>：線上平台成為一個持續在教學現場實踐與驗證的成熟生態系。</p></div>
   </div>
  </section>
+ <section class="pg" id="pg-spell" hidden>
+  <div class="wrap">
+   <h3><span>請<em>仔細聽老師的發音</em>，</span><span>並在手機輸入<em>台語羅馬拼音</em></span></h3>
+   <ol class="sts"><li><i>1</i>聽發音</li><li><i>2</i>點聲母</li><li><i>3</i>點韻母</li><li><i>4</i>點聲調</li><li><i>5</i>按送出</li></ol>
+   <div class="box"><div class="phone" id="spPhone" role="img" aria-label="作答示範動畫：聽老師唸「貯」，依序點聲母 t、韻母 e、第 2 聲，再按送出">
+    <div class="scr">
+     <div class="top dim2"><div class="who">23號 王小明・第 1 題</div><div class="cmb"><span class="slot" data-t="聲母"><!-- --></span>+<span class="slot" data-t="韻母"></span>+<span class="slot" data-t="聲調"></span></div><div class="clr">清除</div><div class="snd" data-k="send">送出 ▶</div></div>
+     <div class="pans"><div class="pan a dim"><div class="pt">聲母</div><div class="rows"><div class="rw"><div class="k" data-k="i-p">p</div><div class="k" data-k="i-ph">ph</div><div class="k" data-k="i-m">m</div><div class="k" data-k="i-b">b</div></div><div class="rw"><div class="k" data-k="i-t">t</div><div class="k" data-k="i-th">th</div><div class="k" data-k="i-n">n</div><div class="k" data-k="i-l">l</div></div><div class="rw"><div class="k" data-k="i-k">k</div><div class="k" data-k="i-kh">kh</div><div class="k" data-k="i-ng">ng</div><div class="k" data-k="i-g">g</div></div><div class="rw"><div class="k" data-k="i-ts">ts</div><div class="k" data-k="i-tsh">tsh</div><div class="k" data-k="i-s">s</div><div class="k" data-k="i-j">j</div></div><div class="rw"><div class="k">h</div><div class="k" style="flex-grow:3;font-size:2.2cqw">無聲母</div></div></div></div>
+      <div class="pan b dim"><div class="tabs"><div class="k w">單元音</div><div class="k">複元音</div><div class="k">鼻化韻</div><div class="k">鼻音尾</div><div class="k">入聲h</div><div class="k">入聲ptk</div></div><div class="sec">單元音／聲化韻</div><div class="fg"><div class="k" data-k="f-a">a</div><div class="k" data-k="f-i">i</div><div class="k" data-k="f-u">u</div><div class="k" data-k="f-e">e</div><div class="k" data-k="f-oo">oo</div><div class="k" data-k="f-o">o</div><div class="k" data-k="f-m">m</div><div class="k" data-k="f-ng">ng</div></div><div class="sec">複元音</div><div class="fg"><div class="k">ai</div><div class="k">au</div><div class="k">ia</div><div class="k">iu</div><div class="k">io</div></div></div>
+      <div class="pan c dim"><div class="pt">聲調</div><div class="rows"><div class="k" data-k="t-1">1<small>a</small></div><div class="k" data-k="t-2">2<small>á</small></div><div class="k" data-k="t-3">3<small>à</small></div><div class="k" data-k="t-4">4<small>ah</small></div><div class="k" data-k="t-5">5<small>â</small></div><div class="k" data-k="t-7">7<small>ā</small></div><div class="k" data-k="t-8">8<small>a̍h</small></div><div class="k" data-k="t-9">9<small>a̋</small></div></div></div></div>
+    </div>
+    <div class="say"><b>🔊 貯 <span class="wv"><i></i><i></i><i></i></span></b><small>示範：老師唸「貯」</small></div>
+    <div class="res"><p class="nm">23號 王小明</p><div class="wd"><span style="background:#1E5BD8;color:#fff">t<small>舌尖音</small></span><span style="background:#FFD400;color:#111">é<small>單元音</small></span></div><p>已送出，等老師公布答案</p><p class="tn">第 <b>2</b> 調</p></div>
+    <div class="hand"><svg viewBox="0 0 38 46" aria-hidden="true"><path fill="#FFD400" stroke="#111" stroke-width="2.6" stroke-linejoin="round" d="M14.5 2C16.8 2 18.4 3.6 18.4 5.9V17.6C20.8 16.6 23 17.6 23.6 19.6 25.9 18.7 28.2 19.7 28.8 21.8 31.6 21 34.4 22.6 34.4 25.8V32C34.4 39 30 44 23 44H19.6C15.4 44 12.6 42.4 10.4 39L2.8 27.2C1.6 25.2 2 23.2 3.6 22.2 5.4 21.1 7.4 21.6 8.8 23.3L10.6 25.6V5.9C10.6 3.6 12.2 2 14.5 2Z"/></svg></div>
+   </div></div>
+  </div>
+ </section>
  <section class="pg" id="pg-buzzer" hidden>
   <div class="card fit">
    <div class="hd">
@@ -259,7 +332,7 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
 <script>
 /* 複合式遊戲外框 © 2026 詹宗龍（臺中明道中學） */
 (function(){
-var S=[{"kind": "cover", "el": "pg-cover", "tag": "封面", "short": "封面", "game": "AI 驅動的台語新課堂", "note": ""}, {"kind": "image", "src": "img/award.webp", "tag": "AI 創課師", "short": "得獎", "game": "第二組 誠致程有威先生教育科技獎 佳作", "note": "親子天下「我是 AI 創課師」"}, {"kind": "visits", "el": "pg-visits", "tag": "數位影響力", "short": "影響力", "game": "平台造訪次數", "note": "自動更新"}, {"kind": "link", "el": "pg-buzzer", "tag": "線頂答題", "short": "答題", "game": "課堂即時答題", "note": "按鈕另開新分頁"}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/taigi-class-games/hakstat/YUDA-B1/L1.html", "tag": "學思達講義", "short": "講義", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/pen/YUDA-B1L1.html", "tag": "自學點讀筆", "short": "點讀筆", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "game", "src": "games/mindmap.html", "tag": "文中教句", "game": "心智圖配對", "note": "先看心智圖，閣判斷這句屬於佗一類", "short": "心智圖"}, {"kind": "game", "src": "games/tauku.html", "tag": "文中教句", "game": "咱來鬥句", "note": "把語詞照順序排成完整的句", "short": "鬥句"}, {"kind": "game", "src": "games/suansu.html", "tag": "句中教詞", "game": "選詞塌空", "note": "揀正確的語詞填入句中空格（5 秒公布華語翻譯）", "short": "選詞"}, {"kind": "game", "src": "games/siann.html", "tag": "詞中教字", "game": "咱來餾生份字", "note": "看台語生份字，揀出正確的台羅", "short": "生份字"}, {"kind": "game", "src": "games/hingim.html", "tag": "字中教形音義", "game": "形音義配對", "note": "拆解「貯」的聲母、韻母、聲調、變調", "short": "形音義"}, {"kind": "frame", "src": "pages/theme.html", "tag": "主題教學", "short": "主題", "game": "宗龍的台語課・主題教學入口", "note": "點卡片另開新分頁"}, {"kind": "back", "el": "pg-back", "tag": "封底", "short": "封底", "game": "謝謝聆聽・課程回饋問卷", "note": ""}];
+var S=[{"kind": "cover", "el": "pg-cover", "tag": "封面", "short": "封面", "game": "AI 驅動的台語新課堂", "note": ""}, {"kind": "image", "src": "img/award.webp", "tag": "AI 創課師", "short": "得獎", "game": "第二組 誠致程有威先生教育科技獎 佳作", "note": "親子天下「我是 AI 創課師」"}, {"kind": "visits", "el": "pg-visits", "tag": "數位影響力", "short": "影響力", "game": "平台造訪次數", "note": "自動更新"}, {"kind": "link", "el": "pg-buzzer", "tag": "線頂答題", "short": "答題", "game": "課堂即時答題", "note": "按鈕另開新分頁"}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/taigi-class-games/hakstat/YUDA-B1/L1.html", "tag": "學思達講義", "short": "講義", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/pen/YUDA-B1L1.html", "tag": "自學點讀筆", "short": "點讀筆", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "game", "src": "games/mindmap.html", "tag": "文中教句", "game": "心智圖配對", "note": "先看心智圖，閣判斷這句屬於佗一類", "short": "心智圖"}, {"kind": "game", "src": "games/tauku.html", "tag": "文中教句", "game": "咱來鬥句", "note": "把語詞照順序排成完整的句", "short": "鬥句"}, {"kind": "game", "src": "games/suansu.html", "tag": "句中教詞", "game": "選詞塌空", "note": "揀正確的語詞填入句中空格（5 秒公布華語翻譯）", "short": "選詞"}, {"kind": "game", "src": "games/siann.html", "tag": "詞中教字", "game": "咱來餾生份字", "note": "看台語生份字，揀出正確的台羅", "short": "生份字"}, {"kind": "game", "src": "games/hingim.html", "tag": "字中教形音義", "game": "形音義配對", "note": "拆解「貯」的聲母、韻母、聲調、變調", "short": "形音義"}, {"kind": "link", "el": "pg-spell", "tag": "聽音拼寫", "short": "拼寫", "game": "聽老師發音，輸入台語羅馬拼音", "note": ""}, {"kind": "frame", "src": "pages/theme.html", "tag": "主題教學", "short": "主題", "game": "宗龍的台語課・主題教學入口", "note": "點卡片另開新分頁"}, {"kind": "back", "el": "pg-back", "tag": "封底", "short": "封底", "game": "謝謝聆聽・課程回饋問卷", "note": ""}];
 var d=document,steps=d.getElementById('steps'),stage=d.getElementById('stage'),
     prev=d.getElementById('prev'),next=d.getElementById('next'),
     frames=[],done=[],cur=-1;
@@ -512,6 +585,34 @@ function particles(cvId,pgId){
  new MutationObserver(sync).observe(pg,{attributes:true,attributeFilter:['hidden']});
  window.addEventListener('resize',function(){if(!pg.hidden)sync();});sync();
 }
+/* 第 12 頁作答示範動畫：只在顯示時播放、循環，翻走就停、翻回來從頭播 */
+(function(){
+ var pg=d.getElementById('pg-spell');if(!pg)return;
+ var ph=d.getElementById('spPhone'),hand=ph.querySelector('.hand'),say=ph.querySelector('.say'),res=ph.querySelector('.res'),
+     snd=ph.querySelector('.snd'),slots=ph.querySelectorAll('.slot'),sts=pg.querySelectorAll('.sts li'),run=0;
+ function key(n){return ph.querySelector('[data-k="'+n+'"]');}
+ function reset(){[].forEach.call(slots,function(x){x.textContent=x.getAttribute('data-t');x.classList.remove('filled');});
+  [].forEach.call(ph.querySelectorAll('.k'),function(x){x.classList.remove('sel','tap');});snd.classList.remove('ready','tap');say.classList.remove('on');res.classList.remove('on');
+  hand.style.opacity=1;hand.style.left='60%';hand.style.top='108%';hand.style.opacity=0;ph.removeAttribute('data-s');step12(0);}
+ function step12(n){[].forEach.call(sts,function(x,i){x.classList.toggle('on',i===n-1);x.classList.toggle('ok',i<n-1);});if(n>=2&&n<=4)ph.setAttribute('data-s',n);else ph.removeAttribute('data-s');}
+ function moveTo(el){var a=ph.getBoundingClientRect(),b=el.getBoundingClientRect();hand.style.opacity=1;
+  hand.style.left=((b.left+b.width*.55-a.left)/a.width*100)+'%';hand.style.top=((b.top+b.height*.6-a.top)/a.height*100)+'%';}
+ function start(){
+  var id=++run;reset();
+  function w(ms){return new Promise(function(ok,no){setTimeout(function(){if(id!==run)no('stop');else ok();},ms);});}
+  function tap(n,done){var el=key(n);moveTo(el);return w(950).then(function(){hand.classList.add('tap');el.classList.add('tap');return w(180);}).then(function(){hand.classList.remove('tap');el.classList.remove('tap');done(el);return w(1100);});}
+  function fill(i,v){return function(el){el.classList.add('sel');slots[i].textContent=v;slots[i].classList.add('filled');};}
+  w(500).then(function(){step12(1);say.classList.add('on');return w(2600);})
+  .then(function(){say.classList.remove('on');step12(2);return w(500);}).then(function(){return tap('i-t',fill(0,'t'));})
+  .then(function(){step12(3);return w(300);}).then(function(){return tap('f-e',fill(1,'e'));})
+  .then(function(){step12(4);return w(300);}).then(function(){return tap('t-2',function(el){fill(2,'2')(el);snd.classList.add('ready');});})
+  .then(function(){step12(5);return w(500);}).then(function(){return tap('send',function(){res.classList.add('on');hand.style.opacity=0;step12(6);});})
+  .then(function(){return w(2600);}).then(function(){start();}).catch(function(){});
+ }
+ function sync(){if(pg.hidden||d.hidden){run++;}else start();}
+ new MutationObserver(sync).observe(pg,{attributes:true,attributeFilter:['hidden']});
+ d.addEventListener('visibilitychange',sync);sync();
+})();
 particles('net','pg-cover');particles('net2','pg-back');
 (function(){
  var lines=['用 AI 備課：課文 → 心智圖 → 鬥句 → 選詞 → 生份字 → 形音義','共這支罐仔貯予滿（té）','AI 驅動的台語新課堂，開始！'],li=0,ci=0,el=d.getElementById('typed');
