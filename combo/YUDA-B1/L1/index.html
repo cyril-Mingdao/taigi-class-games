@@ -350,7 +350,27 @@ function ptrKeys(win,f){
  /* 平時就記住滑鼠位置，按下去才會從原地出現 */
  if(f||win===window)win.addEventListener('mousemove',function(e){if(ptr.mode)return;var b=f?f.getBoundingClientRect():{left:0,top:0};ptrAt(e.clientX+b.left,e.clientY+b.top);},{capture:true,passive:true});
 }
-function ptrHook(f){f.addEventListener('load',function(){try{f.contentDocument;ptrKeys(f.contentWindow,f);}catch(_){}});}
+/* 游標：黃底黑框、比系統游標大 1 倍（外框與各內頁都套用；可點的地方是手指） */
+var CUR=(function(){function u(w,h,p,x,y,k){return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+p+'</svg>')+'") '+x+' '+y+', '+k;}
+ var a='fill="#FFD400" stroke="#111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"';
+ return {arrow:u(28,42,'<path '+a+' d="M2 2V33L9.4 26.2 14.4 38.5 20 36.1 15 24.2H25.2Z"/>',2,2,'auto'),
+  hand:u(38,46,'<path '+a+' d="M14.5 2C16.8 2 18.4 3.6 18.4 5.9V17.6C20.8 16.6 23 17.6 23.6 19.6 25.9 18.7 28.2 19.7 28.8 21.8 31.6 21 34.4 22.6 34.4 25.8V32C34.4 39 30 44 23 44H19.6C15.4 44 12.6 42.4 10.4 39L2.8 27.2C1.6 25.2 2 23.2 3.6 22.2 5.4 21.1 7.4 21.6 8.8 23.3L10.6 25.6V5.9C10.6 3.6 12.2 2 14.5 2Z"/><path '+a+' d="M18.4 17.6V25M23.6 19.6V25.6M28.8 21.8V26.6"/>',14,2,'pointer')};})();
+function setCursor(D){
+ if(!D||!D.head||D.getElementById('combo-cursor'))return;
+ var w=D.defaultView,HAND=/^(pointer|grab|grabbing|move|zoom-in|zoom-out)$/,ARR=/^(default|auto|not-allowed)$/;
+ function walk(rs){[].forEach.call(rs,function(r){try{
+  if(r.style){var c=r.style.cursor,v=HAND.test(c)?CUR.hand:ARR.test(c)?CUR.arrow:'';if(v)r.style.setProperty('cursor',v,r.style.getPropertyPriority('cursor'));}
+  if(r.cssRules&&r.cssRules.length)walk(r.cssRules);}catch(_){}});}
+ [].forEach.call(D.styleSheets,function(s){try{walk(s.cssRules);}catch(_){}});
+ var st=D.createElement('style');st.id='combo-cursor';
+ st.textContent='html{cursor:'+CUR.arrow+'}:where(button,select,option,input:not([type]),input[type=range],input[type=checkbox],input[type=radio],input[type=button]){cursor:'+CUR.arrow+'}:where(a[href],summary){cursor:'+CUR.hand+'}:where(input:not([type]),textarea,input[type=text],input[type=number]){cursor:text}';
+ D.head.insertBefore(st,D.head.firstChild);
+ /* 程式後來才加的樣式：滑鼠移到時再換 */
+ D.addEventListener('mouseover',function(e){var t=e.target;if(!t||!t.style||t.id==='ptr')return;var c=w.getComputedStyle(t).cursor;
+  if(HAND.test(c))t.style.cursor=CUR.hand;else if(c==='default')t.style.cursor=CUR.arrow;},{capture:true,passive:true});
+}
+setCursor(d);
+function ptrHook(f){f.addEventListener('load',function(){try{f.contentDocument;ptrKeys(f.contentWindow,f);setCursor(f.contentDocument);}catch(_){}});}
 ptrKeys(window,null);
 d.addEventListener('visibilitychange',function(){if(d.hidden)ptrDrop();});
 function frame(i){
