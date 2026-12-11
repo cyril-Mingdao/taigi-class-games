@@ -122,15 +122,30 @@ header p .gm{color:#fff;font-weight:700}
 @media (max-width:640px){#pg-visits .two{grid-template-columns:1fr}}
 /* 自動縮放，內容一律留在可顯示範圍內 */
 #stage .pg>.fit{transform-origin:center center}
-#pg-buzzer{background:var(--k);color:var(--w);display:flex;align-items:center;justify-content:center;padding:3vh 4vw}
-#pg-buzzer .card{width:min(920px,100%);background:var(--g1);border:3px solid var(--y);border-radius:22px;padding:clamp(20px,4vh,48px) clamp(20px,4vw,56px);display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,40px);align-items:center}
-#pg-buzzer svg{width:clamp(90px,14vw,180px);height:auto}
-#pg-buzzer h3{margin:0 0 .3em;font-size:clamp(28px,4.6vw,58px);color:var(--y);white-space:nowrap}
-#pg-buzzer p{margin:0 0 1em;font-size:clamp(15px,1.9vw,24px);line-height:1.6;color:#f0f0f0}
-#pg-buzzer a.btn{display:inline-flex;align-items:center;gap:.4em;font-weight:700;font-size:clamp(18px,2.4vw,30px);color:var(--k);background:var(--y);border-radius:14px;padding:.55em 1.3em;text-decoration:none;white-space:nowrap}
+#pg-buzzer{background:var(--k);color:var(--w);display:flex;align-items:center;justify-content:center;padding:1.5vh clamp(8px,5vw,96px)}
+#pg-buzzer .card{--fs:clamp(16px,min(2.15vw,3.9vh),40px);width:min(1560px,100%);display:grid;gap:clamp(8px,1.7vh,18px);font-size:var(--fs)}
+#pg-buzzer .hd{display:flex;align-items:center;justify-content:space-between;gap:1em;padding-bottom:clamp(6px,1.2vh,14px);border-bottom:3px solid var(--y)}
+#pg-buzzer .ttl{display:flex;align-items:center;gap:.5em}
+#pg-buzzer .ttl svg{width:2.6em;height:2.6em;flex:none}
+#pg-buzzer h3{margin:0;font-size:1.9em;line-height:1.1;color:var(--y);white-space:nowrap}
+#pg-buzzer .act{display:flex;flex-direction:column;align-items:flex-end;gap:.3em}
+#pg-buzzer a.btn{display:inline-flex;align-items:center;gap:.4em;font-weight:700;font-size:.92em;color:var(--k);background:var(--y);border-radius:14px;padding:.42em 1.1em;text-decoration:none;white-space:nowrap}
 #pg-buzzer a.btn:hover,#pg-buzzer a.btn:focus-visible{background:var(--w);outline:none}
-#pg-buzzer .url{display:block;margin-top:.8em;font-size:clamp(12px,1.3vw,15px);color:#bbb;word-break:break-all}
-@media (max-width:640px){#pg-buzzer .card{grid-template-columns:1fr;text-align:center}#pg-buzzer svg{margin:0 auto}#pg-cover h1 .br{display:block}}
+#pg-buzzer a.url{font-size:.6em;color:var(--y);text-decoration:underline;text-underline-offset:.2em;white-space:nowrap;border-radius:6px;padding:0 .3em}
+#pg-buzzer a.url:hover,#pg-buzzer a.url:focus-visible{background:var(--y);color:var(--k);outline:none}
+#pg-buzzer ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.7vh,18px) clamp(8px,1.4vw,24px)}
+#pg-buzzer li{display:flex;align-items:center;gap:.7em;background:var(--g1);border-radius:16px;padding:clamp(8px,1.7vh,20px) .9em;line-height:1.42;min-width:0}
+#pg-buzzer li.full{grid-column:1/-1}
+#pg-buzzer li .no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--y);color:var(--k);font-weight:900}
+#pg-buzzer li b{color:var(--y)}
+#pg-buzzer li.role{flex-direction:column;align-items:stretch;gap:.5em;background:var(--w);color:var(--k);border-top:8px solid var(--y)}
+#pg-buzzer li.role .who{display:flex;align-items:center;gap:.5em;font-weight:900;font-size:1.25em;line-height:1.1;white-space:nowrap;border-bottom:2px solid #ddd;padding-bottom:.35em}
+#pg-buzzer li.role .who .no{font-size:.8em;background:var(--k);color:var(--y)}
+#pg-buzzer li.role .who em{font-style:normal;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:10px;background:var(--y);color:var(--k);font-size:1.15em}
+#pg-buzzer li.role p{margin:0}
+#pg-buzzer li.role mark{background:var(--y);color:inherit;font-weight:700;padding:0 .12em;border-radius:4px}
+#pg-buzzer .nb{white-space:nowrap}
+@media (max-width:640px){#pg-buzzer .hd{flex-direction:column}#pg-buzzer .act{align-items:center}#pg-buzzer ol{grid-template-columns:1fr}#pg-cover h1 .br{display:block}}
 footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;background:var(--k)}
 /* 全部完成 */
 #stage .pg.img{background:#000;display:flex;align-items:center;justify-content:center}
@@ -219,13 +234,20 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
  </section>
  <section class="pg" id="pg-buzzer" hidden>
   <div class="card fit">
-   <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#111" stroke="#FFD400" stroke-width="5"/><path d="M66 18 34 66h22l-6 36 36-52H64z" fill="#FFD400"/></svg>
-   <div>
-    <h3>線頂答題</h3>
-    <p>課堂即時答題：學生用手機加入教室作答，老師投影出題、即時看作答結果與排名。</p>
-    <a class="btn" href="https://cyril-mingdao.github.io/taigi-buzzer/" target="_blank" rel="noopener">開啟線頂答題 ↗</a>
-    <span class="url">cyril-mingdao.github.io/taigi-buzzer/</span>
+   <div class="hd">
+    <div class="ttl"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#111" stroke="#FFD400" stroke-width="5"/><path d="M66 18 34 66h22l-6 36 36-52H64z" fill="#FFD400"/></svg><h3>線頂答題</h3></div>
+    <div class="act">
+     <a class="btn" href="https://cyril-mingdao.github.io/taigi-buzzer/" target="_blank" rel="noopener">開啟線頂答題 ↗</a>
+     <a class="url" href="https://cyril-mingdao.github.io/taigi-buzzer/" target="_blank" rel="noopener">cyril-mingdao.github.io/taigi-buzzer/</a>
+    </div>
    </div>
+   <ol>
+    <li class="full"><span class="no">1</span><span>請各位學員<b>兩人一組</b>，<span class="nb">區分 <b>A、B</b> 成員</span></li>
+    <li class="role"><div class="who"><span class="no">2</span>答題員<em>A</em></div><p>A 為答題員，請使用手機掃描<span class="nb"><mark>「線頂答題」的 QR Code</mark>。</span></p></li>
+    <li class="role"><div class="who"><span class="no">3</span>神助手<em>B</em></div><p>B 為神助手，請把手機準備好，準備掃描<span class="nb"><mark>第 5 頁的「學思達講義」</mark>。</span></p></li>
+    <li><span class="no">4</span><span>待 A、B 成員都準備好後，我們即將<span class="nb">開始<b>課堂新體驗</b>。</span></span></li>
+    <li><span class="no">5</span><span>答題結束後會公布<span class="nb"><b>排名及作答結果</b>。</span></span></li>
+   </ol>
   </div>
  </section>
 </main>
