@@ -305,7 +305,37 @@ function ptrDraw(){
 /* Page Up／Page Down：短按＝翻頁（放開時翻），按住 0.3 秒以上＝雷射筆／聚光燈 */
 var PTR_HOLD=300;
 function ptrDrop(){if(ptr.pend){clearTimeout(ptr.pend.tm);ptr.pend=null;}ptrStop();}
+/* ↑／↓：捲動目前這一頁（不論焦點在外框或內頁）；先找滑鼠底下的捲動區，再找整頁，最後找最大的捲動區 */
+function scrollBox(){
+ var f=frames[cur];if(!f)return null;
+ var D=d,ox=0,oy=0;
+ if(f.tagName==='IFRAME'){try{D=f.contentDocument;}catch(_){D=null;}if(!D||!D.body)return null;var r=f.getBoundingClientRect();ox=r.left;oy=r.top;}
+ var w=D.defaultView,se=D.scrollingElement||D.documentElement;
+ function can(el){return el&&el.scrollHeight>el.clientHeight+4&&el.clientHeight>60&&/auto|scroll|overlay/.test(w.getComputedStyle(el).overflowY);}
+ var el=ptr.x===null?null:D.elementFromPoint(ptr.x-ox,ptr.y-oy);
+ for(;el&&el!==D.body&&el!==D.documentElement;el=el.parentElement)if(can(el)&&(D!==d||f.contains(el)))return el;
+ if(D!==d){if(se.scrollHeight>w.innerHeight+4&&w.getComputedStyle(D.documentElement).overflowY!=='hidden'&&(se!==D.documentElement||w.getComputedStyle(D.body).overflowY!=='hidden'||can(D.documentElement)))return se;
+  if(can(D.body))return D.body;}
+ var best=null,ba=0;[].forEach.call((D===d?f:D.body).querySelectorAll('*'),function(x){
+  if(x.scrollHeight<=x.clientHeight+4||!can(x))return;var q=x.getBoundingClientRect(),a=q.width*q.height;
+  if(q.bottom>0&&q.top<w.innerHeight&&a>ba){ba=a;best=x;}});
+ if(D===d&&can(f)&&f.clientWidth*f.clientHeight>ba)best=f;
+ return best;
+}
+function arrowScroll(e){
+ var k=e.key;if(k!=='ArrowUp'&&k!=='ArrowDown')return;
+ if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing)return;
+ var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable=""],[contenteditable=true]'))return;
+ var b=scrollBox();if(!b)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ /* 連按會累計：以上次的目標位置再加一段 */
+ var now=performance.now(),A=arrowScroll,base=(A.b===b&&now-A.t<500)?A.y:b.scrollTop,
+     y=base+(k==='ArrowDown'?1:-1)*(e.repeat?45:Math.max(80,Math.round(window.innerHeight*.15)));
+ y=Math.max(0,Math.min(y,b.scrollHeight-b.clientHeight));A.b=b;A.y=y;A.t=now;
+ b.scrollTo({top:y,behavior:e.repeat?'instant':'smooth'});
+}
 function ptrKeys(win,f){
+ win.addEventListener('keydown',arrowScroll,true);
  win.addEventListener('keydown',function(e){
   var k=e.key;if(k!=='PageUp'&&k!=='PageDown')return;
   if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing)return;
