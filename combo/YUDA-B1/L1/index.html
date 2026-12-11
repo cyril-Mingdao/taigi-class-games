@@ -250,9 +250,9 @@ S.forEach(function(s,i){
 /* 嵌入的外部頁（學思達講義、點讀筆）：同網域時把簡報筆按鍵轉給外框 */
 function hook(f){f.addEventListener('load',function(){try{f.contentDocument.addEventListener('keydown',function(e){
  var k=e.key;if(k!=='PageDown'&&k!=='PageUp')return;e.preventDefault();e.stopPropagation();step(k==='PageDown'?1:-1);},true);}catch(_){}});}
-/* 簡報指標：按住 ↑＝雷射筆（軌跡漸消失）、按住 ↓＝聚光燈，放開即恢復原游標 */
+/* 簡報指標：按住 Page Up＝雷射筆（軌跡漸消失）、按住 Page Down＝聚光燈，放開即恢復原游標 */
 var ptr={mode:'',x:null,y:null,pts:[],raf:0,cv:null};
-function ptrAt(x,y,t){ptr.x=x;ptr.y=y;if(ptr.mode==='ArrowUp')ptr.pts.push({x:x,y:y,t:t||performance.now()});}
+function ptrAt(x,y,t){ptr.x=x;ptr.y=y;if(ptr.mode==='PageUp')ptr.pts.push({x:x,y:y,t:t||performance.now()});}
 function ptrStop(){if(!ptr||!ptr.mode)return;ptr.mode='';ptr.pts=[];ptrUnzoom();cancelAnimationFrame(ptr.raf);
  if(ptr.cv.hidePopover)try{ptr.cv.hidePopover();}catch(_){}ptr.cv.style.display='none';}
 /* 聚光燈放大：整頁以游標為中心放大，圈外壓暗；內頁自己全螢幕時改放大內頁 */
@@ -287,7 +287,7 @@ function ptrDraw(){
  if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
  g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);
  var x=ptr.x===null?W/2:ptr.x,y=ptr.y===null?H/2:ptr.y,m=Math.min(W,H),i,q;
- if(ptr.mode==='ArrowUp'){
+ if(ptr.mode==='PageUp'){
   var now=performance.now(),LIFE=700,R=Math.max(6,m*.009),P=ptr.pts=ptr.pts.filter(function(p){return now-p.t<LIFE;});
   g.lineCap='butt';
   for(i=1;i<P.length;i++){q=1-(now-P[i].t)/LIFE;g.strokeStyle='rgba(255,30,30,'+(q*.85)+')';g.lineWidth=Math.max(1,R*1.5*q);
@@ -302,20 +302,27 @@ function ptrDraw(){
  }
  ptr.raf=requestAnimationFrame(ptrDraw);
 }
+/* Page Up／Page Down：短按＝翻頁（放開時翻），按住 0.3 秒以上＝雷射筆／聚光燈 */
+var PTR_HOLD=300;
+function ptrDrop(){if(ptr.pend){clearTimeout(ptr.pend.tm);ptr.pend=null;}ptrStop();}
 function ptrKeys(win,f){
  win.addEventListener('keydown',function(e){
-  if(e.key!=='ArrowUp'&&e.key!=='ArrowDown'){return;}
+  var k=e.key;if(k!=='PageUp'&&k!=='PageDown')return;
   if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing)return;
   var t=e.target;if(t&&t.closest&&t.closest('input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]),textarea,select,[contenteditable=""],[contenteditable=true]'))return;
-  e.preventDefault();e.stopPropagation();ptrStart(e.key);},true);
- win.addEventListener('keyup',function(e){if(e.key===ptr.mode){e.preventDefault();e.stopPropagation();ptrStop();}},true);
- win.addEventListener('blur',ptrStop);
+  e.preventDefault();e.stopImmediatePropagation();
+  if(e.repeat)return;
+  ptrDrop();ptr.pend={k:k,hold:false};
+  ptr.pend.tm=setTimeout(function(){if(ptr.pend){ptr.pend.hold=true;ptrStart(k);}},PTR_HOLD);},true);
+ win.addEventListener('keyup',function(e){var p=ptr.pend;if(!p||e.key!==p.k)return;
+  e.preventDefault();e.stopImmediatePropagation();ptrDrop();if(!p.hold)step(p.k==='PageDown'?1:-1);},true);
+ win.addEventListener('blur',ptrDrop);
  /* 平時就記住滑鼠位置，按下去才會從原地出現 */
  if(f||win===window)win.addEventListener('mousemove',function(e){if(ptr.mode)return;var b=f?f.getBoundingClientRect():{left:0,top:0};ptrAt(e.clientX+b.left,e.clientY+b.top);},{capture:true,passive:true});
 }
 function ptrHook(f){f.addEventListener('load',function(){try{f.contentDocument;ptrKeys(f.contentWindow,f);}catch(_){}});}
 ptrKeys(window,null);
-d.addEventListener('visibilitychange',function(){if(d.hidden)ptrStop();});
+d.addEventListener('visibilitychange',function(){if(d.hidden)ptrDrop();});
 function frame(i){
  if(!frames[i]){var s=S[i],f;
   if(s.kind==='cover'||s.kind==='link'||s.kind==='visits'||s.kind==='back'){f=d.getElementById(s.el);}
