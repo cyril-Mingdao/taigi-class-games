@@ -123,7 +123,7 @@ body.is-live #stage{background:var(--k)}
 #pg-visits .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,70px);text-align:left;font-size:clamp(14px,min(2.1vw,3.6vh),32px);line-height:1.45;max-width:1500px;margin:0 auto}
 #pg-visits .two b{color:var(--y);font-weight:700}
 @media (max-width:640px){#pg-visits .two{grid-template-columns:1fr}}
-/* 第 12 頁：聽發音輸入羅馬字（作答示範動畫） */
+/* 聽音拼寫頁：聽發音輸入羅馬字（作答示範動畫） */
 #pg-spell{font-family:"Segoe UI","Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;background:var(--k);color:var(--w);padding:1.2vh clamp(8px,5vw,96px);display:flex}
 #pg-spell[hidden]{display:none}
 #pg-spell .wrap{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:clamp(6px,1.2vh,14px)}
@@ -182,17 +182,8 @@ body.is-live #stage{background:var(--k)}
 /* 自動縮放，內容一律留在可顯示範圍內 */
 #stage .pg>.fit{transform-origin:center center}
 #pg-buzzer{background:var(--k);color:var(--w);display:flex;align-items:center;justify-content:center;padding:1.5vh clamp(8px,5vw,96px)}
-#pg-buzzer .card{--fs:clamp(16px,min(2.15vw,3.9vh),40px);width:min(1560px,100%);display:grid;gap:clamp(8px,1.7vh,18px);font-size:var(--fs)}
-#pg-buzzer .hd{display:flex;align-items:center;justify-content:space-between;gap:1em;padding-bottom:clamp(6px,1.2vh,14px);border-bottom:3px solid var(--y)}
-#pg-buzzer .ttl{display:flex;align-items:center;gap:.5em}
-#pg-buzzer .ttl svg{width:2.6em;height:2.6em;flex:none}
-#pg-buzzer h3{margin:0;font-size:1.9em;line-height:1.1;color:var(--y);white-space:nowrap}
-#pg-buzzer .act{display:flex;flex-direction:column;align-items:flex-end;gap:.3em}
-#pg-buzzer a.btn{display:inline-flex;align-items:center;gap:.4em;font-weight:700;font-size:.92em;color:var(--k);background:var(--y);border-radius:14px;padding:.42em 1.1em;text-decoration:none;white-space:nowrap}
-#pg-buzzer a.btn:hover,#pg-buzzer a.btn:focus-visible{background:var(--w);outline:none}
-#pg-buzzer a.url{font-size:.6em;color:var(--y);text-decoration:underline;text-underline-offset:.2em;white-space:nowrap;border-radius:6px;padding:0 .3em}
-#pg-buzzer a.url:hover,#pg-buzzer a.url:focus-visible{background:var(--y);color:var(--k);outline:none}
-#pg-buzzer ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.7vh,18px) clamp(8px,1.4vw,24px)}
+#pg-buzzer .card{--fs:clamp(16px,min(2.5vw,5vh),56px);width:min(1720px,100%);display:grid;font-size:var(--fs)}
+#pg-buzzer ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2.2vh,26px) clamp(8px,1.4vw,24px)}
 #pg-buzzer li{display:flex;align-items:center;gap:.7em;background:var(--g1);border-radius:16px;padding:clamp(8px,1.7vh,20px) .9em;line-height:1.42;min-width:0}
 #pg-buzzer li.full{grid-column:1/-1}
 #pg-buzzer li .no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--y);color:var(--k);font-weight:900}
@@ -204,7 +195,7 @@ body.is-live #stage{background:var(--k)}
 #pg-buzzer li.role p{margin:0}
 #pg-buzzer li.role mark{background:var(--y);color:inherit;font-weight:700;padding:0 .12em;border-radius:4px}
 #pg-buzzer .nb{white-space:nowrap}
-@media (max-width:640px){#pg-buzzer .hd{flex-direction:column}#pg-buzzer .act{align-items:center}#pg-buzzer ol{grid-template-columns:1fr}#pg-cover h1 .br{display:block}}
+@media (max-width:640px){#pg-buzzer ol{grid-template-columns:1fr}#pg-cover h1 .br{display:block}}
 footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;background:var(--k)}
 /* 全部完成 */
 #stage .pg.img{background:#000;display:flex;align-items:center;justify-content:center}
@@ -310,18 +301,11 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
  </section>
  <section class="pg" id="pg-buzzer" hidden>
   <div class="card fit">
-   <div class="hd">
-    <div class="ttl"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#111" stroke="#FFD400" stroke-width="5"/><path d="M66 18 34 66h22l-6 36 36-52H64z" fill="#FFD400"/></svg><h3>線頂答題</h3></div>
-    <div class="act">
-     <a class="btn" href="https://cyril-mingdao.github.io/taigi-buzzer/" target="_blank" rel="noopener">開啟線頂答題 ↗</a>
-     <a class="url" href="https://cyril-mingdao.github.io/taigi-buzzer/" target="_blank" rel="noopener">cyril-mingdao.github.io/taigi-buzzer/</a>
-    </div>
-   </div>
    <ol>
     <li class="full"><span class="no">1</span><span>請各位學員<b>兩人一組</b>，<span class="nb">區分 <b>A、B</b> 成員</span></li>
-    <li class="role"><div class="who"><span class="no">2</span>答題員<em>A</em></div><p>A 為答題員，請使用手機掃描<span class="nb"><mark>「線頂答題」的 QR Code</mark>。</span></p></li>
-    <li class="role"><div class="who"><span class="no">3</span>神助手<em>B</em></div><p>B 為神助手，請把手機準備好，準備掃描<mark>第 5 頁的「學思達講義」<span class="nb">的 QR Code</span></mark>。</p></li>
-    <li><span class="no">4</span><span>待 A、B 成員都準備好後，我們即將<span class="nb">開始<b>課堂新體驗</b>。</span></span></li>
+    <li class="role"><div class="who"><span class="no">2</span>答題員<em>A</em></div><p>A 為答題員，<span class="nb">請把手機準備好，</span><span class="nb">準備掃描<mark>第 5 頁</mark></span><span class="nb"><mark>「線頂答題」的 QR Code</mark>。</span></p></li>
+    <li class="role"><div class="who"><span class="no">3</span>神助手<em>B</em></div><p>B 為神助手，<span class="nb">請把手機準備好，</span><span class="nb">準備掃描<mark>第 6 頁的</mark></span><span class="nb"><mark>「學思達講義」的 QR Code</mark>。</span></p></li>
+    <li><span class="no">4</span><span>待 A、B 成員都準備好後，<span class="nb">我們即將開始<b>課堂新體驗</b>。</span></span></li>
     <li><span class="no">5</span><span>答題結束後會公布<span class="nb"><b>排名及作答結果</b>。</span></span></li>
    </ol>
   </div>
@@ -333,7 +317,7 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
 <script>
 /* 複合式遊戲外框 © 2026 詹宗龍（臺中明道中學） */
 (function(){
-var S=[{"kind": "cover", "el": "pg-cover", "tag": "封面", "short": "封面", "game": "AI 驅動的台語新課堂", "note": ""}, {"kind": "image", "src": "img/award.webp", "tag": "AI 創課師", "short": "得獎", "game": "第二組 誠致程有威先生教育科技獎 佳作", "note": "親子天下「我是 AI 創課師」"}, {"kind": "visits", "el": "pg-visits", "tag": "數位影響力", "short": "影響力", "game": "平台造訪次數", "note": "自動更新"}, {"kind": "link", "el": "pg-buzzer", "tag": "線頂答題", "short": "答題", "game": "課堂即時答題", "note": "按鈕另開新分頁"}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/taigi-class-games/hakstat/YUDA-B1/L1.html", "tag": "學思達講義", "short": "講義", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/pen/YUDA-B1L1.html", "tag": "自學點讀筆", "short": "點讀筆", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "game", "src": "games/mindmap.html", "tag": "文中教句", "game": "心智圖配對", "note": "先看心智圖，閣判斷這句屬於佗一類", "short": "心智圖"}, {"kind": "game", "src": "games/tauku.html", "tag": "文中教句", "game": "咱來鬥句", "note": "把語詞照順序排成完整的句", "short": "鬥句"}, {"kind": "game", "src": "games/suansu.html", "tag": "句中教詞", "game": "選詞塌空", "note": "揀正確的語詞填入句中空格（5 秒公布華語翻譯）", "short": "選詞"}, {"kind": "game", "src": "games/siann.html", "tag": "詞中教字", "game": "咱來餾生份字", "note": "看台語生份字，揀出正確的台羅", "short": "生份字"}, {"kind": "game", "src": "games/hingim.html", "tag": "字中教形音義", "game": "形音義配對", "note": "拆解「貯」的聲母、韻母、聲調、變調", "short": "形音義"}, {"kind": "link", "el": "pg-spell", "tag": "聽音拼寫", "short": "拼寫", "game": "聽老師發音，輸入台語羅馬拼音", "note": ""}, {"kind": "live", "src": "https://cyril-mingdao.github.io/taigi-buzzer/?view=public", "tag": "答題監看", "short": "監看", "game": "線頂答題・即時作答情況", "note": ""}, {"kind": "frame", "src": "pages/theme.html", "tag": "主題教學", "short": "主題", "game": "宗龍的台語課・主題教學入口", "note": "點卡片另開新分頁"}, {"kind": "back", "el": "pg-back", "tag": "封底", "short": "封底", "game": "謝謝聆聽・課程回饋問卷", "note": ""}];
+var S=[{"kind": "cover", "el": "pg-cover", "tag": "封面", "short": "封面", "game": "AI 驅動的台語新課堂", "note": ""}, {"kind": "image", "src": "img/award.webp", "tag": "AI 創課師", "short": "得獎", "game": "第二組 誠致程有威先生教育科技獎 佳作", "note": "親子天下「我是 AI 創課師」"}, {"kind": "visits", "el": "pg-visits", "tag": "數位影響力", "short": "影響力", "game": "平台造訪次數", "note": "自動更新"}, {"kind": "link", "el": "pg-buzzer", "tag": "線頂答題", "short": "答題", "game": "課堂即時答題", "note": ""}, {"kind": "live", "src": "https://cyril-mingdao.github.io/taigi-buzzer/?view=public", "tag": "線頂答題", "short": "監看", "game": "掃描 QR Code 加入・即時作答情況", "note": ""}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/taigi-class-games/hakstat/YUDA-B1/L1.html", "tag": "學思達講義", "short": "講義", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "frame", "src": "https://cyril-mingdao.github.io/pen/YUDA-B1L1.html", "tag": "自學點讀筆", "short": "點讀筆", "game": "第1課 美食外送", "note": "育達全1冊"}, {"kind": "game", "src": "games/mindmap.html", "tag": "文中教句", "game": "心智圖配對", "note": "先看心智圖，閣判斷這句屬於佗一類", "short": "心智圖"}, {"kind": "game", "src": "games/tauku.html", "tag": "文中教句", "game": "咱來鬥句", "note": "把語詞照順序排成完整的句", "short": "鬥句"}, {"kind": "game", "src": "games/suansu.html", "tag": "句中教詞", "game": "選詞塌空", "note": "揀正確的語詞填入句中空格（5 秒公布華語翻譯）", "short": "選詞"}, {"kind": "game", "src": "games/siann.html", "tag": "詞中教字", "game": "咱來餾生份字", "note": "看台語生份字，揀出正確的台羅", "short": "生份字"}, {"kind": "game", "src": "games/hingim.html", "tag": "字中教形音義", "game": "形音義配對", "note": "拆解「貯」的聲母、韻母、聲調、變調", "short": "形音義"}, {"kind": "link", "el": "pg-spell", "tag": "聽音拼寫", "short": "拼寫", "game": "聽老師發音，輸入台語羅馬拼音", "note": ""}, {"kind": "live", "src": "https://cyril-mingdao.github.io/taigi-buzzer/?view=public", "tag": "答題監看", "short": "監看", "game": "線頂答題・即時作答情況", "note": ""}, {"kind": "frame", "src": "pages/theme.html", "tag": "主題教學", "short": "主題", "game": "宗龍的台語課・主題教學入口", "note": "點卡片另開新分頁"}, {"kind": "back", "el": "pg-back", "tag": "封底", "short": "封底", "game": "謝謝聆聽・課程回饋問卷", "note": ""}];
 var d=document,steps=d.getElementById('steps'),stage=d.getElementById('stage'),
     prev=d.getElementById('prev'),next=d.getElementById('next'),
     frames=[],done=[],cur=-1;
@@ -493,15 +477,16 @@ function frame(i){
   if(s.kind==='cover'||s.kind==='link'||s.kind==='visits'||s.kind==='back'){f=d.getElementById(s.el);}
   else if(s.kind==='image'){f=d.createElement('section');f.className='pg img';
    var im=d.createElement('img');im.src=s.src;im.alt=s.game;im.decoding='async';f.appendChild(im);stage.appendChild(f);}
-  else{f=d.createElement('iframe');f.src=s.src;if(s.kind==='live')s.on=true;f.title=s.tag+'：'+s.game;
+  else{f=d.createElement('iframe');f.src=s.kind==='live'?(liveUrl||s.src):s.src;if(s.kind==='live')s.on=true;f.title=s.tag+'：'+s.game;
    if(s.kind==='live'||s.src.indexOf('/pen/')>=0)f.className='side';f.setAttribute('allow','autoplay; fullscreen; microphone');if(s.kind==='frame')hook(f);ptrHook(f);stage.appendChild(f);}
   frames[i]=f;}
  return frames[i];
 }
 /* 線頂答題監看頁：翻走就斷線（記住看到哪一間教室），翻回來再接上，畫面一定是最新的 */
+var liveUrl='';
 function live(i,on){var s=S[i],f=frames[i];if(!s||s.kind!=='live'||!f||!!s.on===on)return;s.on=on;
- if(!on)try{var h=f.contentWindow.location.href;if(/^http/.test(h))s.url=h;}catch(_){}
- var u=on?(s.url||s.src):'about:blank';try{f.contentWindow.location.replace(u);}catch(_){f.src=u;}}
+ if(!on)try{var h=f.contentWindow.location.href;if(/^http/.test(h))liveUrl=h;}catch(_){}
+ var u=on?(liveUrl||s.src):'about:blank';try{f.contentWindow.location.replace(u);}catch(_){f.src=u;}}
 function go(i){
  if(i<0||i>=S.length)return;
  if(i!==cur)live(cur,false);
@@ -591,7 +576,7 @@ function particles(cvId,pgId){
  new MutationObserver(sync).observe(pg,{attributes:true,attributeFilter:['hidden']});
  window.addEventListener('resize',function(){if(!pg.hidden)sync();});sync();
 }
-/* 第 12 頁作答示範動畫：只在顯示時播放、循環，翻走就停、翻回來從頭播 */
+/* 聽音拼寫頁作答示範動畫：只在顯示時播放、循環，翻走就停、翻回來從頭播 */
 (function(){
  var pg=d.getElementById('pg-spell');if(!pg)return;
  var ph=d.getElementById('spPhone'),hand=ph.querySelector('.hand'),say=ph.querySelector('.say'),res=ph.querySelector('.res'),
