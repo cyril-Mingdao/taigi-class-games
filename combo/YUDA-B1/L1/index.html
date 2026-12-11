@@ -322,10 +322,18 @@ function scrollBox(){
  if(D===d&&can(f)&&f.clientWidth*f.clientHeight>ba)best=f;
  return best;
 }
+/* 只有正在打字的欄位才把方向鍵留給它；速度選單、時間軸、勾選框不算 */
+function typing(t){return !!(t&&t.closest&&t.closest('input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]),textarea:not([readonly]),[contenteditable=""],[contenteditable=true]'));}
+/* ←／→ 換頁：焦點在外框或任何內頁（講義、點讀筆、遊戲…）都有效 */
+function arrowPage(e){
+ var k=e.key;if(k!=='ArrowLeft'&&k!=='ArrowRight')return;
+ if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing||typing(e.target))return;
+ e.preventDefault();e.stopImmediatePropagation();step(k==='ArrowRight'?1:-1);
+}
 function arrowScroll(e){
  var k=e.key;if(k!=='ArrowUp'&&k!=='ArrowDown')return;
  if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing)return;
- var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable=""],[contenteditable=true]'))return;
+ if(typing(e.target))return;
  var b=scrollBox();if(!b)return;
  e.preventDefault();e.stopImmediatePropagation();
  /* 連按會累計：以上次的目標位置再加一段 */
@@ -336,10 +344,11 @@ function arrowScroll(e){
 }
 function ptrKeys(win,f){
  win.addEventListener('keydown',arrowScroll,true);
+ win.addEventListener('keydown',arrowPage,true);
  win.addEventListener('keydown',function(e){
   var k=e.key;if(k!=='PageUp'&&k!=='PageDown')return;
   if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing)return;
-  var t=e.target;if(t&&t.closest&&t.closest('input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]),textarea,select,[contenteditable=""],[contenteditable=true]'))return;
+  if(typing(e.target))return;
   e.preventDefault();e.stopImmediatePropagation();
   if(e.repeat)return;
   ptrDrop();ptr.pend={k:k,hold:false};
