@@ -152,6 +152,12 @@ sup.mk{color:var(--red);font-weight:700;font-size:.62em;line-height:0;vertical-a
 .vw td.vt{vertical-align:top;text-align:left;white-space:normal;padding:4px 6px;border-right:2.4px solid #111}
 .vw .vtx{font-size:calc(15px*var(--k));line-height:1.75;text-align:justify}
 .vw .vtx p{margin:0;text-indent:2em}
+/* 2026-12-11 新詩／歌詞：一行一句不縮排，太長只在句中空格斷開、下一行內縮一字；／分行的新詩每小句不拆開 */
+.vw .vtx.verse{text-align:left;line-height:1.8;font-size:calc(13.7px*var(--k))}
+.vw .vtx.verse p{text-wrap:wrap;text-indent:-1em;padding-left:1em}
+.vw .vtx p,.txt .col{text-wrap:pretty}   /* 段尾不留孤字 */
+.vtx .ph{display:inline-block;max-width:100%;text-indent:0}
+.txt .ph{white-space:nowrap}
 .vw td.ex{text-align:left}
 .vw .gap{display:inline-block;width:1em}
 .vw .pat{margin-top:6px;table-layout:fixed;font-size:calc(14px*var(--k));line-height:1.35}
