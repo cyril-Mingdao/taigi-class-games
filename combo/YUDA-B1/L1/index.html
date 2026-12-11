@@ -257,10 +257,14 @@ function ptrStop(){if(!ptr||!ptr.mode)return;ptr.mode='';ptr.pts=[];ptrUnzoom();
  if(ptr.cv.hidePopover)try{ptr.cv.hidePopover();}catch(_){}ptr.cv.style.display='none';}
 /* 聚光燈放大：整頁以游標為中心放大，圈外壓暗；內頁自己全螢幕時改放大內頁 */
 var PTR_ZOOM=2;
+/* 目前真正顯示在最上面的文件：內頁自己全螢幕（例如心智圖作品放大）時，是內頁 */
+function ptrDoc(){var D=d;for(;;){var e=D.fullscreenElement||D.webkitFullscreenElement;if(!e||e.tagName!=='IFRAME')return D;
+ var n=null;try{n=e.contentDocument;}catch(_){}if(!n||!n.body)return D;D=n;}}
 function ptrZoom(){
  var now=performance.now(),b=ptr.zel;
- if(!b){var fe=d.fullscreenElement;b=d.body;
-  if(fe&&fe.tagName==='IFRAME')try{b=fe.contentDocument.body;}catch(_){}
+ if(!b){var pd=ptrDoc(),fe=pd.fullscreenElement||pd.webkitFullscreenElement;b=pd.body;
+  /* 全螢幕元素本身不能縮放（瀏覽器規定），改縮放它裡面的內容（例如放大的心智圖） */
+  if(fe&&fe!==pd.documentElement&&fe.firstElementChild)b=fe.firstElementChild;
   var rc=b.getBoundingClientRect(),h=b.ownerDocument.documentElement;
   ptr.zel=b;ptr.zt=now;ptr.zx=rc.left;ptr.zy=rc.top;
   ptr.zold=[b.style.transform,b.style.transformOrigin,h.style.overflow];h.style.overflow='hidden';}
@@ -271,19 +275,23 @@ function ptrZoom(){
 function ptrUnzoom(){var b=ptr.zel;if(!b)return;ptr.zel=null;b.style.transform=ptr.zold[0];b.style.transformOrigin=ptr.zold[1];b.ownerDocument.documentElement.style.overflow=ptr.zold[2];}
 function ptrStart(k){
  if(ptr.mode===k)return;
- if(!ptr.cv){var c=ptr.cv=d.createElement('canvas');c.id='ptr';c.setAttribute('aria-hidden','true');
+ var pd=ptrDoc();
+ /* 某個區塊自己全螢幕時，圖層要放進那個區塊裡，否則收不到滑鼠移動 */
+ var fe=pd.fullscreenElement||pd.webkitFullscreenElement,host=(fe&&fe!==pd.documentElement&&!/^(IMG|VIDEO|CANVAS|IFRAME)$/.test(fe.tagName))?fe:pd.documentElement;
+ if(ptr.cv&&ptr.cv.parentNode!==host){ptrStop();ptr.cv.remove();ptr.cv=null;}
+ if(!ptr.cv){var c=ptr.cv=pd.createElement('canvas');c.id='ptr';c.setAttribute('aria-hidden','true');
   c.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;z-index:2147483647;cursor:none;touch-action:none;display:none';
-  if('popover' in c)c.popover='manual'; /* 最上層：連全螢幕中的內頁也蓋得到 */
+  if(host===pd.documentElement&&'popover' in c)c.popover='manual'; /* 最上層：連全螢幕中的內頁也蓋得到 */
   c.addEventListener('pointermove',function(e){var L=e.getCoalescedEvents?e.getCoalescedEvents():[];
    if(L.length)L.forEach(function(v){ptrAt(v.clientX,v.clientY);});else ptrAt(e.clientX,e.clientY);});
-  ['mousedown','pointerdown'].forEach(function(n){c.addEventListener(n,function(e){e.preventDefault();});});
-  d.documentElement.appendChild(c);}
+  ['mousedown','pointerdown','click'].forEach(function(n){c.addEventListener(n,function(e){e.preventDefault();e.stopPropagation();});});
+  host.appendChild(c);}
  var on=!!ptr.mode;ptr.mode=k;ptr.pts=[];ptrUnzoom();
  if(!on){ptr.cv.style.display='block';if(ptr.cv.showPopover)try{ptr.cv.showPopover();}catch(_){}ptr.raf=requestAnimationFrame(ptrDraw);}
 }
 function ptrDraw(){
  if(!ptr.mode)return;
- var c=ptr.cv,W=window.innerWidth,H=window.innerHeight,r=Math.min(window.devicePixelRatio||1,2),w=Math.round(W*r),h=Math.round(H*r),g=c.getContext('2d');
+ var c=ptr.cv,cw=c.ownerDocument.defaultView||window,W=cw.innerWidth,H=cw.innerHeight,r=Math.min(window.devicePixelRatio||1,2),w=Math.round(W*r),h=Math.round(H*r),g=c.getContext('2d');
  if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
  g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);
  var x=ptr.x===null?W/2:ptr.x,y=ptr.y===null?H/2:ptr.y,m=Math.min(W,H),i,q;
