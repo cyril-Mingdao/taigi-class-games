@@ -49,6 +49,8 @@ header p{margin:0;font-size:clamp(13px,1.5vw,20px);color:#ddd;white-space:nowrap
  border-radius:14px;cursor:pointer;padding:0;opacity:.55;transition:opacity .2s,background .2s;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(2px)}
 .arw:hover,.arw:focus-visible{opacity:1;background:rgba(17,17,17,.75);outline:none}
 .arw.l{left:6px}.arw.r{right:6px}
+/* 點讀筆頁：左右留位給換頁箭頭，不蓋住課文生字 */
+@media (min-width:900px){#stage iframe.side{left:calc(clamp(40px,4vw,64px) + 12px);right:auto;width:calc(100% - 2*clamp(40px,4vw,64px) - 24px)}}
 .arw:disabled{opacity:0!important;visibility:hidden;transition:none;pointer-events:none;animation:none!important}
 .arw.r.pulse{opacity:.9;animation:pulse 1.2s ease-in-out infinite}
 header p b{color:var(--y);font-weight:700}
@@ -244,7 +246,7 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
    <ol>
     <li class="full"><span class="no">1</span><span>請各位學員<b>兩人一組</b>，<span class="nb">區分 <b>A、B</b> 成員</span></li>
     <li class="role"><div class="who"><span class="no">2</span>答題員<em>A</em></div><p>A 為答題員，請使用手機掃描<span class="nb"><mark>「線頂答題」的 QR Code</mark>。</span></p></li>
-    <li class="role"><div class="who"><span class="no">3</span>神助手<em>B</em></div><p>B 為神助手，請把手機準備好，準備掃描<span class="nb"><mark>第 5 頁的「學思達講義」</mark>。</span></p></li>
+    <li class="role"><div class="who"><span class="no">3</span>神助手<em>B</em></div><p>B 為神助手，請把手機準備好，準備掃描<mark>第 5 頁的「學思達講義」<span class="nb">的 QR Code</span></mark>。</p></li>
     <li><span class="no">4</span><span>待 A、B 成員都準備好後，我們即將<span class="nb">開始<b>課堂新體驗</b>。</span></span></li>
     <li><span class="no">5</span><span>答題結束後會公布<span class="nb"><b>排名及作答結果</b>。</span></span></li>
    </ol>
@@ -418,7 +420,7 @@ function frame(i){
   else if(s.kind==='image'){f=d.createElement('section');f.className='pg img';
    var im=d.createElement('img');im.src=s.src;im.alt=s.game;im.decoding='async';f.appendChild(im);stage.appendChild(f);}
   else{f=d.createElement('iframe');f.src=s.src;f.title=s.tag+'：'+s.game;
-   f.setAttribute('allow','autoplay; fullscreen; microphone');if(s.kind==='frame')hook(f);ptrHook(f);stage.appendChild(f);}
+   if(s.src.indexOf('/pen/')>=0)f.className='side';f.setAttribute('allow','autoplay; fullscreen; microphone');if(s.kind==='frame')hook(f);ptrHook(f);stage.appendChild(f);}
   frames[i]=f;}
  return frames[i];
 }
