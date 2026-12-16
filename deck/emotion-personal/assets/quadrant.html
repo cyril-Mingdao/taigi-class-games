@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--
+  【著作權聲明】情緒象限（橫式投影版）
+  Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  詞條與拼音參考教育部《臺灣台語常用詞辭典》，著作權屬教育部。
+  僅供非營利之教育教學使用；未經著作權人書面授權，不得重製、改作、散布或修改。
+-->
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="詹宗龍（臺中明道中學）"><meta name="copyright" content="© 2026 詹宗龍（臺中明道中學）。保留一切權利。">
+<title>情緒象限</title>
+<style>
+:root{--k:#111;--y:#FFD400;--w:#fff;--f:16px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif}
+html,body{width:100%;height:100%;background:var(--w);color:var(--k);overflow:hidden}
+.frame{position:absolute;inset:0;display:grid;grid-template-columns:calc(var(--f)*1.7) 1fr calc(var(--f)*1.7);grid-template-rows:calc(var(--f)*1.9) 1fr calc(var(--f)*1.7);padding:.6vh .6vw}
+.ax{display:flex;align-items:center;justify-content:center;font-weight:900;position:relative}
+.ax-top{grid-column:2;grid-row:1;justify-content:space-between;font-size:calc(var(--f)*1.15)}
+.ax-top span{background:var(--y);padding:0 .5em;border-radius:.25em;line-height:1.35}
+.ax-left{grid-column:1;grid-row:2}.ax-right{grid-column:3;grid-row:2}.ax-bottom{grid-column:2;grid-row:3}
+.tick{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:calc(var(--f)*.85);line-height:1;border-radius:.25em;white-space:nowrap}
+.ax-left .tick,.ax-right .tick{left:50%;writing-mode:vertical-rl;padding:.4em .2em;letter-spacing:.1em}
+.ax-bottom .tick{top:50%;padding:.15em .45em}
+.t-s{background:var(--y)}.t-m{background:#ffe97a}.t-w{background:#fff6c2}
+.plot{grid-column:2;grid-row:2;position:relative;border:3px solid var(--k);border-radius:10px;overflow:hidden}
+.q{position:absolute;width:50%;height:50%}
+.q-ps{left:50%;top:0;background:rgba(255,212,0,.32)}.q-pw{left:50%;top:50%;background:rgba(255,212,0,.11)}
+.q-ns{left:0;top:0;background:rgba(17,17,17,.13)}.q-nw{left:0;top:50%;background:rgba(17,17,17,.04)}
+.qn{position:absolute;font-weight:900;font-size:calc(var(--f)*.9);padding:.1em .45em;border-radius:.25em;white-space:nowrap}
+.q-ps .qn{right:6px;top:6px;background:var(--y)}.q-pw .qn{right:6px;bottom:6px;background:#fff6c2;border:1px solid #d8c25a}
+.q-ns .qn{left:6px;top:6px;background:var(--k);color:var(--w)}.q-nw .qn{left:6px;bottom:6px;background:#dcdcdc}
+.axis-h{position:absolute;left:0;right:0;top:50%;height:3px;background:var(--k);transform:translateY(-50%)}
+.axis-v{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--k);transform:translateX(-50%)}
+.mid-band{position:absolute;left:0;right:0;border-top:1px dashed rgba(17,17,17,.4);border-bottom:1px dashed rgba(17,17,17,.4)}
+.col-name{position:absolute;bottom:calc(var(--f)*1.9);transform:translateX(-50%);font-size:calc(var(--f)*.72);font-weight:900;color:#fff;background:#555;padding:.05em .4em;border-radius:.25em;white-space:nowrap}
+.w{position:absolute;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;line-height:1;z-index:2;cursor:pointer;border-radius:.2em;padding:.06em .12em;transition:background .15s}
+.card{position:absolute;z-index:20;width:min(46%,calc(var(--f)*17));background:var(--k);color:var(--w);border:.18em solid var(--y);border-radius:.6em;padding:.7em .9em .8em;box-shadow:0 .4em 1.6em rgba(0,0,0,.45);font-size:calc(var(--f)*1.05);line-height:1.35}
+.card[hidden]{display:none}.card .x{position:absolute;right:.3em;top:.2em;border:0;background:none;color:#bbb;font:900 1.1em/1 sans-serif;cursor:pointer;padding:.2em}
+.card .tg{display:inline-block;font-size:.62em;font-weight:900;background:var(--y);color:var(--k);border-radius:.3em;padding:.05em .45em;margin-bottom:.25em}.card .tg.neg{background:#ddd}
+.card .hh{display:flex;align-items:baseline;gap:.4em;flex-wrap:wrap}.card .hh b{font-size:2.1em;font-weight:900;color:var(--y);line-height:1.1}
+.card .hh a{font-size:.62em;color:var(--y);text-decoration:none;border:1px solid var(--y);border-radius:99px;padding:.05em .55em;white-space:nowrap}
+.card .tl{font-family:"Segoe UI",Arial,sans-serif;font-weight:700;font-size:1em;color:#ffe066}.card .zh{font-size:.9em;color:#ddd}
+.card .pl{font:inherit;font-size:.72em;font-weight:900;border:0;border-radius:99px;padding:.15em .8em;background:var(--y);color:var(--k);cursor:pointer;white-space:nowrap;margin-top:.35em}
+.card .ex{margin-top:.55em;padding-top:.5em;border-top:1px solid #444;font-size:.82em}.card .ex .lb{color:var(--y);font-weight:900}.card .ex .et{font-family:"Segoe UI",Arial,sans-serif;color:#ffe066;font-size:.86em}.card .ex .ez{color:#ccc;font-size:.9em}
+.w:hover{background:rgba(255,255,255,.75)}.w.on{background:var(--k);box-shadow:0 0 0 .12em var(--y)}.w.on .h{color:var(--y)}.w.on .t,.w.on .z{color:#fff}
+.w .h{display:block;font-weight:900;font-size:var(--f);letter-spacing:.02em}
+.w .t{display:block;font-family:"Segoe UI",Arial,sans-serif;font-weight:700;font-size:calc(var(--f)*.56);color:#7a5f00;margin-top:.12em}
+.w.neg .t{color:#555}
+.w .z{display:block;font-size:calc(var(--f)*.56);font-weight:500;color:#333;margin-top:.08em}
+</style></head><body>
+<div class="frame">
+ <div class="ax ax-top"><span>◀ 負向</span><span>正向 ▶</span></div>
+ <div class="ax ax-left" id="ax-left"></div><div class="ax ax-right" id="ax-right"></div><div class="ax ax-bottom" id="ax-bottom"></div>
+ <div class="plot" id="plot">
+  <div class="q q-ns"><span class="qn">負向・感受強</span></div><div class="q q-ps"><span class="qn">正向・感受強</span></div>
+  <div class="q q-nw"><span class="qn">負向・感受弱</span></div><div class="q q-pw"><span class="qn">正向・感受弱</span></div>
+  <div class="mid-band"></div><div class="axis-h"></div><div class="axis-v"></div>
+ </div>
+</div>
+<div class="card" id="card" hidden role="dialog" aria-label="字卡"></div>
+<script src="https://cyril-mingdao.github.io/taigi-class-games/assets/snd-plus.js"></script>
+<script>
+const GROUPS = [
+  { side: 'pos', name: '安心', zh: '平靜', words: [
+    ['滿足','buán-tsiok','滿足',6.5], ['自由','tsū-iû','自由',5], ['敨放','tháu-pàng','放鬆、解脫',4.5],
+    ['輕鬆','khin-sang','輕鬆',4], ['甘願','kam-guān','心甘情願',3.5], ['安全','an-tsuân','安心',3],
+    ['齊勻','tsiâu-ûn','平順周全',2.5], ['冷靜','líng-tsīng','冷靜',2], ['恬靜','tiām-tsīng','安靜',1.5] ] },
+  { side: 'pos', name: '熱情', zh: '有活力', words: [
+    ['熱情','jia̍t-tsîng','熱情',9], ['活力','ua̍h-li̍k','有活力',8], ['積極','tsik-ki̍k','積極',7],
+    ['希望','hi-bāng','有期望',4.5], ['好玄','hònn-hiân','好奇',3.5], ['開放','khai-hòng','心胸開放',2.5] ] },
+  { side: 'pos', name: '自信', zh: '有勇氣', words: [
+    ['驕傲','kiau-ngōo','自豪',9], ['風神','hong-sîn','威風、神氣',8], ['勇敢','ióng-kám','勇敢',7],
+    ['有力','ū-la̍t','有力量',6], ['自信','tsū-sìn','自信',4.5], ['勉勵','bián-lē','受到鼓勵',3.5] ] },
+  { side: 'pos', name: '感動', zh: '溫暖', words: [
+    ['感動','kám-tōng','感動',9.5], ['愛著人','ài-tio̍h-lâng','愛著某人',8.5,1], ['有人愛','ū-lâng-ài','被愛',7.5,1],
+    ['感激','kám-kik','真心感謝',6.5], ['感心','kám-sim','感動、感激',4.5], ['燒烙','sio-lō','溫暖',3.5], ['安慰','an-uì','欣慰',2.5] ] },
+  { side: 'pos', name: '歡喜', zh: '快樂', words: [
+    ['樂暢','lo̍k-thiòng','暢快歡樂',9.5], ['歡喜','huann-hí','高興',8], ['幸福','hīng-hok','幸福圓滿',7], ['甜蜜','tinn-bi̍t','甜蜜幸福',6.5],
+    ['快活','khuìnn-ua̍h','愉快、舒服',6],
+    ['心適','sim-sik','開心有趣',4.5], ['趣味','tshù-bī','有趣',3] ] },
+
+  { side: 'neg', name: '後悔', zh: '自責', words: [
+    ['懊惱','àu-náu','悔恨鬱悶',7], ['後悔','hiō-hué','後悔',6], ['自責','tsū-tsik','自責',4.5],
+    ['見笑','kiàn-siàu','羞愧',3.5], ['虧欠','khui-khiàm','過意不去',2.5] ] },
+  { side: 'neg', name: '失望', zh: '失落', words: [
+    ['失望','sit-bōng','失望',6.5], ['失志','sit-tsì','灰心喪氣',6], ['失落','sit-lo̍h','失落',4.5], ['遺憾','uî-hām','遺憾',3.5],
+    ['無奈','bô-nāi','無可奈何',2.5], ['失神','sit-sîn','恍神',1.5] ] },
+  { side: 'neg', name: '驚惶', zh: '害怕', words: [
+    ['驚惶','kiann-hiânn','驚恐',9.5], ['著狂','tio̍h-kông','慌了手腳',8.5,1], ['生狂','tshenn-kông','慌張',7.5],
+    ['驚疑','kiann-gî','害怕又懷疑',6.5,1], ['煩惱','huân-ló','煩悶、擔憂',5], ['慒心','tso-sim','煩心焦慮',4.5], ['不安','put-an','不安',4],
+    ['緊張','kín-tiunn','緊張',3], ['掛心','khuà-sim','擔心',2] ] },
+  { side: 'neg', name: '傷心', zh: '難過', words: [
+    ['悲哀','pi-ai','悲傷',9.5], ['艱苦','kan-khóo','難過',9], ['受傷','siū-siong','受傷',8.5],
+    ['心疼','sim-thiànn','心痛',7.5,1], ['鬱卒','ut-tsut','鬱悶',6.5], ['凊心','tshìn-sim','灰心、寒心',4.5],
+    ['委屈','uí-khut','委屈',4], ['孤單','koo-tuann','孤單',3], ['毋甘','m̄-kam','捨不得、不忍',2] ] },
+  { side: 'neg', name: '受氣', zh: '生氣', words: [
+    ['憤怒','hùn-nōo','憤怒',10], ['受氣','siū-khì','生氣',9], ['慼心','tsheh-sim','怨恨傷心',8],
+    ['齷齪','ak-tsak','鬱悶煩躁',7], ['著觸','tio̍h-tak','受挫、不順',4.5], ['礙虐','gāi-gio̍h','彆扭不舒服',3.5] ] },
+];
+const MOE_AUDIO = {"滿足": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10584.mp3", "自由": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2648.mp3", "敨放": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/14/14322.mp3", "輕鬆": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10902.mp3", "甘願": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2027.mp3", "安全": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22169.mp3", "齊勻": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10941.mp3", "冷靜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2936.mp3", "恬靜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4970.mp3", "活力": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/23/23146.mp3", "積極": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22188.mp3", "希望": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3105.mp3", "好玄": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/14/14002.mp3", "開放": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9173.mp3", "驕傲": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13250.mp3", "風神": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/5/5624.mp3", "勇敢": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4741.mp3", "有力": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2450.mp3", "自信": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2688.mp3", "勉勵": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4761.mp3", "感動": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9451.mp3", "感激": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9467.mp3", "感心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9433.mp3", "燒烙": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11792.mp3", "安慰": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2404.mp3", "樂暢": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11137.mp3", "歡喜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13206.mp3", "甜蜜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/7/7677.mp3", "心適": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1152.mp3", "趣味": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11424.mp3", "懊惱": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11680.mp3", "後悔": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4950.mp3", "自責": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/24/24224.mp3", "見笑": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3448.mp3", "虧欠": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/12/12353.mp3", "失望": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1761.mp3", "失落": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/26/26082.mp3", "遺憾": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11981.mp3", "無奈": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/8/8606.mp3", "失神": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1748.mp3", "驚惶": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13311.mp3", "慒心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10505.mp3", "不安": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22904.mp3", "緊張": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10769.mp3", "掛心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/7/7323.mp3", "悲哀": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/8/8328.mp3", "艱苦": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/12/12312.mp3", "受傷": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22725.mp3", "鬱卒": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13433.mp3", "凊心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/5/5728.mp3", "委屈": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/26/26175.mp3", "孤單": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3849.mp3", "毋甘": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/0/879.mp3", "憤怒": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/23/23183.mp3", "受氣": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3656.mp3", "齷齪": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13373.mp3", "著觸": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/14/14352.mp3", "礙虐": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/12/12801.mp3", "熱情": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22893.mp3", "生狂": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1902.mp3", "慼心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11064.mp3", "幸福": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3862.mp3", "快活": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3170.mp3", "失志": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1708.mp3", "煩惱": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9727.mp3"};
+const CARDS={"滿足": {"tl": "buán-tsiok", "zh": "滿足", "id": 10584}, "自由": {"tl": "tsū-iû", "zh": "自由", "id": 2648, "ex": "逐个人攏嘛想欲過自由的生活。", "extl": "Ta̍k-ê lâng lóng mā siūnn-beh kuè tsū-iû ê sing-ua̍h.", "exzh": "人人都想要過自由的生活。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/48/48279.mp3"}, "敨放": {"tl": "tháu-pàng", "zh": "放鬆、解脫", "id": 14322, "ex": "伊偷提厝裡的錢，予阿公縛咧，啥人敢共伊敨放？", "extl": "I thau-the̍h tshù--lí ê tsînn, hōo a-kong pa̍k--leh, siánn-lâng kánn kā i tháu-pàng?", "exzh": "他偷拿家裡的錢，被祖父綁著，誰敢幫他鬆綁？", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/60/60627.mp3"}, "輕鬆": {"tl": "khin-sang", "zh": "輕鬆", "id": 10902, "ex": "你著放予輕鬆，莫傷緊張。", "extl": "Lí tio̍h pàng hōo khin-sang, mài siunn kín-tiunn.", "exzh": "你應該放輕鬆一點，別太緊張。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/56/56920.mp3"}, "甘願": {"tl": "kam-guān", "zh": "心甘情願", "id": 2027, "ex": "囡仔若有出脫，我閣較艱苦嘛甘願。", "extl": "Gín-á nā ū tshut-thuat, guá koh-khah kan-khóo mā kam-guān.", "exzh": "孩子若有出息，我再辛苦也願意。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/47/47514.mp3"}, "安全": {"tl": "an-tsuân", "zh": "安心", "id": 22169}, "齊勻": {"tl": "tsiâu-ûn", "zh": "平順周全", "id": 10941, "ex": "雨水真齊勻。", "extl": "Hōo-tsuí tsin tsiâu-ûn.", "exzh": "雨水不斷。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/56/56970.mp3"}, "冷靜": {"tl": "líng-tsīng", "zh": "冷靜", "id": 2936, "ex": "伊做代誌真冷靜。", "extl": "I tsò tāi-tsì tsin líng-tsīng.", "exzh": "他做事情很冷靜。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/48/48493.mp3"}, "恬靜": {"tl": "tiām-tsīng", "zh": "安靜", "id": 4970, "ex": "彼个囡仔真恬靜。", "extl": "Hit ê gín-á tsin tiām-tsīng.", "exzh": "那個小孩很文靜。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/50/50812.mp3"}, "熱情": {"tl": "jia̍t-tsîng", "zh": "熱情", "id": 22893}, "活力": {"tl": "ua̍h-li̍k", "zh": "有活力", "id": 23146}, "積極": {"tl": "tsik-ki̍k", "zh": "積極", "id": 22188}, "希望": {"tl": "hi-bāng", "zh": "有期望", "id": 3105}, "好玄": {"tl": "hònn-hiân", "zh": "好奇", "id": 14002, "ex": "囡仔人攏真好玄。", "extl": "Gín-á-lâng lóng tsin hònn-hiân.", "exzh": "小孩子都很好奇。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/60/60237.mp3"}, "開放": {"tl": "khai-hòng", "zh": "心胸開放", "id": 9173}, "驕傲": {"tl": "kiau-ngōo", "zh": "自豪", "id": 13250, "ex": "伊做人真驕傲。", "extl": "I tsò-lâng tsin kiau-ngōo.", "exzh": "他做人很驕傲。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/59/59405.mp3"}, "風神": {"tl": "hong-sîn", "zh": "威風、神氣", "id": 5624, "ex": "伊這个人上愛風神。", "extl": "I tsit ê lâng siōng ài hong-sîn.", "exzh": "他這個人最喜歡誇大其詞。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/51/51513.mp3"}, "勇敢": {"tl": "ióng-kám", "zh": "勇敢", "id": 4741, "ex": "伊誠勇敢，拄著危險攏毋驚。", "extl": "I tsiânn ióng-kám, tú-tio̍h guî-hiám lóng m̄ kiann.", "exzh": "他很勇敢，遇到任何危險都不怕。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/50/50589.mp3"}, "有力": {"tl": "ū-la̍t", "zh": "有力量", "id": 2450, "ex": "伊講話真有力。", "extl": "I kóng-uē tsin ū-la̍t.", "exzh": "他說話很有影響力。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/48/48062.mp3"}, "自信": {"tl": "tsū-sìn", "zh": "自信", "id": 2688, "ex": "你愛較有自信咧。", "extl": "Lí ài khah ū tsū-sìn--leh.", "exzh": "你要有自信些。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/48/48298.mp3"}, "勉勵": {"tl": "bián-lē", "zh": "受到鼓勵", "id": 4761, "ex": "朋友鬥陣愛互相勉勵。", "extl": "Pîng-iú tàu-tīn ài hōo-siong bián-lē.", "exzh": "朋友之間要互相勉勵。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/50/50600.mp3"}, "感動": {"tl": "kám-tōng", "zh": "感動", "id": 9451, "ex": "這齣電影感動真濟觀眾。", "extl": "Tsit tshut tiān-iánn kám-tōng tsin tsē kuan-tsiòng.", "exzh": "這部電影感動很多觀眾。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/55/55374.mp3"}, "愛著人": {"tl": "ài-tio̍h-lâng", "zh": "愛著某人"}, "有人愛": {"tl": "ū-lâng-ài", "zh": "被愛"}, "感激": {"tl": "kám-kik", "zh": "真心感謝", "id": 9467, "ex": "你按呢共我鬥相共，我真感激你。", "extl": "Lí án-ne kā guá tàu-sann-kāng, guá tsin kám-kik--lí.", "exzh": "你這樣幫我，我很感激你。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/55/55384.mp3"}, "感心": {"tl": "kám-sim", "zh": "感動、感激", "id": 9433, "ex": "伊講的話予我真感心。", "extl": "I kóng ê uē hōo guá tsin kám-sim.", "exzh": "他講的話讓我很感動。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/55/55360.mp3"}, "燒烙": {"tl": "sio-lō", "zh": "溫暖", "id": 11792, "ex": "今仔日較燒烙。", "extl": "Kin-á-ji̍t khah sio-lō.", "exzh": "今天比較暖和。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/57/57861.mp3"}, "安慰": {"tl": "an-uì", "zh": "欣慰", "id": 2404, "ex": "伊咧起性地，你小共伊安慰一下。", "extl": "I teh khí-sìng-tē, lí sió kā i an-uì--tsi̍t-ē.", "exzh": "他正在氣頭上，你稍微安慰他一下。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/47/47974.mp3"}, "樂暢": {"tl": "lo̍k-thiòng", "zh": "暢快歡樂", "id": 11137, "ex": "聽著伊樂暢的笑聲就知影伊來矣。", "extl": "Thiann-tio̍h i lo̍k-thiòng ê tshiò-siann tō tsai-iánn i lâi--ah.", "exzh": "聽到他愉快的笑聲就知道他來了。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/57/57164.mp3"}, "歡喜": {"tl": "huann-hí", "zh": "高興", "id": 13206, "ex": "伊毋知咧歡喜啥物？", "extl": "I m̄ tsai teh huann-hí siánn-mih?", "exzh": "不知道他在高興些什麼？", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/59/59327.mp3"}, "幸福": {"tl": "hīng-hok", "zh": "幸福圓滿", "id": 3862, "ex": "日子過甲誠幸福。", "extl": "Ji̍t-tsí kuè kah tsiânn hīng-hok.", "exzh": "生活過得很幸福。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/49/49617.mp3"}, "甜蜜": {"tl": "tinn-bi̍t", "zh": "甜蜜幸福", "id": 7677}, "快活": {"tl": "khuìnn-ua̍h", "zh": "愉快、舒服", "id": 3170, "ex": "病人有較快活無？", "extl": "Pēnn-lâng ū khah khuìnn-ua̍h--bô?", "exzh": "病人舒服些了嗎？", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/48/48806.mp3"}, "心適": {"tl": "sim-sik", "zh": "開心有趣", "id": 1152, "ex": "伊人有夠心適。", "extl": "I lâng ū-kàu sim-sik.", "exzh": "他這個人很有趣。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/46/46710.mp3"}, "趣味": {"tl": "tshù-bī", "zh": "有趣", "id": 11424, "ex": "伊這个人真趣味。", "extl": "I tsit ê lâng tsin tshù-bī.", "exzh": "他這個人很有趣。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/57/57449.mp3"}, "懊惱": {"tl": "àu-náu", "zh": "悔恨鬱悶", "id": 11680, "ex": "你毋免為著小可代誌佇遮懊惱。", "extl": "Lí m̄-bián uī-tio̍h sió-khuá tāi-tsì tī tsia àu-náu.", "exzh": "你不必為了小小的事情而在這裡懊悔不已。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/57/57744.mp3"}, "後悔": {"tl": "hiō-hué", "zh": "後悔", "id": 4950, "ex": "你毋聽我的話，時到後悔就袂赴矣。", "extl": "Lí m̄ thiann guá ê uē, sî kàu hiō-hué tō bē-hù--ah.", "exzh": "你不聽我的話，到時後悔就來不及了。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/50/50800.mp3"}, "自責": {"tl": "tsū-tsik", "zh": "自責", "id": 24224}, "見笑": {"tl": "kiàn-siàu", "zh": "羞愧", "id": 3448, "ex": "伊見笑轉受氣，講話才會大細聲。", "extl": "I kiàn-siàu tńg siū-khì, kóng-uē tsiah ē tuā-sè-siann.", "exzh": "他因為羞愧而生氣，說話才會大呼小叫。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/49/49168.mp3"}, "虧欠": {"tl": "khui-khiàm", "zh": "過意不去", "id": 12353, "ex": "伊對我遮爾好，我煞無法度共伊鬥相共，心內感覺真虧欠。", "extl": "I tuì guá tsiah-nī hó, guá suah bô-huat-tōo kā i tàu-sann-kāng, sim-lāi kám-kak tsin khui-khiàm.", "exzh": "他對我這麼好，我卻無法幫他忙，內心覺得很過意不去。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/58/58409.mp3"}, "失望": {"tl": "sit-bōng", "zh": "失望", "id": 1761, "ex": "你實在予我真失望。", "extl": "Lí si̍t-tsāi hōo guá tsin sit-bōng.", "exzh": "你實在讓我很失望。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/47/47296.mp3"}, "失志": {"tl": "sit-tsì", "zh": "灰心喪氣", "id": 1708, "ex": "一時的失敗嘛毋通失志。", "extl": "Tsi̍t-sî ê sit-pāi mā m̄-thang sit-tsì.", "exzh": "一時的失敗不要心灰意冷。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/47/47261.mp3"}, "失落": {"tl": "sit-lo̍h", "zh": "失落", "id": 26082}, "遺憾": {"tl": "uî-hām", "zh": "遺憾", "id": 11981}, "無奈": {"tl": "bô-nāi", "zh": "無可奈何", "id": 8606, "ex": "招夫養子，勢出無奈。", "extl": "Tsio hu ióng tsú, sè tshut bô-nāi.", "exzh": "臺灣習俗特重子嗣，有女無子者，要招贅；無子無女者要領養孩子以傳後代，這些都是不得已的事。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/54/54554.mp3"}, "失神": {"tl": "sit-sîn", "zh": "恍神", "id": 1748, "ex": "伊規工攏失神失神。", "extl": "I kui kang lóng sit-sîn-sit-sîn.", "exzh": "他一整天都魂不守舍。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/47/47285.mp3"}, "驚惶": {"tl": "kiann-hiânn", "zh": "驚恐", "id": 13311, "ex": "是發生啥物代誌，你哪會遮驚惶？", "extl": "Sī huat-sing siánn-mih tāi-tsì, lí ná ē tsiah kiann-hiânn?", "exzh": "發生了什麼事，你怎麼會如此驚慌？", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/59/59474.mp3"}, "著狂": {"tl": "tio̍h-kông", "zh": "慌了手腳"}, "生狂": {"tl": "tshenn-kông", "zh": "慌張", "id": 1902, "ex": "拄著代誌愛冷靜，毋通遐生狂。", "extl": "Tú-tio̍h tāi-tsì ài líng-tsīng, m̄-thang hiah tshenn-kông.", "exzh": "遇到事情要冷靜，不要這麼慌張。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/47/47460.mp3"}, "驚疑": {"tl": "kiann-gî", "zh": "害怕又懷疑"}, "煩惱": {"tl": "huân-ló", "zh": "煩悶、擔憂", "id": 9727, "ex": "醫生講伊無要緊，你毋免煩惱啦！", "extl": "I-sing kóng i bô iàu-kín, lí m̄-bián huân-ló--lah!", "exzh": "醫生說他不要緊，你不用煩惱啦！", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/55/55690.mp3"}, "慒心": {"tl": "tso-sim", "zh": "煩心焦慮", "id": 10505, "ex": "囡仔若破病，做老母的人總是會慒心。", "extl": "Gín-á nā phuà-pēnn, tsò lāu-bú ê lâng tsóng-sī ē tso-sim.", "exzh": "孩子要是生病的話，做母親的人總是會操心憂慮。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/56/56500.mp3"}, "不安": {"tl": "put-an", "zh": "不安", "id": 22904}, "緊張": {"tl": "kín-tiunn", "zh": "緊張", "id": 10769, "ex": "拄著考試逐家攏真緊張。", "extl": "Tú-tio̍h khó-tshì ta̍k-ke lóng tsin kín-tiunn.", "exzh": "遇到考試大家都很緊張。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/56/56755.mp3"}, "掛心": {"tl": "khuà-sim", "zh": "擔心", "id": 7323, "ex": "我的代誌免你掛心。", "extl": "Guá ê tāi-tsì bián lí khuà-sim.", "exzh": "我的事情不用你擔心。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/53/53271.mp3"}, "悲哀": {"tl": "pi-ai", "zh": "悲傷", "id": 8328}, "艱苦": {"tl": "kan-khóo", "zh": "難過", "id": 12312, "ex": "我心肝內的艱苦啥人知？", "extl": "Guá sim-kuann-lāi ê kan-khóo siánn-lâng tsai?", "exzh": "我心裡的痛苦有誰知道？", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/58/58371.mp3"}, "受傷": {"tl": "siū-siong", "zh": "受傷", "id": 22725}, "心疼": {"tl": "sim-thiànn", "zh": "心痛"}, "鬱卒": {"tl": "ut-tsut", "zh": "鬱悶", "id": 13433, "ex": "已經幾若個月矣攏揣無頭路，心情誠鬱卒！", "extl": "Í-king kuí-nā kò gue̍h--ah lóng tshuē-bô thâu-lōo, sim-tsîng tsiânn ut-tsut!", "exzh": "已經好幾個月都找不到工作了，心情很苦悶！", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/59/59564.mp3"}, "凊心": {"tl": "tshìn-sim", "zh": "灰心、寒心", "id": 5728, "ex": "我對你已經凊心矣。", "extl": "Guá tuì lí í-king tshìn-sim--ah.", "exzh": "我對你已經寒心失望了。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/51/51627.mp3"}, "委屈": {"tl": "uí-khut", "zh": "委屈", "id": 26175}, "孤單": {"tl": "koo-tuann", "zh": "孤單", "id": 3849, "ex": "無你佇我的身邊，我加誠孤單。", "extl": "Bô lí tī guá ê sin-pinn, guá ke tsiânn koo-tuann.", "exzh": "沒有你在我身邊，我倍感孤單。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/49/49607.mp3"}, "毋甘": {"tl": "m̄-kam", "zh": "捨不得、不忍", "id": 879, "ex": "伊真凍霜，連一屑仔物都毋甘予人。", "extl": "I tsin tàng-sng, liân tsi̍t-sut-á mi̍h to m̄-kam hōo--lâng.", "exzh": "他真小氣，連一點東西都捨不得給人。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/46/46505.mp3"}, "憤怒": {"tl": "hùn-nōo", "zh": "憤怒", "id": 23183}, "受氣": {"tl": "siū-khì", "zh": "生氣", "id": 3656, "ex": "你莫閣受氣矣！", "extl": "Lí mài koh siū-khì--ah!", "exzh": "你不要再生氣了！", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/49/49387.mp3"}, "慼心": {"tl": "tsheh-sim", "zh": "怨恨傷心", "id": 11064, "ex": "我做甲流汗，猶閣予人嫌甲流瀾，有夠慼心啦！", "extl": "Guá tsò kah lâu-kuānn, iáu-koh hōo lâng hiâm kah lâu-nuā, ū-kàu tsheh-sim--lah!", "exzh": "我這麼盡心盡力地做，還被人嫌，真令人傷心！", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/57/57106.mp3"}, "齷齪": {"tl": "ak-tsak", "zh": "鬱悶煩躁", "id": 13373, "ex": "熱天的時人較𠢕齷齪。", "extl": "Jua̍h-thinn ê sî lâng khah gâu ak-tsak.", "exzh": "夏天的時候人比較容易煩躁。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/59/59512.mp3"}, "著觸": {"tl": "tio̍h-tak", "zh": "受挫、不順", "id": 14352, "ex": "跤著觸。", "extl": "Kha tio̍h-tak.", "exzh": "踉蹌失足。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/60/60667.mp3"}, "礙虐": {"tl": "gāi-gio̍h", "zh": "彆扭不舒服", "id": 12801, "ex": "伊今仔日的穿插，我看著真礙虐。", "extl": "I kin-á-ji̍t ê tshīng-tshah, guá khuànn tio̍h tsin gāi-gio̍h.", "exzh": "他今天的穿著，我看了很不舒服。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/58/58927.mp3"}};
+const COLW=9.4,Y_TOP=7,Y_BOT=92,STAG=.24;  /* 橫式寬：同一欄的詞左右交錯，才排得下大字 */
+const yOf=lv=>lv>=5.5?50-(lv-5.5)/4.5*(50-Y_TOP):50+(5.5-lv)/4.5*(Y_BOT-50);
+const plot=document.getElementById('plot'),W=[];
+GROUPS.forEach(g=>{const idx=GROUPS.filter(x=>x.side===g.side).indexOf(g);g.x=g.side==='pos'?50+(idx+.5)*COLW:50-(idx+.5)*COLW;
+ g.words.map(([h,tl,zh,lv])=>({h,tl,zh,lv})).sort((a,b)=>b.lv-a.lv).forEach((o,k)=>W.push({...o,side:g.side,x:g.x+(k%2?1:-1)*COLW*STAG,y:yOf(o.lv)}));});
+const band=plot.querySelector('.mid-band');band.style.top=yOf(6.75)+'%';band.style.height=(yOf(4.25)-yOf(6.75))+'%';
+for(const id of['ax-left','ax-right']){const box=document.getElementById(id);
+ [['s','感受強',yOf(8.5)],['m','感受中',50],['w','感受弱',yOf(2.5)]].forEach(([c,t,y])=>{const e=document.createElement('span');e.className='tick t-'+c;e.textContent=t;e.style.top=y+'%';box.appendChild(e);});}
+const axb=document.getElementById('ax-bottom');
+[['w','弱',0],['m','中',2],['s','強',4]].forEach(([c,t,i])=>{for(const s of[-1,1]){const e=document.createElement('span');e.className='tick t-'+c;e.textContent=t;e.style.left=(50+s*(i+.5)*COLW)+'%';axb.appendChild(e);}});
+GROUPS.forEach(g=>{const c=document.createElement('span');c.className='col-name';c.style.left=g.x+'%';c.textContent=g.name;plot.appendChild(c);});
+const els=W.map(w=>{const el=document.createElement('span');el.className='w '+w.side;el.style.left=w.x+'%';el.style.top=w.y+'%';
+ el.innerHTML=`<span class="h">${w.h}</span><span class="t">${w.tl}</span><span class="z">${w.zh}</span>`;plot.appendChild(el);return el;});
+/* 上下推開相碰的詞（不跨中線、不出框）；回傳仍重疊或出框的數目 */
+function relax(){
+ const off=new Array(els.length).fill(0),apply=()=>els.forEach((el,i)=>{el.style.top=`calc(${W[i].y}% + ${off[i].toFixed(2)}px)`;});
+ els.forEach((el,i)=>{el.style.left=W[i].x+'%';});apply();
+ const P=plot.getBoundingClientRect(),mid=P.top+P.height/2,cx=P.left+P.width/2;
+ els.forEach((el,i)=>{const r=el.getBoundingClientRect();let sx=0;
+  if(W[i].side==='pos'){if(r.left<cx+8)sx=cx+8-r.left;if(r.right>P.right-6)sx=P.right-6-r.right;}
+  else{if(r.right>cx-8)sx=cx-8-r.right;if(r.left<P.left+6)sx=P.left+6-r.left;}
+  if(sx)el.style.left=`calc(${W[i].x}% + ${sx.toFixed(1)}px)`;});
+ const floor=Math.min(...[...plot.querySelectorAll('.col-name')].map(c=>c.getBoundingClientRect().top))-4;
+ const qh=plot.querySelector('.qn').getBoundingClientRect().height,ceil=P.top+qh+8;
+ for(let it=0;it<120;it++){const R=els.map(el=>el.getBoundingClientRect());let moved=false;
+  for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){const a=R[i],b=R[j],pad=3;
+   if(a.right+pad<=b.left||b.right+pad<=a.left||a.bottom+pad<=b.top||b.bottom+pad<=a.top)continue;
+   const d=(Math.min(a.bottom-b.top,b.bottom-a.top)+pad)/2+.5,[up,dn]=(a.top+a.bottom)<=(b.top+b.bottom)?[i,j]:[j,i];off[up]-=d;off[dn]+=d;moved=true;}
+  els.forEach((el,i)=>{const h=el.getBoundingClientRect().height,cy=P.top+P.height*W[i].y/100+off[i],above=W[i].y<50;
+   const lo=above?ceil+h/2:mid+6+h/2,hi=above?mid-6-h/2:floor-h/2;off[i]+=Math.max(lo,Math.min(hi,cy))-cy;});
+  apply();if(!moved)break;}
+ const R=els.map(el=>el.getBoundingClientRect());let bad=0;
+ for(let i=0;i<R.length;i++){const a=R[i];if(a.left<P.left||a.right>P.right||a.top<P.top||a.bottom>P.bottom)bad++;
+  for(let j=i+1;j<R.length;j++){const b=R[j];if(!(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top))bad++;}}
+ return bad;}
+/* 找最大又不重疊的字級 */
+function fitAll(){const r=document.documentElement;let lo=8,hi=Math.max(12,Math.min(innerWidth/22,innerHeight/12)),m;
+ const ok=f=>{r.style.setProperty('--f',f+'px');return relax()===0;};
+ if(!ok(lo)){ok(lo);return;}while(hi-lo>.5){m=(lo+hi)/2;if(ok(m))lo=m;else hi=m;}ok(lo);document.body.dataset.f=lo.toFixed(1);}
+/* 點詞發音：教育部辭典有此詞就播整詞錄音，查無才用 snd-plus 組合 */
+const player=new Audio();player.preload='auto';
+function say(i){const el=els[i],url=MOE_AUDIO[W[i].h];player.pause();
+ if(url){player.src=url;player.currentTime=0;player.play().catch(()=>{});}
+ else if(typeof window.holo==='function'){try{window.holo(el,W[i].tl);}catch(_){}}}
+const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* 字卡（類似點讀筆）：漢字＋辭典連結、臺羅、華語、象限、教育部例句（可播）；卡片開在另一半，不蓋住點的詞 */
+const card=document.getElementById('card');let cur=-1;
+function show(i){const w=W[i],c=CARDS[w.h]||{},g=GROUPS.find(g=>g.words.some(x=>x[0]===w.h));cur=i;
+ const dict=c.id?'https://sutian.moe.edu.tw/zh-hant/su/'+c.id+'/':'https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&tsha='+encodeURIComponent(w.h);
+ card.innerHTML=`<button class="x" aria-label="關閉">✕</button>
+  <span class="tg ${w.side}">${w.side==='pos'?'正向':'負向'}・${w.lv>=5.5?'感受強':'感受弱'}・${esc(g?g.name:'')}</span>
+  <div class="hh"><b>${esc(w.h)}</b><a href="${dict}" target="_blank" rel="noopener" title="${c.id?'教育部臺灣台語常用詞辭典':'辭典未收整詞，查詞內的字'}">辭典↗</a></div>
+  <div class="tl">${esc(w.tl)}</div><div class="zh">華語：${esc(w.zh)}</div>
+  <button class="pl" data-a="w">▶ 聽發音</button>
+  ${c.ex?`<div class="ex"><span class="lb">例句：</span>${esc(c.ex)} ${c.exau?'<button class="pl" data-a="e">▶ 例句</button>':''}<div class="et">${esc(c.extl)}</div><div class="ez">翻譯：${esc(c.exzh)}</div></div>`:''}`;
+ card.hidden=false;const P=plot.getBoundingClientRect(),F=card.parentElement.getBoundingClientRect(),r=els[i].getBoundingClientRect(),
+  left=w.side==='neg'?P.left+P.width*.75:P.left+P.width*.25;
+ card.style.left=Math.max(P.left,Math.min(P.right-card.offsetWidth,left-card.offsetWidth/2))-F.left+'px';
+ card.style.top=Math.max(P.top+6,Math.min(P.bottom-card.offsetHeight-6,r.top+r.height/2-card.offsetHeight/2))-F.top+'px';}
+function hide(){card.hidden=true;cur=-1;els.forEach(x=>x.classList.remove('on'));}
+card.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('x')){hide();return;}
+ if(b.dataset.a==='w')say(cur);else{const c=CARDS[W[cur].h];player.pause();player.src=c.exau;player.currentTime=0;player.play().catch(()=>{});}});
+document.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
+els.forEach((el,i)=>el.addEventListener('click',e=>{e.stopPropagation();els.forEach(x=>x.classList.toggle('on',x===el));say(i);show(i);}));
+let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{fitAll();if(cur>=0)show(cur);},120);});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{fitAll();document.body.dataset.ready='1';});
+</script></body></html>
