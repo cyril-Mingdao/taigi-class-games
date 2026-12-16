@@ -33,18 +33,19 @@ html,body{width:100%;height:100%;background:var(--w);color:var(--k);overflow:hid
 .mid-band{position:absolute;left:0;right:0;border-top:1px dashed rgba(17,17,17,.4);border-bottom:1px dashed rgba(17,17,17,.4)}
 .col-name{position:absolute;bottom:calc(var(--f)*1.9);transform:translateX(-50%);font-size:calc(var(--f)*.72);font-weight:900;color:#fff;background:#555;padding:.05em .4em;border-radius:.25em;white-space:nowrap}
 .w{position:absolute;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;line-height:1;z-index:2;cursor:pointer;border-radius:.2em;padding:.06em .12em;transition:background .15s}
-.card{position:absolute;z-index:20;width:min(46%,calc(var(--f)*17));background:var(--k);color:var(--w);border:.18em solid var(--y);border-radius:.6em;padding:.7em .9em .8em;box-shadow:0 .4em 1.6em rgba(0,0,0,.45);font-size:calc(var(--f)*1.05);line-height:1.35}
-.card[hidden]{display:none}.card .x{position:absolute;right:.3em;top:.2em;border:0;background:none;color:#bbb;font:900 1.1em/1 sans-serif;cursor:pointer;padding:.2em}
-.card .tg{display:inline-block;font-size:.62em;font-weight:900;background:var(--y);color:var(--k);border-radius:.3em;padding:.05em .45em;margin-bottom:.25em}.card .tg.neg{background:#ddd}
-.card .hh{display:flex;align-items:baseline;gap:.4em;flex-wrap:wrap}.card .hh b{font-size:2.1em;font-weight:900;color:var(--y);line-height:1.1}
-.card .hh a{font-size:.62em;color:var(--y);text-decoration:none;border:1px solid var(--y);border-radius:99px;padding:.05em .55em;white-space:nowrap}
-.card .tl{font-family:"Segoe UI",Arial,sans-serif;font-weight:700;font-size:1em;color:#ffe066}.card .zh{font-size:.9em;color:#ddd}
-.card .pl{font:inherit;font-size:.72em;font-weight:900;border:0;border-radius:99px;padding:.15em .8em;background:var(--y);color:var(--k);cursor:pointer;white-space:nowrap;margin-top:.35em}
-.card .ex{margin-top:.55em;padding-top:.5em;border-top:1px solid #444;font-size:.82em}.card .ex .lb{color:var(--y);font-weight:900}.card .ex .et{font-family:"Segoe UI",Arial,sans-serif;color:#ffe066;font-size:.86em}.card .ex .ez{color:#ccc;font-size:.9em}
+/* BIGCARD：字卡佔滿另一半象限，字級由 fitCard() 決定 */
+.card{position:absolute;z-index:20;background:var(--k);color:var(--w);border:max(3px,.12em) solid var(--y);border-radius:.45em;padding:.45em .6em .5em;box-shadow:0 .3em 1.2em rgba(0,0,0,.45);line-height:1.3;overflow:hidden}
+.card[hidden]{display:none}.card .x{position:absolute;right:.2em;top:.15em;border:0;background:none;color:#ddd;font:900 1.1em/1 sans-serif;cursor:pointer;padding:.2em}
+.card .tg{display:inline-block;font-size:.6em;font-weight:900;background:var(--y);color:var(--k);border-radius:.3em;padding:.05em .45em;margin:0 2.4em .2em 0}.card .tg.neg{background:#ddd}
+.card .hh{display:flex;align-items:center;gap:.4em}.card .hh b{font-size:2.5em;font-weight:900;color:var(--y);line-height:1.12;white-space:nowrap}
+.card .hh a{font-size:.6em;color:var(--y);text-decoration:none;border:.1em solid var(--y);border-radius:99px;padding:.05em .55em;white-space:nowrap}
+.card .tl{font-family:"Segoe UI",Arial,sans-serif;font-weight:700;font-size:1.3em;line-height:1.2;color:#ffe066;white-space:nowrap}.card .zh{font-size:1.1em;font-weight:700;color:#fff}
+.card .pl{font:inherit;font-size:.7em;font-weight:900;border:0;border-radius:99px;padding:.15em .8em;background:var(--y);color:var(--k);cursor:pointer;white-space:nowrap;margin-top:.25em}
+.card .ex{margin-top:.35em;padding-top:.3em;border-top:.06em solid #555;font-size:1em;font-weight:700}.card .ex .lb{color:var(--y);font-weight:900}.card .ex .et{font-family:"Segoe UI",Arial,sans-serif;color:#ffe066;font-size:.82em}.card .ex .ez{color:#eee;font-size:.88em}
 .w:hover{background:rgba(255,255,255,.75)}.w.on{background:var(--k);box-shadow:0 0 0 .12em var(--y)}.w.on .h{color:var(--y)}.w.on .t,.w.on .z{color:#fff}
 .w .h{display:block;font-weight:900;font-size:var(--f);letter-spacing:.02em}
 .w .t{display:block;font-family:"Segoe UI",Arial,sans-serif;font-weight:700;font-size:calc(var(--f)*.56);color:#7a5f00;margin-top:.12em}
-.w.neg .t{color:#555}
+.w.neg .t{color:#555}.w.neg.on .t{color:#fff}
 .w .z{display:block;font-size:calc(var(--f)*.56);font-weight:500;color:#333;margin-top:.08em}
 </style></head><body>
 <div class="frame">
@@ -145,18 +146,25 @@ function say(i){const el=els[i],url=MOE_AUDIO[W[i].h];player.pause();
 const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* 字卡（類似點讀筆）：漢字＋辭典連結、臺羅、華語、象限、教育部例句（可播）；卡片開在另一半，不蓋住點的詞 */
 const card=document.getElementById('card');let cur=-1;
+const glue=t=>{const a=[...String(t||'')];return a.length<7?esc(t):esc(a.slice(0,-4).join(''))+'<span style="white-space:nowrap">'+esc(a.slice(-4).join(''))+'</span>';};
 function show(i){const w=W[i],c=CARDS[w.h]||{},g=GROUPS.find(g=>g.words.some(x=>x[0]===w.h));cur=i;
  const dict=c.id?'https://sutian.moe.edu.tw/zh-hant/su/'+c.id+'/':'https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&tsha='+encodeURIComponent(w.h);
  card.innerHTML=`<button class="x" aria-label="關閉">✕</button>
   <span class="tg ${w.side}">${w.side==='pos'?'正向':'負向'}・${w.lv>=5.5?'感受強':'感受弱'}・${esc(g?g.name:'')}</span>
   <div class="hh"><b>${esc(w.h)}</b><a href="${dict}" target="_blank" rel="noopener" title="${c.id?'教育部臺灣台語常用詞辭典':'辭典未收整詞，查詞內的字'}">辭典↗</a></div>
-  <div class="tl">${esc(w.tl)}</div><div class="zh">華語：${esc(w.zh)}</div>
+  <div class="tl">${esc(w.tl)}</div><div class="zh">華語：${glue(w.zh)}</div>
   <button class="pl" data-a="w">▶ 聽發音</button>
-  ${c.ex?`<div class="ex"><span class="lb">例句：</span>${esc(c.ex)} ${c.exau?'<button class="pl" data-a="e">▶ 例句</button>':''}<div class="et">${esc(c.extl)}</div><div class="ez">翻譯：${esc(c.exzh)}</div></div>`:''}`;
- card.hidden=false;const P=plot.getBoundingClientRect(),F=card.parentElement.getBoundingClientRect(),r=els[i].getBoundingClientRect(),
-  left=w.side==='neg'?P.left+P.width*.75:P.left+P.width*.25;
- card.style.left=Math.max(P.left,Math.min(P.right-card.offsetWidth,left-card.offsetWidth/2))-F.left+'px';
- card.style.top=Math.max(P.top+6,Math.min(P.bottom-card.offsetHeight-6,r.top+r.height/2-card.offsetHeight/2))-F.top+'px';}
+  ${c.ex?`<div class="ex"><span class="lb">例句：</span>${glue(c.ex)} ${c.exau?'<button class="pl" data-a="e">▶ 例句</button>':''}<div class="et">${esc(c.extl)}</div><div class="ez">翻譯：${glue(c.exzh)}</div></div>`:''}`;
+ card.hidden=false;fitCard(i);}
+/* 字卡開在另一半（橫式＝左右、直式＝上下），不蓋住點的詞；字級二分搜尋到最大又不溢出 */
+function fitCard(i){const P=plot.getBoundingClientRect(),F=card.parentElement.getBoundingClientRect(),r=els[i].getBoundingClientRect(),g=6,
+  tall=P.height>P.width,bw=(tall?P.width:P.width/2)-g*2,bh=(tall?P.height/2:P.height)-g*2;
+ card.style.width=bw+'px';card.style.left=card.style.top='0px';
+ const fits=f=>{card.style.fontSize=f+'px';return card.offsetHeight<=bh&&card.scrollWidth<=card.clientWidth;};
+ let lo=8,hi=bw/9;while(hi-lo>.25){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m;}fits(lo);
+ const H=card.offsetHeight,top=r.top+r.height/2<P.top+P.height/2;
+ card.style.left=(tall||W[i].side==='pos'?P.left+g:P.left+P.width/2+g)-F.left+'px';
+ card.style.top=(tall?(top?P.bottom-g-H:P.top+g):P.top+(P.height-H)/2)-F.top+'px';}
 function hide(){card.hidden=true;cur=-1;els.forEach(x=>x.classList.remove('on'));}
 card.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;
  if(b.classList.contains('x')){hide();return;}
