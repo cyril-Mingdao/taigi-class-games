@@ -63,8 +63,9 @@
   }
   // 2026-12-17：講義一律左右滿版（紙張寬＝視窗寬，不設放大上限、不留灰邊）；改變視窗大小時停在原來讀到的地方
   function scale(){
-    var avail=d.getElementById('pages').clientWidth, se=d.scrollingElement||d.documentElement,
-        bar=d.querySelector('.bar'), top=bar?bar.offsetHeight:0, at=null;
+    var avail=d.getElementById('pages').clientWidth; if(!avail) return;   // 個人分頁顯示中（#pages 藏起來）
+    var se=d.scrollingElement||d.documentElement;
+    var bar=d.querySelector('.bar'), top=bar?bar.offsetHeight:0, at=null;
     sheets.forEach(function(s){ var r=s.parentNode.getBoundingClientRect();
       if(!at&&se.scrollTop>0&&r.height>0&&r.bottom>top) at={w:s.parentNode,f:(top-r.top)/r.height}; });
     sheets.forEach(function(s){
@@ -79,6 +80,7 @@
     var rep={k:1,overflow:false,sheets:[]};
     sheets.forEach(function(s){var r=fit(s); rep.sheets.push(r); rep.k=Math.min(rep.k,r.k); rep.overflow=rep.overflow||r.overflow;});
     scale(); window.HAK_REPORT=rep; window.HAK_READY=true;
+    if(/^#(personal|p|個人)$/.test(decodeURIComponent(location.hash))) view('p');
   }
   var ready=[];
   if(d.fonts){ ready.push(d.fonts.load('16px "IansuiHak"','臺台語')); ready.push(d.fonts.ready); }
@@ -89,25 +91,41 @@
   // 2026-12-17：兩顆鈕——#dl 小組講義、#dlp 個人講義（<a href download>，這支程式沒載到也能下載）
   var tip=d.getElementById('tip');
   function say(t){tip.textContent=t;tip.hidden=false;clearTimeout(say.t);say.t=setTimeout(function(){tip.hidden=true;},2600);}
-  function bind(b,pdf,name){
+  // 2026-12-18：仿 chef-I 頂欄分頁「講義(小組)／講義(個人)」切換，#dl 下載目前分頁的 PDF（網址加 #personal 直接開個人）
+  var pv=d.getElementById('pv'), pg=d.getElementById('pages'), sm=d.querySelector('.bar small'), cur='g',
+      tabs=[].slice.call(d.querySelectorAll('.bar .tab')), sm0=sm?sm.textContent:'';
+  function view(v){
+    if(!pv) return; cur=v;
+    tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-v')===v?'true':'false');});
+    pv.hidden=v!=='p'; pg.hidden=v==='p'; d.body.classList.toggle('vp',v==='p');
+    if(sm) sm.textContent=v==='p'?sm0.replace(/共\s*\d+\s*頁/,pv.getAttribute('data-small')):sm0;
+    var dl=d.getElementById('dl'); if(dl) dl.title='下載 PDF：學思達講義'+(v==='p'?'(個人)，每人一張、畫卡作答':'(小組)');
+    if(v==='g') scale();
+    try{history.replaceState(null,'',location.pathname+location.search+(v==='p'?'#personal':''));}catch(x){}
+    (d.scrollingElement||d.documentElement).scrollTop=0;
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){view(t.getAttribute('data-v'));});});
+  window.HAK_VIEW=view;
+  function bind(b,get){
     if(!b) return;
-    function plain(){var a=d.createElement('a');a.href=pdf;a.download=name+'.pdf';d.body.appendChild(a);a.click();a.remove();say('已開始下載 PDF');}
+    function plain(pdf,name){var a=d.createElement('a');a.href=pdf;a.download=name+'.pdf';d.body.appendChild(a);a.click();a.remove();say('已開始下載 PDF');}
     b.addEventListener('click',function(e){
       e.preventDefault();
       if(b.classList.contains('busy')) return;
+      var x0=get(), pdf=x0[0], name=x0[1];
       var inFrame=false; try{inFrame=window.self!==window.top;}catch(x){inFrame=true;}
-      if(!window.showSaveFilePicker||inFrame){plain();return;}
+      if(!window.showSaveFilePicker||inFrame){plain(pdf,name);return;}
       var h;
       window.showSaveFilePicker({suggestedName:name+'.pdf',startIn:'desktop',types:[{description:'PDF 講義',accept:{'application/pdf':['.pdf']}}]})
       .then(function(x){h=x;b.classList.add('busy');return fetch(pdf);})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.blob();})
       .then(function(blob){return h.createWritable().then(function(w){return w.write(blob).then(function(){return w.close();});});})
       .then(function(){b.classList.remove('busy');say('已存檔：'+h.name);})
-      .catch(function(err){b.classList.remove('busy');if(err&&err.name==='AbortError')return;plain();});
+      .catch(function(err){b.classList.remove('busy');if(err&&err.name==='AbortError')return;plain(pdf,name);});
     });
   }
-  bind(d.getElementById('dl'),HAK_PDF,HAK_NAME);
-  var pb=d.getElementById('dlp'); if(pb) bind(pb,pb.getAttribute('href'),pb.getAttribute('download').replace(/\.pdf$/,''));
+  bind(d.getElementById('dl'),function(){return cur==='p'&&pv?[pv.getAttribute('data-pdf'),pv.getAttribute('data-name')]:[HAK_PDF,HAK_NAME];});
+  var pb=d.getElementById('dlp'); if(pb) bind(pb,function(){return [pb.getAttribute('href'),pb.getAttribute('download').replace(/\.pdf$/,'')];});   // 舊版頁面相容
 
   // QR code 鈕（2026-12-01）：點了全螢幕顯示本網頁 QR，再點一下畫面（或按 Esc）取消全螢幕
   var qb=d.getElementById('qrb'), qf=d.getElementById('qrfull'), qfs=false;

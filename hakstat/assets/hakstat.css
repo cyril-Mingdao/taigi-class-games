@@ -193,3 +193,18 @@ sup.mk{color:var(--red);font-weight:700;font-size:.62em;line-height:0;vertical-a
   html{overflow-y:scroll}
   .credit-src{position:static!important;max-width:none!important;background:var(--black)!important;color:#ccc!important;border-radius:0!important;padding:6px 10px!important}
 }
+
+/* 2026-12-18 仿 chef-I：頂欄分頁「講義(小組)／講義(個人)」，個人＝畫卡版 PDF 逐頁預覽圖，左右滿版 */
+.bar .tabs{flex:none;display:flex;gap:6px}
+.bar .tab{flex:none;border:2px solid var(--yellow);background:transparent;color:var(--yellow);border-radius:999px;padding:8px 14px;font:900 clamp(14px,1.7vw,18px)/1 "Microsoft JhengHei","PingFang TC",sans-serif;cursor:pointer;white-space:nowrap}
+.bar .tab[aria-selected="true"]{background:var(--yellow);color:var(--black)}
+.bar .tab:focus-visible{outline:2px solid var(--white);outline-offset:2px}
+.bar .tab i{font-style:normal}
+@media (max-width:900px){.bar .tab i{display:none}.bar .tab{padding:8px 12px}}   /* 手機、平板只寫「小組」「個人」 */
+@media (max-width:560px){.bar .bt{order:-1}.bar .bt small{white-space:normal}}      /* 手機：課名一列，分頁＋圖示鈕＋下載下一列 */
+@media (max-width:480px){.bar{gap:6px}.bar .tabs{gap:4px}.bar .tab{padding:8px 10px;font-size:14px}.bar .qrb{padding:8px}.bar .dl{padding:9px 10px;font-size:14px}}
+.pv{display:flex;flex-direction:column;gap:10px}
+.pv[hidden],.pages[hidden]{display:none}
+.pv img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+@media print{body.vp .pages{display:none!important}.pv{display:block}.pv[hidden]{display:none!important}.pv img{box-shadow:none;break-after:page}.pv img:last-child{break-after:auto}}
+@media (max-width:360px){.bar{gap:5px;padding-left:6px;padding-right:6px}.bar .tabs{gap:3px}.bar .tab{padding:7px 7px;font-size:13px}.bar .qrb{padding:6px}.bar .dl{padding:8px 7px;font-size:13px}}   /* 320 寬也一列 */
