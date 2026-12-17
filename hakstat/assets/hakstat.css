@@ -15,6 +15,8 @@ body{background:var(--gray);color:var(--black);font-family:"Microsoft JhengHei",
 .dl{flex:none;background:var(--yellow);color:var(--black);border:2px solid var(--yellow);border-radius:10px;font:700 clamp(15px,1.8vw,18px)/1 "Microsoft JhengHei","PingFang TC",sans-serif;padding:10px 16px;cursor:pointer;white-space:nowrap}
 .dl:hover,.dl:focus-visible{background:var(--white);outline:none}
 .dl.busy{opacity:.6;cursor:progress}
+a.dl{text-decoration:none}.dl i{font-style:normal}
+@media (max-width:900px){.dl i{display:none}.dl{padding:10px 11px}}       /* 手機、平板只寫「⬇ 小組」「⬇ 個人」 */
 .tip{position:fixed;top:70px;right:16px;z-index:20;background:var(--yellow);color:var(--black);padding:8px 14px;border-radius:8px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .tip[hidden]{display:none}
 
@@ -177,7 +179,7 @@ sup.mk{color:var(--red);font-weight:700;font-size:.62em;line-height:0;vertical-a
 .qrb{justify-content:center;padding:10px;text-decoration:none}
 .qrb span{display:none}
 @media (max-width:560px){
-  .bar{flex-wrap:wrap;row-gap:8px}.bar .bt{flex-basis:100%}.bar .hmb{margin-left:auto}}
+  .bar{flex-wrap:wrap;gap:8px}.bar .bt{flex-basis:100%}.bar .hmb{margin-left:auto}}
 .qrfull{position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;background:var(--white);color:var(--black);cursor:pointer;padding:2vh 3vw}
 .qrfull[hidden]{display:none}
 /* 2026-12-02 移除 QR 上方課名標題（課名改疊在 QR 中央），空間讓給 QR */

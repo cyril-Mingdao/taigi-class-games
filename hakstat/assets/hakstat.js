@@ -86,21 +86,28 @@
   window.addEventListener('resize',function(){clearTimeout(scale.t);scale.t=setTimeout(scale,120);});
 
   // 下載 PDF：支援時跳「另存新檔」（預設桌面），否則一般下載
-  var b=d.getElementById('dl'), tip=d.getElementById('tip');
+  // 2026-12-17：兩顆鈕——#dl 小組講義、#dlp 個人講義（<a href download>，這支程式沒載到也能下載）
+  var tip=d.getElementById('tip');
   function say(t){tip.textContent=t;tip.hidden=false;clearTimeout(say.t);say.t=setTimeout(function(){tip.hidden=true;},2600);}
-  function plain(){var a=d.createElement('a');a.href=HAK_PDF;a.download=HAK_NAME+'.pdf';d.body.appendChild(a);a.click();a.remove();say('已開始下載 PDF');}
-  if(b) b.addEventListener('click',function(){
-    if(b.classList.contains('busy')) return;
-    var inFrame=false; try{inFrame=window.self!==window.top;}catch(e){inFrame=true;}
-    if(!window.showSaveFilePicker||inFrame){plain();return;}
-    var h;
-    window.showSaveFilePicker({suggestedName:HAK_NAME+'.pdf',startIn:'desktop',types:[{description:'PDF 講義',accept:{'application/pdf':['.pdf']}}]})
-    .then(function(x){h=x;b.classList.add('busy');return fetch(HAK_PDF);})
-    .then(function(r){if(!r.ok)throw new Error(r.status);return r.blob();})
-    .then(function(blob){return h.createWritable().then(function(w){return w.write(blob).then(function(){return w.close();});});})
-    .then(function(){b.classList.remove('busy');say('已存檔：'+h.name);})
-    .catch(function(err){b.classList.remove('busy');if(err&&err.name==='AbortError')return;plain();});
-  });
+  function bind(b,pdf,name){
+    if(!b) return;
+    function plain(){var a=d.createElement('a');a.href=pdf;a.download=name+'.pdf';d.body.appendChild(a);a.click();a.remove();say('已開始下載 PDF');}
+    b.addEventListener('click',function(e){
+      e.preventDefault();
+      if(b.classList.contains('busy')) return;
+      var inFrame=false; try{inFrame=window.self!==window.top;}catch(x){inFrame=true;}
+      if(!window.showSaveFilePicker||inFrame){plain();return;}
+      var h;
+      window.showSaveFilePicker({suggestedName:name+'.pdf',startIn:'desktop',types:[{description:'PDF 講義',accept:{'application/pdf':['.pdf']}}]})
+      .then(function(x){h=x;b.classList.add('busy');return fetch(pdf);})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.blob();})
+      .then(function(blob){return h.createWritable().then(function(w){return w.write(blob).then(function(){return w.close();});});})
+      .then(function(){b.classList.remove('busy');say('已存檔：'+h.name);})
+      .catch(function(err){b.classList.remove('busy');if(err&&err.name==='AbortError')return;plain();});
+    });
+  }
+  bind(d.getElementById('dl'),HAK_PDF,HAK_NAME);
+  var pb=d.getElementById('dlp'); if(pb) bind(pb,pb.getAttribute('href'),pb.getAttribute('download').replace(/\.pdf$/,''));
 
   // QR code 鈕（2026-12-01）：點了全螢幕顯示本網頁 QR，再點一下畫面（或按 Esc）取消全螢幕
   var qb=d.getElementById('qrb'), qf=d.getElementById('qrfull'), qfs=false;
