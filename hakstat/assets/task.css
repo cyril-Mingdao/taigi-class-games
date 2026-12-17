@@ -1,0 +1,190 @@
+/*! 學思達講義「小組任務版」版型 © 2026 詹宗龍（臺中明道中學）。保留一切權利。版型標準件＝情緒象限講義。只作用在 .sheet.tk，與舊版 hakstat.css 並存 */
+@font-face{font-family:"IansuiTk";font-weight:400;src:url("iansui-task.woff2") format("woff2");font-display:block}
+/* 芫荽沒有粗體：粗體用系統黑體，避免合成粗體 */
+@font-face{font-family:"IansuiTk";font-weight:700;src:local("Microsoft JhengHei Bold"),local("MicrosoftJhengHeiBold"),local("PingFang TC Semibold"),local("PingFangTC-Semibold"),local("Noto Sans TC Bold")}
+.tk{--sp:1;--y:#FFD400;--l:#F5F5F5;font-family:"IansuiTk","IansuiHak","Microsoft JhengHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet.tk{font-size:10.4pt;line-height:1.46;color:#111}
+.sheet.tk .in{top:9mm;left:10mm;right:10mm;bottom:12mm;display:block}
+.tk p{margin:calc(.7mm*var(--sp)) 0;text-wrap:pretty}
+.tk td,.tk th,.tk li,.tk .gd,.tk .sc{text-wrap:pretty}
+.tk .hd,.tk .sg,.tk .c1{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;font-weight:900}
+.tk .zg{color:color-mix(in srgb,currentColor 58%,transparent);font-weight:400}
+/* 標題區 */
+.top{display:flex;gap:3mm}
+.ttl{flex:1;background:#111;color:#fff;border-radius:2.5mm;padding:2.2mm 4mm}
+.ttl .k{color:var(--y);font-size:9.2pt;font-weight:700}
+.ttl h1{margin:.2mm 0;font-size:21pt;line-height:1.2}
+.ttl h1 em{display:inline-block;font-style:normal;color:var(--y)}
+.ttl .s{font-size:9.4pt;color:#ddd}
+.tv{display:inline-block;margin-left:2mm;background:#E60012;color:#fff;border-radius:1mm;padding:0 1.6mm}
+.meta{width:60mm;display:grid;grid-template-columns:auto 1fr;gap:1mm 2mm;align-content:center;border:1.5px solid #111;border-radius:2.5mm;padding:2mm 3mm}
+.meta i{border-bottom:1.2px solid #111}
+.row{display:flex;gap:3mm;margin-top:2.2mm}
+.qrs{display:flex;gap:2mm}
+.qf{display:flex;flex-direction:column;align-items:center;color:#111;text-decoration:none;width:22mm}
+.qf svg,.qf img{display:block;width:22mm;height:22mm}
+.qf span{font-size:7.8pt;font-weight:700;white-space:nowrap;margin-top:.4mm}
+.qtag{background:var(--y);border:1px solid #111;border-radius:.8mm;padding:0 .8mm;margin-right:.6mm}
+.sheet.tk .roles{flex:1;width:1px;min-width:0;table-layout:fixed;text-align:center;font-size:9.4pt}
+.roles th{background:var(--y);border:1px solid #111;padding:.5mm}
+.roles td{border:1px solid #111;height:7.4mm;padding:.5mm}
+.roles td.d{font-size:8pt;line-height:1.25;height:auto}
+.howto{border:1.5px solid #111;border-radius:2mm;padding:1.2mm 3mm;margin-top:2.2mm;font-size:9.6pt}
+.howto td{border-top:1px dotted #999;padding:calc(.6mm*var(--sp)) 1mm;vertical-align:top}
+.howto td.t{white-space:nowrap;font-weight:700;width:26mm}
+.period{display:flex;align-items:center;gap:2mm;font-size:10.2pt;margin:2.2mm 0 0}
+.period:after{content:"";flex:1;border-top:2px solid #111}
+.in>.period:first-child{margin-top:0}
+/* 任務框 */
+.sec{margin-top:2.2mm;border:1.5px solid #111;border-radius:2.5mm;overflow:hidden}
+.in>.sec:first-child{margin-top:0}
+.sh1{display:flex;align-items:center;gap:2mm;background:#111;color:#fff;padding:.9mm 3mm;font-size:10.8pt}
+.c1{background:var(--y);color:#111;border-radius:1mm;padding:0 2mm;white-space:nowrap}
+.kd{font-size:8.6pt;font-weight:700;border:1px solid var(--y);color:var(--y);border-radius:1mm;padding:0 1.6mm;white-space:nowrap}
+.tm{margin-left:auto;color:var(--y);font-weight:700;font-size:9pt;white-space:nowrap}
+.sb{padding:calc(1.2mm*var(--sp)) 3mm}
+.goal{background:#fffbe0;border-left:3px solid var(--y);padding:.7mm 2.4mm;margin:.4mm 0 .8mm;font-size:9.8pt}
+.goal b{margin-right:2mm}
+.stp{display:grid;grid-template-columns:15.5mm 1fr;gap:0 2mm;align-items:start;padding:calc(1mm*var(--sp)) 0;border-top:1px dotted #aaa}
+.goal+.stp,.sb>.stp:first-child{border-top:0}
+.stp>.full{grid-column:1/-1;min-width:0;margin-top:calc(1mm*var(--sp))}
+.stp>.sc{min-width:0}
+.sc>p:first-child{margin-top:0}
+.sg{display:block;text-align:center;font-size:9.2pt;border-radius:1mm;border:1.3px solid #111;white-space:nowrap;line-height:1.45}
+.sg.zi{background:#fff}.sg.si{background:var(--l)}.sg.to{background:var(--y)}.sg.pi{background:#111;color:#fff}.sg.tg{background:#111;color:var(--y)}.sg.tt{background:#fff;border:1.6px dashed #111;font-size:8.6pt}
+.who{display:inline-block;background:#111;color:var(--y);font-weight:700;font-size:8.6pt;border-radius:.8mm;padding:0 1.2mm;margin-right:1mm;white-space:nowrap;line-height:1.45}
+.gd{background:#fffbe0;border:1px solid #d8b400;border-radius:1mm;padding:.6mm 2mm;margin:calc(.8mm*var(--sp)) 0;font-size:9.8pt}
+.gd>b:first-child{background:var(--y);border-radius:.8mm;padding:0 1.2mm;margin-right:1.4mm}
+.fl1{font-size:calc(10.4pt + 1pt*max(0,var(--sp) - 1));display:flex;align-items:flex-end;white-space:nowrap;padding:calc(1mm*var(--sp)) 0}
+.fl1 .ln1{flex:1}
+.ln1{display:inline-block;border-bottom:1.2px solid #111;min-width:9mm;height:1.3em;line-height:1.3;vertical-align:bottom;margin:0 1mm;text-align:center}
+.fl1 .ln1.s{flex:none}
+.tally{display:grid;gap:2mm;margin:calc(.8mm*var(--sp)) 0}
+.tally>span{border:1.2px solid #111;border-radius:1mm;padding:.5mm 1mm .8mm;white-space:nowrap;text-align:center}
+.cn1{display:inline-flex;align-items:center;justify-content:center;width:1.35em;height:1.35em;border:1.4px solid #111;border-radius:50%;font-size:.85em;line-height:1}
+.box{display:inline-block;width:.95em;height:.95em;border:1.3px solid #111;border-radius:2px;vertical-align:-.12em}
+/* 課文框 */
+.ktx{border:1.3px solid #111;border-radius:1.5mm;overflow:hidden}
+.ktx .kh{background:var(--y);font-weight:700;padding:.3mm 2.4mm;font-size:9.8pt;border-bottom:1.3px solid #111}
+.ktx .kb{padding:calc(1.2mm*var(--sp)) 2.6mm;font-size:11.6pt;line-height:calc(1.4 + .3*(var(--sp) - 1))}
+.ktx .spk{display:inline-block;background:#111;color:var(--y);border-radius:.8mm;font-weight:700;padding:0 .3em;margin-right:.45em;font-size:.82em;line-height:1.35}
+.tk sup.mk{font-family:"Microsoft JhengHei",sans-serif}
+/* 表格 */
+.gt{font-size:9.8pt;table-layout:fixed}
+.gt th{background:#111;color:#fff;border:1px solid #111;padding:.5mm .4mm;white-space:nowrap;font-weight:700}
+.gt td{border:1px solid #777;padding:0 1.2mm;text-align:center;height:calc(5.4mm*var(--sp));line-height:1.25}
+.gt td.lt{text-align:left}
+.gt td.lo{white-space:nowrap;padding:0 .4mm}
+.gt tbody tr:nth-child(even) td{background:#fafafa}
+.sheet.tk .gt td.me{background:#fffbe0}
+.sheet.tk .gt td.l{background:var(--l);font-weight:700}
+.gt.w td{height:calc(7.6mm*var(--sp));font-size:calc(9.8pt + 1.3pt*max(0,var(--sp) - 1))}
+.gt.big td{height:calc(11mm*var(--sp))}
+.rate1{background:var(--y);border-radius:1mm;padding:.5mm 2mm;text-align:center;font-weight:700;font-size:9.8pt;margin:0 0 calc(1mm*var(--sp))}
+/* 國中：造句表 */
+.mk3 td{padding:0 1mm}
+.mk3 td.ws,.sheet.tk .mk3 td.sn{padding:0;height:1px}
+.mk3 td.ws{text-align:left;font-size:calc(11pt + 1.8pt*(var(--sp) - 1))}
+.mk3 td.ws div{height:33.33%;display:flex;align-items:center;padding-left:2mm;line-height:1.3;white-space:nowrap}
+.mk3 td.ws b{display:inline-block;min-width:1.5em;color:#E00000;margin-right:.3em}
+.sheet.tk .mk3 td.wr{padding:0 2.4mm;text-align:left;background:#fff}
+/* 一人一格：姓名欄等寬，底線左右對齊 */
+.mk3 td.sn{font-size:calc(11.2pt + 1.4pt*(var(--sp) - 1));white-space:nowrap}
+.mk3 td.sn div{height:50%;display:grid;grid-template-columns:3.1em 1fr;gap:1mm;align-items:center;padding:0 1.6mm}
+.mk3 td.sn div+div{border-top:1px dotted #777}
+.mk3 td.sn span{text-align:left}
+.mk3 td.sn u{text-decoration:none;border-bottom:1.3px solid #111;height:1.25em}
+.wl{border-bottom:1px solid #999;height:calc(8.2mm*var(--sp))}
+.wl:last-child{border-bottom:0}
+.ws2{position:relative}
+.ws2 .ov{position:absolute;inset:0;line-height:calc(8.2mm*var(--sp))}
+.essay{border:1.3px solid #111;border-radius:1.5mm;padding:0 3mm;position:relative}
+.essay .ea{position:absolute;inset:1.4mm 3mm auto}
+/* 高中：題目框 */
+.qb1{display:grid;grid-template-columns:1fr 26mm;gap:3mm;align-items:center;border:1.3px solid #111;border-left:5px solid var(--y);border-radius:1.5mm;padding:1.2mm 2.6mm;font-size:10.6pt;line-height:1.5}
+.qb1.no{grid-template-columns:1fr}.sh1 small{font-size:.8em;font-weight:400}
+.qb1 p{margin:.2mm 0}.qb1 p.sm{font-size:8.9pt;line-height:1.5}
+.qb1 .qf,.qb1 .qf img{width:26mm}.qb1 .qf img{height:26mm;image-rendering:pixelated}
+.tk .vsrc{font-size:8.6pt;margin:.6mm 0 0}.vsrc a{color:#0B57D0}
+.rules{border:1.5px solid #111;border-radius:2mm;padding:1mm 3mm;margin-top:2.2mm;display:grid;grid-template-columns:1fr 22mm;gap:3mm;align-items:center}
+/* 高中：語詞解析 */
+.vg{display:grid;grid-template-columns:67mm 1fr;gap:2.4mm;align-items:stretch}
+.vg .ktx{display:flex;flex-direction:column}
+.vg .ktx .kb{font-size:10.8pt;line-height:1.76;text-align:justify}
+.vg .kb p{text-indent:2em;margin:0}
+.vg .ask{flex:1;display:flex;flex-direction:column;border-top:1.3px solid #111;background:#fffbe0;padding:1mm 2.6mm 1.4mm;font-size:9.8pt}
+.vg .ask b{background:var(--y);border-radius:.8mm;padding:0 1.2mm}
+.vg .ask .al{flex:1 1 0;min-height:16mm;line-height:7.6mm;background:linear-gradient(to bottom,transparent calc(100% - .8px),#999 calc(100% - .8px)) 0 0/100% 7.6mm repeat-y}
+.vg .ask .p3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2mm;margin-top:.6mm}.vg .ask .p3 i{height:7.5mm;border:1.2px solid #111;border-radius:1mm;background:#fff}
+.vg .gt{font-size:9.6pt}
+.vg .gt td{height:calc(6mm*var(--sp));padding:0 .8mm}
+.vg .gt td.lo{padding:0}
+.ton{font-size:9pt;text-align:center;margin:calc(1mm*var(--sp)) 0 0}
+.ton th,.ton td{border:1px solid #777;padding:.3mm .6mm;white-space:nowrap}
+.ton th{background:var(--l);font-weight:400}
+/* 參考區 */
+.rh{display:flex;align-items:center;gap:3mm;background:var(--y);padding:.9mm 3mm;font-size:12pt;border-bottom:1.5px solid #111}
+.rh .c1{background:#111;color:var(--y);font-size:10.8pt}
+.rh .tm{color:#111}
+.ref .sb{padding:1.4mm 2mm 2mm}
+.ref .ktx .kh{display:flex;align-items:center;flex-wrap:wrap;gap:.4mm 1mm;background:#fff}
+.lg{display:flex;flex-wrap:wrap;gap:0 2.4mm;margin-left:2mm;font-weight:400;font-size:9.2pt}
+.ref .ktx .kb{font-size:calc(11.6pt*(1 + .1*(var(--sp) - 1)));line-height:calc(1.5 + .35*(var(--sp) - 1))}
+.ref .kb p{text-indent:2em;margin:0;text-align:justify}
+.tk mark.mm{background:#FFF0A0;color:inherit;border-radius:.6mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tk .mt{display:inline-block;background:#111;color:var(--y);border-radius:50%;width:1.42em;height:1.42em;line-height:1.42;text-align:center;font-size:.74em;margin:0 .25em;text-indent:0;vertical-align:.1em;font-family:"Microsoft JhengHei",sans-serif}
+.tk i.bd{font-style:normal;display:inline-block;background:#111;color:var(--y);border-radius:.8mm;font-weight:700;font-size:.86em;line-height:1.35;padding:0 .28em;margin:0 .3em 0 0;white-space:nowrap}
+.vt2{margin-top:1.6mm}
+.vt2 th i.bd{background:var(--y);color:#111;margin:0 0 0 .3em}
+.vt2 td{height:calc(5.3mm*var(--sp))}
+.sheet.tk .vt2 td{padding:0 .8mm;font-size:calc(9.6pt + .7pt*(var(--sp) - 1));line-height:1.25}
+.sheet.tk .vt2 td.hj{font-size:10.6pt;font-weight:400}
+.sheet.tk .vt2 td.lo{padding:0 .2mm;white-space:nowrap;font-size:9.2pt}
+.sheet.tk .vt2 td.hy{text-align:left;font-size:9pt;background:#fffbe0}
+.sy{display:inline-block;white-space:nowrap}
+.sy{border:1px solid #d8c060;border-radius:.8mm;background:#fff;padding:0 .7mm;margin:.15mm .5mm .15mm 0}
+.sheet.tk .vt2 td.hoa,.sheet.tk .vt2 td.lt,.sheet.tk .six td{text-wrap:balance}
+.pgs i{font-style:normal;white-space:nowrap;border:1px solid #111;border-radius:.8mm;padding:0 1.2mm;margin-right:1.4mm}
+.sy i{font-style:normal;color:#888;font-size:.8em}
+.sy b{margin-left:.35em;font-size:.95em}.sy u{text-decoration:none;font-weight:400;font-size:.88em;margin-left:.15em}
+.rr{flex:1;min-width:0}.sheet.tk .rr .roles{width:100%}.rr p{font-size:9.4pt;margin:1mm 0 0}
+.sheet.tk .six td{height:calc(6.2mm*var(--sp));font-size:10.2pt;padding:0 1mm}
+.sheet.tk .six td.l{white-space:nowrap}
+.sheet.tk .six th{border-color:#555}.sheet.tk .six th.y{background:var(--y);color:#111;border-color:#111}
+.sixg{display:grid;grid-template-columns:1fr 66mm;gap:3mm;align-items:stretch}
+.sdh{border:1.3px solid #111;border-radius:1.5mm;overflow:hidden;display:flex;flex-direction:column}
+.sdh b{background:#111;color:var(--y);font-size:9pt;text-align:center;line-height:1.6}.sdh b small{color:#fff;font-weight:400;font-size:.92em}
+.sdh svg{display:block;width:100%;flex:1;min-height:0;padding:.8mm 1.6mm}
+.sheet.tk .py{width:100%;font-size:9.8pt;text-align:center;table-layout:fixed;border-collapse:collapse}
+.py.nx{margin-top:-1px}
+.py th,.py td{border:1px solid #777;padding:.35mm 0;line-height:1.3;white-space:nowrap}
+.py th{background:#111;color:var(--y);font-weight:700;width:11mm}
+.py tr.hd2 td{background:var(--l);font-weight:700;font-size:9pt}
+.py.ip td.rm{border-right:0;font-weight:700}.py.ip td.zy{background:var(--y);border-left:0}
+.py td.lgd{line-height:1.15;font-size:6.8pt;padding:0}.py td.lgd i{display:block;font-style:normal}.py td.lgd .b{background:var(--y)}
+.tk .note{font-size:9pt;margin:1.6mm 0 0}
+.pno{display:inline-block;margin-left:3mm;background:#111;color:var(--y);border-radius:1mm;padding:.5mm 2mm;font-size:9.4pt;line-height:1.2;vertical-align:-.3mm}
+.flow{display:flex;gap:4.4mm;margin:calc(1mm*var(--sp)) 0 0}
+.flow>span{flex:1;position:relative;text-align:center;background:var(--y);border:1.2px solid #111;border-radius:1mm;font-weight:700;font-size:9.4pt;white-space:nowrap;padding:.4mm 0}
+.flow>span+span:before{content:"▶";position:absolute;left:-4mm;top:.7mm;font-size:7.4pt}
+.two{display:grid;grid-template-columns:1fr 54mm;gap:3mm;align-items:start}
+.two .gt td{height:calc(5.6mm*var(--sp));white-space:nowrap}
+.howto td.m{white-space:nowrap;width:16mm;font-weight:700}
+.cb{background:#111;color:var(--y);border-radius:1mm;padding:0 2mm}
+.use{border:1.2px solid #d8b400;background:#fffbe0;border-radius:1mm;padding:.6mm 2mm;margin-top:1.2mm;font-size:9.6pt}
+.use span{white-space:nowrap;margin-left:2mm;display:inline-block}.use .zg{margin-left:0}.use i{font-style:normal;color:#E00000;font-weight:700;margin-right:.5mm;font-size:.86em}
+/* 第 1 頁字級、行距放大 */
+.p1 .stp{font-size:10.7pt;line-height:1.52}.p1 .stp .gt{font-size:10.4pt}.p1 .howto{font-size:9.8pt;line-height:1.5}.p1 .flow>span{font-size:9.8pt}
+/* 參考頁筆記欄：生份字少、頁面有剩才出現 */
+.memo{display:none;margin-top:2.2mm;border:1.5px solid #111;border-radius:2mm;padding:1mm 3mm;font-size:10.4pt;box-sizing:border-box;overflow:hidden}
+.hm .memo{display:flex;flex-direction:column;height:calc(var(--memo) - 2.4mm)}
+.memo i{flex:none;display:block;height:calc(8.6mm - 1px);border-bottom:1px solid #999}
+.sheet.tk .vt2 td.lo{white-space:normal;overflow-wrap:normal}
+.mk3 td.ws div.lg5 b{margin-right:.1em}.mk3 td.ws div.lg5{font-size:.82em;padding-left:1mm}.mk3 td.ws div.lg7{font-size:.7em}
+/* 教師版 */
+.an{color:#E60012;font-weight:700}
+/* 頁尾：左＝䖙分仔坐號，右＝授權列，同一行 */
+.sheet.tk .foot{position:absolute;right:10mm;bottom:5mm;margin:0;padding:0;font-size:8pt;letter-spacing:0;line-height:1.2}
+.sheet.tk .lazy{left:10mm;bottom:5mm;font-size:9.6pt;height:auto;line-height:1.2}
+.sheet.tk .lazy .lz{width:46mm;height:1.1em}
+.qrs:has(a:nth-child(3))~* .nx td{font-size:.8em;padding-left:0;padding-right:0}
