@@ -160,8 +160,10 @@ function show(i){const w=W[i],c=CARDS[w.h]||{},g=GROUPS.find(g=>g.words.some(x=>
 function fitCard(i){const P=plot.getBoundingClientRect(),F=card.parentElement.getBoundingClientRect(),r=els[i].getBoundingClientRect(),g=6,
   tall=P.height>P.width,bw=(tall?P.width:P.width/2)-g*2,bh=(tall?P.height/2:P.height)-g*2;
  card.style.width=bw+'px';card.style.left=card.style.top='0px';
- const fits=f=>{card.style.fontSize=f+'px';return card.offsetHeight<=bh&&card.scrollWidth<=card.clientWidth;};
- let lo=8,hi=bw/9;while(hi-lo>.25){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m;}fits(lo);
+ /* 試算時字級固定 20px、改變寬度（等比例），字形不必重排，點詞才不會頓 */
+ card.style.fontSize='20px';const fits=f=>{const z=20/f;card.style.width=bw*z+'px';return card.offsetHeight<=bh*z&&card.scrollWidth<=card.clientWidth;};
+ let lo=8,hi=bw/9;while(hi-lo>.5){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m;}card.style.width=bw+'px';
+ for(let n=0;n<8;n++){card.style.fontSize=lo+'px';if(card.offsetHeight<=bh&&card.scrollHeight<=card.clientHeight&&card.scrollWidth<=card.clientWidth)break;lo*=.98;}
  const H=card.offsetHeight,top=r.top+r.height/2<P.top+P.height/2;
  card.style.left=(tall||W[i].side==='pos'?P.left+g:P.left+P.width/2+g)-F.left+'px';
  card.style.top=(tall?(top?P.bottom-g-H:P.top+g):P.top+(P.height-H)/2)-F.top+'px';}
