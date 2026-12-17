@@ -61,12 +61,19 @@
     fitRows(s);
     return {k:+k.toFixed(2),overflow:over(s)};
   }
+  // 2026-12-17：講義一律左右滿版（紙張寬＝視窗寬，不設放大上限、不留灰邊）；改變視窗大小時停在原來讀到的地方
   function scale(){
-    var avail=d.getElementById('pages').clientWidth-16;
+    var avail=d.getElementById('pages').clientWidth, se=d.scrollingElement||d.documentElement,
+        bar=d.querySelector('.bar'), top=bar?bar.offsetHeight:0, at=null;
+    sheets.forEach(function(s){ var r=s.parentNode.getBoundingClientRect();
+      if(!at&&se.scrollTop>0&&r.height>0&&r.bottom>top) at={w:s.parentNode,f:(top-r.top)/r.height}; });
     sheets.forEach(function(s){
-      var W=s.offsetWidth,H=s.offsetHeight,k=Math.min(avail/W,1.25);
-      s.style.transform='scale('+k+')'; s.parentNode.style.width=(W*k)+'px'; s.parentNode.style.height=(H*k)+'px';
+      // 紙張四周的列印留白在螢幕上裁掉，只留 G px（列印與 PDF 仍是完整 A4）
+      var G=10,inn=s.querySelector('.in'),x=Math.max(inn.offsetLeft-G,0),y=Math.max(inn.offsetTop-G,0),
+          W=s.offsetWidth-2*x,H=s.offsetHeight-y-(G>>1),k=avail/W;
+      s.style.transform='scale('+k+') translate('+(-x)+'px,'+(-y)+'px)'; s.parentNode.style.width=avail+'px'; s.parentNode.style.height=(H*k)+'px';
     });
+    if(at){ var r=at.w.getBoundingClientRect(); se.scrollTop+=r.top+at.f*r.height-(bar?bar.offsetHeight:0); }
   }
   function run(){
     var rep={k:1,overflow:false,sheets:[]};

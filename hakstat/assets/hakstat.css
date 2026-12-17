@@ -19,7 +19,7 @@ body{background:var(--gray);color:var(--black);font-family:"Microsoft JhengHei",
 .tip[hidden]{display:none}
 
 /* 紙張：A4，螢幕上依寬度等比縮放（hakstat.js） */
-.pages{display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 8px 44px}
+.pages{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:0}
 .wrap{position:relative;flex:none;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.5);overflow:hidden}
 .sheet{--k:1;position:absolute;left:0;top:0;width:210mm;height:296.8mm;overflow:hidden;background:#fff;transform-origin:0 0;
   font-family:"IansuiHak","Iansui","Microsoft JhengHei",sans-serif;font-size:calc(15px*var(--k));line-height:1.3;color:#111}
@@ -186,3 +186,8 @@ sup.mk{color:var(--red);font-weight:700;font-size:.62em;line-height:0;vertical-a
 /* 2026-12-02 v94 移除 QR 下方網址列，空間讓給 QR */
 .qrfull .qrh{font-size:clamp(12px,1.8vh,18px);color:#777}
 @media print{.qrb,.qrfull{display:none!important}}
+/* 2026-12-17 講義左右滿版：捲軸位置固定留著（寬度才不會跳）；授權列改放整頁最底，不再浮在講義內文上 */
+@media screen{
+  html{overflow-y:scroll}
+  .credit-src{position:static!important;max-width:none!important;background:var(--black)!important;color:#ccc!important;border-radius:0!important;padding:6px 10px!important}
+}
