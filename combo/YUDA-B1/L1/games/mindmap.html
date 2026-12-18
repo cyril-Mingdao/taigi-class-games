@@ -1790,9 +1790,10 @@ html body .mm2-grid.combo-grid #combo-start small{display:inline!important;font-
       + '<p class="combo-tip">讀懂課文分做幾大類，點圖會當放大。</p>'
       + '<div class="mm2-h"><b>2</b>準備好矣，開始作答</div>'
       + '<div class="mm2-grid combo-grid"><button type="button" class="question-btn" id="combo-start">開始作答<small>（1 題）</small></button></div>';
-    document.getElementById('combo-start').addEventListener('click', function(){ started = true; startGame(1); });
-  } else { started = true; startGame(1); }
-  return { solved: function(){ return !!document.querySelector('#optionsContainer .option.correct'); }, menu: function(){ return started && document.getElementById('questionSelector').style.display !== 'none'; } };
+    /* 本頁只看心智圖：「開始作答」翻到下一頁（心智圖作答頁） */
+    document.getElementById('combo-start').addEventListener('click', function(){ try{parent.postMessage({combo:'key',dir:1},'*');}catch(_){} });
+  }
+  return { solved: function(){ return true; }, menu: function(){ return false; } };
 })(),sent=false;
    try{parent.postMessage({combo:'start',stage:KEY},'*');}catch(_){}
    /* 原遊戲一旦回到入口頁（作答完畢）就改顯示「本關完成」 */
