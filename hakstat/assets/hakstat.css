@@ -205,6 +205,11 @@ sup.mk{color:var(--red);font-weight:700;font-size:.62em;line-height:0;vertical-a
 @media (max-width:480px){.bar{gap:6px}.bar .tabs{gap:4px}.bar .tab{padding:8px 10px;font-size:14px}.bar .qrb{padding:8px}.bar .dl{padding:9px 10px;font-size:14px}}
 .pv{display:flex;flex-direction:column;gap:10px}
 .pv[hidden],.pages[hidden]{display:none}
-.pv img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.5)}
-@media print{body.vp .pages{display:none!important}.pv{display:block}.pv[hidden]{display:none!important}.pv img{box-shadow:none;break-after:page}.pv img:last-child{break-after:auto}}
+/* 2026-12-18 個人分頁：300dpi 無損圖＋透明文字層（可圈選、複製、Ctrl+F 搜尋），personal_deploy.py textlayer() 產生 */
+.pv .pp{position:relative;container-type:inline-size;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.pv img{display:block;width:100%;height:auto;background:#fff;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.pv .tl{position:absolute;inset:0;overflow:hidden;line-height:1;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.pv .tl>div{position:absolute;white-space:pre;transform-origin:0 0;color:transparent;cursor:text}
+.pv .tl ::selection{background:rgba(0,95,255,.32);color:transparent}
+@media print{body.vp .pages{display:none!important}.pv{display:block}.pv[hidden]{display:none!important}.pv .pp{box-shadow:none;break-after:page}.pv .pp:last-child{break-after:auto}.pv .tl{display:none}}
 @media (max-width:360px){.bar{gap:5px;padding-left:6px;padding-right:6px}.bar .tabs{gap:3px}.bar .tab{padding:7px 7px;font-size:13px}.bar .qrb{padding:6px}.bar .dl{padding:8px 7px;font-size:13px}}   /* 320 寬也一列 */

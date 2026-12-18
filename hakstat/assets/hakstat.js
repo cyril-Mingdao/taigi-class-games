@@ -100,10 +100,21 @@
     pv.hidden=v!=='p'; pg.hidden=v==='p'; d.body.classList.toggle('vp',v==='p');
     if(sm) sm.textContent=v==='p'?sm0.replace(/共\s*\d+\s*頁/,pv.getAttribute('data-small')):sm0;
     var dl=d.getElementById('dl'); if(dl) dl.title='下載 PDF：學思達講義'+(v==='p'?'(個人)，每人一張、畫卡作答':'(小組)');
-    if(v==='g') scale();
+    if(v==='g') scale(); else fitTL();
     try{history.replaceState(null,'',location.pathname+location.search+(v==='p'?'#personal':''));}catch(x){}
     (d.scrollingElement||d.documentElement).scrollTop=0;
   }
+  // 2026-12-18 個人分頁透明文字層：逐行用 scaleX 拉到 PDF 原本的行寬（寬度用 cqw，視窗縮放比例不變，仍於改大小時重算）
+  function fitTL(){
+    if(!pv||pv.hidden) return;
+    [].forEach.call(pv.querySelectorAll('.tl>div'),function(e){
+      var cw=e.parentNode.clientWidth; if(!cw) return;
+      e.style.transform='none'; var ow=e.offsetWidth; if(!ow) return;
+      e.style.transform='scaleX('+(parseFloat(e.getAttribute('data-w'))*cw/100/ow).toFixed(4)+')';
+    });
+  }
+  window.addEventListener('resize',function(){clearTimeout(fitTL.t);fitTL.t=setTimeout(fitTL,150);});
+  if(d.fonts&&d.fonts.ready) d.fonts.ready.then(fitTL);
   tabs.forEach(function(t){t.addEventListener('click',function(){view(t.getAttribute('data-v'));});});
   window.HAK_VIEW=view;
   function bind(b,get){
