@@ -219,6 +219,10 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
 }
 @media (max-width:380px){
 }
+/* 點圖放大 */
+.zmi{cursor:zoom-in}.zmi:hover,.zmi:focus-visible{outline:4px solid var(--y);outline-offset:2px}
+#zmb{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.95);cursor:zoom-out;outline:0;display:flex;align-items:center;justify-content:center}#zmb[hidden]{display:none}
+#zmb img,#zmb svg{display:block;width:100vw;height:100vh;height:100dvh;object-fit:contain;cursor:zoom-out}#zmb svg{background:#fff;width:min(100vw,100vh);height:min(100vw,100vh)}
 </style>
 <style>/*TBTNS*/
 /* 標配3鈕（房子、全螢幕、QR code）：只放圖示、無外框 */
@@ -269,7 +273,7 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
    <div class="qr">
     <img src="img/feedback_qr.png" alt="課程回饋問卷 QR code" width="600" height="600">
     <b>📝 請掃描填寫課程回饋</b>
-    <a href="https://forms.gle/9dCyiiqaZUsprDy37" target="_blank" rel="noopener">forms.gle/9dCyiiqaZUsprDy37</a>
+    <a href="https://forms.gle/yDoWTLZVEo6CjQQm9" target="_blank" rel="noopener">forms.gle/yDoWTLZVEo6CjQQm9</a>
    </div>
   </div>
  </section>
@@ -476,7 +480,7 @@ function frame(i){
  if(!frames[i]){var s=S[i],f;
   if(s.kind==='cover'||s.kind==='link'||s.kind==='visits'||s.kind==='back'){f=d.getElementById(s.el);}
   else if(s.kind==='image'){f=d.createElement('section');f.className='pg img';
-   var im=d.createElement('img');im.src=s.src;im.alt=s.game;im.decoding='async';f.appendChild(im);stage.appendChild(f);}
+   var im=d.createElement('img');im.src=s.src;im.alt=s.game;im.decoding='async';im.className='zmi';im.tabIndex=0;im.setAttribute('role','button');f.appendChild(im);stage.appendChild(f);}
   else{f=d.createElement('iframe');f.src=s.kind==='live'?(liveUrl[s.src]||s.src):s.src;if(s.kind==='live')s.on=true;f.title=s.tag+'：'+s.game;
    if(s.kind==='live'||s.src.indexOf('/pen/')>=0)f.className='side';f.setAttribute('allow',s.nofs?'autoplay; microphone':'autoplay; fullscreen; microphone');if(s.kind==='frame')hook(f);ptrHook(f);stage.appendChild(f);}
   frames[i]=f;}
@@ -490,7 +494,7 @@ function live(i,on){var s=S[i],f=frames[i];if(!s||s.kind!=='live'||!f||!!s.on===
 function go(i){
  if(i<0||i>=S.length)return;
  if(i!==cur)live(cur,false);
- ptrStop();cur=i;var s=S[i];
+ zmClose();ptrStop();cur=i;var s=S[i];
  if(s.kind!=='game')done[i]=true;
  d.body.classList.toggle('is-cover',s.kind==='cover');d.body.classList.toggle('is-live',s.kind==='live');
  frames.forEach(function(f,k){if(f)f.hidden=(k!==i);});
@@ -515,6 +519,7 @@ window.addEventListener('resize',fitHp);
 next.addEventListener('click',function(){go(cur+1);});
 /* 簡報筆：PageDown／→ 下一頁，PageUp／← 上一頁（焦點在框內時由該頁轉送） */
 function step(dir){
+ if(zmClose())return;
  go(cur+dir);
 }
 d.addEventListener('keydown',function(e){
@@ -527,6 +532,20 @@ window.addEventListener('message',function(e){
  var i=-1;frames.forEach(function(f,k){if(f&&f.contentWindow===e.source)i=k;});
  if(i<0)return;done[i]=true;steps.children[i].classList.add('ok');if(i===cur)next.classList.add('pulse');
 });
+/* 點圖放大（老師 2026-12-23）：點一下圖＝蓋滿整個畫面，再點一下（或 Esc、翻頁鍵）＝消失並留在原頁；圖本身有連結的（QR）照舊開連結 */
+var zmb=null,zmFrom=null,ZMSEL='#stage .pg img,#stage .pg .qr svg';
+function zmOf(t){var m=t&&t.closest&&t.closest(ZMSEL);return m&&!m.closest('a[href]')?m:null;}
+function zmClose(){if(!zmb||zmb.hidden)return false;zmb.hidden=true;zmb.textContent='';if(zmFrom)try{zmFrom.focus({preventScroll:true});zmFrom.blur();}catch(_){}zmFrom=null;return true;}
+function zmOpen(m){
+ if(!zmb){zmb=d.createElement('div');zmb.id='zmb';zmb.hidden=true;zmb.tabIndex=-1;zmb.setAttribute('role','dialog');zmb.setAttribute('aria-label','圖片放大，再點一下關閉');d.body.appendChild(zmb);
+  zmb.addEventListener('click',function(e){e.stopPropagation();zmClose();});}
+ var c=m.cloneNode(true);c.removeAttribute('style');c.removeAttribute('id');c.removeAttribute('tabindex');c.removeAttribute('role');
+ zmb.textContent='';zmb.appendChild(c);zmb.hidden=false;zmFrom=m;zmb.focus({preventScroll:true});}
+[].forEach.call(d.querySelectorAll(ZMSEL),function(m){if(!zmOf(m))return;m.classList.add('zmi');m.tabIndex=0;m.setAttribute('role','button');});
+d.addEventListener('click',function(e){var m=zmOf(e.target);if(m){e.preventDefault();zmOpen(m);}});
+window.addEventListener('keydown',function(e){var k=e.key,on=zmb&&!zmb.hidden;
+ if(on&&(k==='Escape'||k==='Enter'||k===' ')){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)zmClose();}
+ else if(!on&&(k==='Enter'||k===' ')){var m=zmOf(e.target);if(m&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();zmOpen(m);}}},true);
 d.addEventListener('contextmenu',function(e){e.preventDefault();});
 var h=parseInt((location.hash||'').slice(1),10);
 go(h>=1&&h<=S.length?h-1:0);
