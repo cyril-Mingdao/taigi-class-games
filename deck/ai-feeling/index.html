@@ -33,18 +33,21 @@ header p{margin:0;font-size:clamp(13px,1.5vw,20px);color:#ddd;white-space:nowrap
 #steps button.on{background:var(--y);color:var(--k);border-color:var(--y)}
 #steps button.on b{background:var(--k);color:var(--y)}
 #steps button.on small{color:#333}
-#steps button[hidden]{display:none}#steps.long button{padding:2px 4px;gap:4px}#steps.long button strong{font-size:clamp(11px,.82vw,16px);text-overflow:clip}#steps.long button b{font-size:clamp(10px,.75vw,13px)}#steps button.chp{border-color:var(--y);background:#3a3200}@media (min-width:641px){#steps button.chp{justify-content:center}#steps button.chp b,#steps button.chp small{display:none}#steps button.chp span{display:flex}#steps button.chp strong{font-size:clamp(11px,.95vw,17px);color:var(--y);overflow:visible}}
+#steps button[hidden]{display:none}#steps.num button{justify-content:center;padding:2px}#steps.num button span{display:none}#steps.long button{padding:2px 4px;gap:4px}#steps.long button strong{font-size:clamp(11px,.82vw,16px);text-overflow:clip}#steps.long button b{font-size:clamp(10px,.75vw,13px)}#steps button.chp{border-color:var(--y);background:#3a3200}@media (min-width:641px){#steps button.chp{justify-content:center}#steps button.chp b,#steps button.chp small{display:none}#steps button.chp span{display:flex}#steps button.chp strong{font-size:clamp(11px,.95vw,17px);color:var(--y);overflow:visible}}
 #steps button.ok b{background:#2e7d32;color:#fff}
 #steps button.on.ok b{background:var(--k);color:var(--y)}
 /* 本關標題（保留在頁面上） */
 /* 左右浮動箭頭（取代上一頁／下一頁） */
-.arw{position:fixed;top:50%;transform:translateY(-50%);z-index:40;width:clamp(40px,4vw,64px);height:clamp(64px,10vh,120px);display:flex;align-items:center;justify-content:center;
- font:900 clamp(30px,3.4vw,56px)/1 "Microsoft JhengHei","PingFang TC",sans-serif;color:var(--y);background:rgba(17,17,17,.38);border:2px solid rgba(255,212,0,.45);
- border-radius:14px;cursor:pointer;padding:0;opacity:.55;transition:opacity .2s,background .2s;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(2px)}
+/* 寬度減半（2026-12-23）：箭頭用框線畫，字〈〉太寬放不下 */
+.arw{position:fixed;top:50%;transform:translateY(-50%);z-index:40;width:clamp(20px,2vw,32px);height:clamp(64px,10vh,120px);display:flex;align-items:center;justify-content:center;
+ font-size:0;color:var(--y);background:rgba(17,17,17,.38);border:2px solid rgba(255,212,0,.45);
+ border-radius:8px;cursor:pointer;padding:0;opacity:.55;transition:opacity .2s,background .2s;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(2px)}
 .arw:hover,.arw:focus-visible{opacity:1;background:rgba(17,17,17,.75);outline:none}
 .arw.l{left:6px}.arw.r{right:6px}
+.arw::before{content:"";flex:none;width:clamp(17px,1.8vw,30px);height:clamp(17px,1.8vw,30px);border:solid currentColor;border-width:0 0 5px 5px;transform:translateX(14%) scaleX(.45) rotate(45deg)}
+.arw.r::before{transform:translateX(-14%) scaleX(.45) rotate(225deg)}
 /* 點讀筆頁：左右留位給換頁箭頭，不蓋住課文生字 */
-@media (min-width:900px){#stage iframe.side{left:calc(clamp(40px,4vw,64px) + 12px);right:auto;width:calc(100% - 2*clamp(40px,4vw,64px) - 24px)}}
+@media (min-width:900px){#stage iframe.side{left:calc(clamp(20px,2vw,32px) + 12px);right:auto;width:calc(100% - 2*clamp(20px,2vw,32px) - 24px)}}
 .arw:disabled{opacity:0!important;visibility:hidden;transition:none;pointer-events:none;animation:none!important}
 .arw.r.pulse{opacity:.9;animation:pulse 1.2s ease-in-out infinite}
 header p b{color:var(--y);font-weight:700}
@@ -115,7 +118,7 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
 #stage .pg.img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 @media (max-width:640px){#pg-cover h1 .br{display:block}}
 /* 內容頁：黑底、黃重點、白卡片。字級由 .ff 的 font-size 決定，內部一律用 em */
-.dk{background:var(--k);color:var(--w);display:flex;align-items:center;justify-content:center;padding:1.4vh clamp(52px,4.6vw,88px)}
+.dk{background:var(--k);color:var(--w);display:flex;align-items:center;justify-content:center;padding:1.4vh clamp(34px,2.7vw,52px)}
 .dk.scroll{overflow-y:auto!important;align-items:flex-start}
 .dk .ff{width:100%;min-width:0;font-size:28px;line-height:1.45;font-weight:500;overflow-wrap:anywhere}
 .dk h3{margin:0 0 .5em;font-size:1.5em;line-height:1.2;color:var(--y);font-weight:900;padding-bottom:.25em;border-bottom:3px solid var(--y)}
@@ -168,7 +171,7 @@ footer{flex:none;text-align:right;font-size:11px;color:#bbb;padding:2px 8px;back
 .dk .ff.fill>.sp{align-items:stretch}.dk .ff.fill>.sp>.pic{align-self:center}
 .dk .ff.fill .fl .cd{flex:1 1 auto}.dk .ff.fill .qt,.dk .ff.fill .qa{align-content:center}.dk .ff.fill .cds .cd{display:flex;flex-direction:column}.dk .ff.fill .cds .ct{margin:auto 0}
 .dk .ff.fill>p.p{flex:1 1 auto;margin:0 0 .5em;background:var(--g1);border-radius:.6em;padding-top:.4em;padding-bottom:.4em;padding-right:.8em;align-content:center}.dk .ff.fill>p.p:not(.hg){padding-left:.8em}.dk .ff.fill>p.p.hg{padding-left:calc(var(--hg,3em) + .8em)}
-@media (max-width:640px){.dk{padding:1vh 52px}.dk .sec{font-size:1.6em}.dk .sp,.dk .cds,.dk .li.two{grid-template-columns:minmax(0,1fr)}.dk .fl .cd{grid-template-columns:minmax(0,1fr)}.dk .fl .cd h4{border-right:0;border-bottom:2px solid #ddd;padding:0 0 .2em}.dk .pic img{max-height:30vh}.dk .qr{width:52vw}}
+@media (max-width:640px){.dk{padding:1vh 32px}.dk .sec{font-size:1.6em}.dk .sp,.dk .cds,.dk .li.two{grid-template-columns:minmax(0,1fr)}.dk .fl .cd{grid-template-columns:minmax(0,1fr)}.dk .fl .cd h4{border-right:0;border-bottom:2px solid #ddd;padding:0 0 .2em}.dk .pic img{max-height:30vh}.dk .qr{width:52vw}}
 .dk .tmr{align-self:center;text-align:center;background:var(--g1);border:.12em solid var(--y);border-radius:.6em;padding:.5em .6em}.dk .tmc{font:900 3.4em/1.1 "Arial Black",Arial,sans-serif;color:var(--y);font-variant-numeric:tabular-nums;white-space:nowrap}.dk .tmb{display:flex;gap:.6em;justify-content:center}.dk .tmz{background:var(--w)}.dk .tmr.end{animation:tmend .8s steps(2) 8}@keyframes tmend{50%{background:var(--y)}}.dk .tmr.end .tmc{color:#ff5a4d}
 
 /* 英文對照：頂欄 EN 鈕切換 body.en-on（en.json 有的文字才有） */
@@ -331,7 +334,7 @@ S.forEach(function(s,i){
 });
 /* 長簡報（超過 24 頁且有章節頁）：頁次列只列目前這一章的頁，其他章各留一顆章節鈕 */
 var chap=[],CH=0;S.forEach(function(s,i){if(i&&s.kind==='section')CH++;chap[i]=CH;});
-var LONG=S.length>24&&CH>1;if(LONG)steps.classList.add('long');
+var LONG=S.length>24&&CH>1;if(LONG)steps.classList.add('long');else if(S.length>24)steps.classList.add('num');
 function navCh(i){if(!LONG)return;var n=0;[].forEach.call(steps.children,function(b,k){var me=chap[k]===chap[i],hd=k===0||chap[k]!==chap[k-1];
  b.hidden=!me&&!hd;b.classList.toggle('chp',!me&&hd);if(!b.hidden)n++;});steps.style.setProperty('--n',n);}
 /* 嵌入的外部頁（學思達講義、點讀筆）：同網域時把簡報筆按鍵轉給外框 */
