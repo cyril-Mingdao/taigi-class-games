@@ -485,7 +485,7 @@ function frame(i){
   else if(s.kind==='image'){f=d.createElement('section');f.className='pg img';
    var im=d.createElement('img');im.src=s.src;im.alt=s.game;im.decoding='async';im.className='zmi';im.tabIndex=0;im.setAttribute('role','button');f.appendChild(im);stage.appendChild(f);}
   else{f=d.createElement('iframe');f.src=s.kind==='live'?(liveUrl[s.src]||s.src):s.src;if(s.kind==='live')s.on=true;f.title=s.tag+'：'+s.game;
-   if(s.kind==='live'||s.src.indexOf('/pen/')>=0)f.className='side';f.setAttribute('allow',s.nofs?'autoplay; microphone':'autoplay; fullscreen; microphone');if(s.kind==='frame')hook(f);ptrHook(f);stage.appendChild(f);}
+   if(s.kind==='live'||s.src.indexOf('/pen/')>=0)f.className='side';f.setAttribute('allow',s.nofs?"autoplay; microphone; fullscreen 'none'":'autoplay; fullscreen; microphone');if(s.kind==='frame')hook(f);ptrHook(f);stage.appendChild(f);}
   frames[i]=f;}
  return frames[i];
 }
