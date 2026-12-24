@@ -1576,6 +1576,151 @@ html body #g3 .g3-grp.g3-zh>*{justify-content:center;padding:0 clamp(6px,.8vw,14
 })();
 </script>
 <!-- /md-zhmode -->
+
+<!--MD-BYW-->
+<!-- 作答畫面黑黃白版型 © 2026 詹宗龍（臺中明道中學） -->
+<style id="md-byw-css">
+:root{--k:#111111;--k2:#2A2A2A;--k3:#3A3A3A;--y:#FFD400;--w:#FFFFFF;--ok:#1B9E4B;--ng:#D93636;--hh:clamp(40px,9vh,68px);--gp:clamp(6px,1.6vh,16px)}
+html body{background:var(--k)!important;animation:none!important;color:var(--w)}
+html body::before{content:none!important}
+html body .credit-src{background:transparent!important;color:#BDBDBD!important}
+.byw-head{display:none}
+html body .byw-title.two{white-space:normal;text-wrap:balance;line-height:1.12;letter-spacing:0}
+@media (min-width:601px){
+ .byw-head{position:fixed;top:0;left:0;right:0;height:var(--hh);z-index:50;box-sizing:border-box;display:flex;align-items:center;gap:clamp(8px,1.2vw,18px);padding:0 clamp(10px,1.6vw,28px);background:var(--k);border-bottom:4px solid var(--y);white-space:nowrap}
+ .byw-tag{flex:none;background:var(--y);color:var(--k);font-weight:900;font-size:clamp(13px,min(1.6vw,3vh),24px);line-height:1.3;padding:.25em .9em;border-radius:999px;letter-spacing:.08em}
+ .byw-title{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--y);font-weight:900;font-size:clamp(18px,min(2.8vw,5.4vh),44px);line-height:1.2;letter-spacing:.04em}
+ .byw-book{flex:none;color:var(--w);border:2px solid var(--w);border-radius:999px;padding:.2em .9em;font-weight:700;font-size:clamp(12px,min(1.3vw,2.6vh),20px);line-height:1.3}
+}
+@media (min-width:601px) and (max-height:480px){.byw-head{border-bottom-width:3px}.byw-head #tqr .tb{width:30px;height:30px;border-radius:8px}.byw-head #tqr .qi{width:17px;height:17px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+html body .game-screen{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html body .game-info{color:var(--w);font-weight:700}
+html body .game-info>span>span{color:var(--y);font-weight:900}
+html body #questionCounter{color:var(--y);font-weight:900}
+html body .progress-bar{background:var(--k3)}
+html body .progress-fill{background:var(--y);box-shadow:none}
+html body .question-text{color:var(--w);font-weight:900}
+html body .question-text{text-wrap:balance}
+html body .blank{color:var(--y)}
+html body .option-button{background:var(--w);border:3px solid var(--w);box-shadow:none;color:var(--k);font-weight:900}
+html body .option-button::before{content:none}
+html body .option-button:hover{transform:none;background:var(--w);border-color:var(--w);box-shadow:none}
+@media (hover:hover){html body .option-button:not(:disabled):hover{box-shadow:0 0 0 4px var(--y)}}
+html body .option-label{display:flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--k);color:var(--y);font-weight:900;line-height:1;font-size:clamp(14px,min(4.4vh,2.2vw),46px)}
+@media (orientation:landscape){html body .option-button{padding-left:calc(1.8vw + max(24px,1.7*min(4.4vh,2.2vw)) + 4px);padding-right:calc(1.8vw + max(24px,1.7*min(4.4vh,2.2vw)) + 4px)}}
+@media (orientation:portrait){html body .option-button{padding-left:calc(3.4vw + max(24px,1.7*min(2.6vh,4vw)) + 4px);padding-right:calc(3.4vw + max(24px,1.7*min(2.6vh,4vw)) + 4px)}}
+html body .option-button.correct{background:var(--ok);border-color:var(--ok);color:var(--w);box-shadow:none;opacity:1}
+html body .option-button.incorrect{background:var(--ng);border-color:var(--ng);color:var(--w);box-shadow:none;opacity:1}
+html body .option-button.correct .option-label,html body .option-button.incorrect .option-label{background:var(--w);color:var(--k)}
+html body .notice-text{background:transparent;color:var(--y);border:0;box-shadow:none;font-weight:700}
+html body #md-zh-btn{box-shadow:none}
+html body #md-zh-text{border-color:var(--w)}
+html body #prevButton{background:var(--k)!important;color:var(--w)!important;border:3px solid var(--w)!important;box-shadow:none!important;font-weight:900;white-space:nowrap;opacity:1}
+html body #prevButton::before{content:none!important}
+@media (hover:hover){html body #prevButton:not(:disabled):hover{background:var(--w)!important;color:var(--k)!important}}
+html body #prevButton:disabled{background:transparent!important;color:#8A8A8A!important;border:3px dashed #5A5A5A!important;box-shadow:none!important;opacity:1!important;cursor:not-allowed}
+html body #nextButton{background:var(--y)!important;color:var(--k)!important;border:3px solid var(--y)!important;box-shadow:0 4px 0 #B39500!important;font-weight:900;white-space:nowrap;opacity:1}
+html body #nextButton::before{content:none!important}
+@media (hover:hover){html body #nextButton:not(:disabled):hover{background:#FFE14D!important}}
+html body #nextButton:disabled{background:transparent!important;color:#8A8A8A!important;border:3px dashed #5A5A5A!important;box-shadow:none!important;opacity:1!important;cursor:not-allowed}
+html body .nav-button.back-button{background:var(--k)!important;color:var(--y)!important;border:3px solid var(--y)!important;box-shadow:none!important;font-weight:900;white-space:nowrap;opacity:1}
+html body .nav-button.back-button::before{content:none!important}
+@media (hover:hover){html body .nav-button.back-button:not(:disabled):hover{background:var(--y)!important;color:var(--k)!important}}
+html body .nav-button.back-button:disabled{background:transparent!important;color:#8A8A8A!important;border:3px dashed #5A5A5A!important;box-shadow:none!important;opacity:1!important;cursor:not-allowed}
+
+html body .nav-button{border-radius:14px}
+@media (min-width:601px){
+ html body .container:has(#gameScreen:not(.hidden)){padding:calc(var(--hh) + var(--gp)) clamp(10px,1.6vw,28px) 22px}
+ html body .game-screen{padding:0}
+}
+@media (orientation:portrait){html body .option-label{font-size:clamp(14px,min(2.6vh,4vw),40px)}}
+@media (max-width:600px){ /* 項次、頁數不折行；華語太長時只折華語 */
+ html body .game-info>span{white-space:nowrap}
+ html body .tqr-zhrow{gap:8px}
+ html body .tqr-zhspan{min-width:0;flex:0 1 auto}
+ html body #chineseTranslation{white-space:normal;min-width:0;line-height:1.2}
+}
+</style>
+<script id="md-byw-js">
+(function(){
+ var d=document,G='suansu',ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z" fill="currentColor"/><path d="M16.5 8.8a4.5 4.5 0 0 1 0 6.4M19 6.2a8.2 8.2 0 0 1 0 11.6"/></svg>';
+ var host=d.getElementById({hingim:'game-screen',siann:'gameContainer',suansu:'gameScreen',tauku:'game-page'}[G]);
+ if(host){ /* 頂欄：與入口頁同一套（遊戲名＋課名＋冊別），圖示鈕由 GAMEQR 放到最右邊 */
+  var t=function(s){var e=d.querySelector(s);return e?e.textContent.trim():'';},h=d.createElement('div');h.className='byw-head';
+  [['byw-tag','#g3 .g3-tag'],['byw-title','#g3 .g3-title'],['byw-book','#g3 .g3-book']].forEach(function(x){var v=t(x[1]);if(!v)return;var e=d.createElement('span');e.className=x[0];e.textContent=v;h.appendChild(e);});
+  var dt=d.title.trim();if(/^第\d+課/.test(dt)&&h.querySelector('.byw-title'))h.querySelector('.byw-title').textContent=dt;   /* 課名與分頁標題一致 */
+  host.insertBefore(h,host.firstChild);
+  var sb=G==='tauku'&&d.querySelector('#game-page header h2');if(sb&&/^第\d+課/.test(dt))sb.textContent=dt;   /* 手機標題同一種寫法 */
+ }
+ /* 長內容自動縮字：放得下就維持原字級，放不下才逐級縮小（不截字、不壓到別的東西） */
+ var $$=function(s){return [].slice.call(d.querySelectorAll(s));},R=function(e){return e.getBoundingClientRect();};
+ function shrink(els,over,min){els.forEach(function(e){e.style.removeProperty('font-size');});var k=1,b=els.map(function(e){return parseFloat(getComputedStyle(e).fontSize);});
+  while(k>.3&&over()){k-=.05;var stop=true;els.forEach(function(e,i){var f=Math.min(b[i],Math.max(min,b[i]*k));if(f>min)stop=false;e.style.setProperty('font-size',f+'px','important');});if(stop)break;}}
+ function fitAll(){if(!host||!host.clientWidth)return;
+  var ti=host.querySelector('.byw-title');if(ti&&ti.clientWidth){ti.classList.remove('two');shrink([ti],function(){return ti.scrollWidth>ti.clientWidth+1;},innerWidth>900?22:15);
+   if(ti.scrollWidth>ti.clientWidth+1){ti.classList.add('two');shrink([ti],function(){return ti.scrollHeight>ti.parentNode.clientHeight||ti.scrollWidth>ti.clientWidth+1;},11);}}
+  if(G==='hingim'){var ma=d.getElementById('display-mandarin');shrink([ma],function(){return ma.scrollHeight>ma.clientHeight+1;},11);}
+  if(G==='siann'){var qi=d.getElementById('questionInfo'),iv=$$('#questionInfo .info-label,#questionInfo .info-value');if(qi.clientHeight)shrink(iv,function(){return qi.scrollHeight>qi.clientHeight+1;},11);
+   $$('.option-button .option-text').forEach(function(e){var b=e.closest('.option-button');if(b.clientHeight)shrink([e],function(){var x=R(e),y=R(b);return x.bottom>y.bottom-3||x.top<y.top+3||x.right>y.right-3||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline';},12);});}
+  if(G==='tauku'){d.querySelector('.game-area').classList.toggle('byw-ans',!d.getElementById('answer-info').classList.contains('hidden'));var wo=d.getElementById('word-options'),w=$$('.chosen-word,.word-option');
+   w.forEach(function(e){e.style.removeProperty('font-size');});   /* 先讓答案區讓出空間，再縮選項 */
+   var an=d.getElementById('answer-info'),cp=d.querySelector('.control-panel');if(an.clientHeight)shrink($$('#correct-sentence,#answer-info .info-item span'),function(){var ct=R(cp).top;return R(wo).bottom>R(wo.parentNode).bottom+1||$$('.chosen-word').some(function(e){return R(e).bottom>R(wo).top+1;})||$$('#answer-info .info-item').some(function(e){var x=R(e),y=R(e.querySelector('span'));return x.bottom>ct+1||y.bottom>x.bottom+1||y.right>x.right+1||y.left<x.left-1;});},11);
+   if(w.length&&wo.clientHeight)shrink(w,function(){var p=Math.min(R(wo.parentNode).bottom,R(d.querySelector('.control-panel')).top),o=$$('.word-option').map(R),c=$$('.chosen-word').map(R),top=R(wo).top,W=innerWidth;
+    return o.concat(R(wo)).some(function(x){return x.bottom>p+1;})||c.some(function(x){return x.bottom>top+1;})||o.concat(c).some(function(x){return x.right>W-8||x.left<8;})||w.some(function(e){return e.scrollWidth>e.clientWidth+1;});},11);
+   var h2=d.querySelector('#game-page header h2');if(h2&&h2.clientWidth){var bk=d.getElementById('header-back-btn'),rg=d.createRange();rg.selectNodeContents(h2);
+    shrink([h2],function(){var a=rg.getBoundingClientRect(),b=R(bk);return h2.scrollWidth>h2.clientWidth+1||a.left<b.right+2&&a.top<b.bottom-2||a.right>innerWidth-4;},11);}
+  }
+ }
+ if(host){new MutationObserver(fitAll).observe(host,{childList:true,characterData:true,subtree:true});
+  ['questionInfo','answer-info'].forEach(function(i){var e=d.getElementById(i);if(e)new MutationObserver(fitAll).observe(e,{attributes:true,attributeFilter:['style','class']});});
+  addEventListener('resize',fitAll);if(window.ResizeObserver)new ResizeObserver(fitAll).observe(host);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fitAll);}
+ /* 對錯音效：五個遊戲同一組（答對＝上行 Do Mi Sol、答錯＝下行三音），音量長度一致 */
+ var ac=null,SFX={correct:{t:'sine',f:[523.25,659.25,783.99],v:.3},wrong:{t:'sawtooth',f:[220,196,174.61],v:.2}};
+ window.mdSfx=function(k){try{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  var x=SFX[k==='correct'?'correct':'wrong'],o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=x.t;o.connect(g);g.connect(ac.destination);
+  x.f.forEach(function(f,i){o.frequency.setValueAtTime(f,n+i*.12);});
+  g.gain.setValueAtTime(x.v,n);g.gain.setValueAtTime(x.v,n+.3);g.gain.exponentialRampToValueAtTime(.01,n+.6);o.start(n);o.stop(n+.6);
+ }catch(e){}};
+ if(typeof playBeep==='function')playBeep=window.mdSfx;            /* 形音義 */
+ if(typeof playAudio==='function')playAudio=window.mdSfx;          /* 鬥句 */
+ if(typeof playCorrectSound==='function')playCorrectSound=function(){mdSfx('correct');};
+ if(typeof playIncorrectSound==='function')playIncorrectSound=function(){mdSfx('wrong');};
+ var sp=d.querySelector('.play-audio-btn');if(sp){sp.innerHTML=ICON;sp.setAttribute('role','button');sp.setAttribute('aria-label','播放發音');}
+ var pb=d.getElementById('playAudioButton');if(pb)pb.innerHTML=ICON+'<span>點擊播放音檔</span>';
+ if(G==='hingim'){
+  var ty=d.getElementById('display-taiyu'),mx=d.getElementById('matrix-container');
+  var fit=function(){ /* 語詞放到最大、不超出框；答題格字級依音節數 */
+   mx.style.setProperty('--rows',Math.max(2,mx.querySelectorAll('.syllable-row').length));
+   ty.style.fontSize='';var b=ty.parentNode;if(!b.clientWidth)return;var f=parseFloat(getComputedStyle(ty).fontSize);
+   var tb=function(){return b.scrollWidth>b.clientWidth+1||ty.getBoundingClientRect().bottom>b.getBoundingClientRect().bottom+1;};
+   while(tb()&&f>14){f-=2;ty.style.fontSize=f+'px';}
+  };
+  new MutationObserver(fit).observe(ty,{childList:true,characterData:true,subtree:true});
+  new MutationObserver(fit).observe(mx,{childList:true});
+  addEventListener('resize',fit);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);
+ }
+ if(G==='siann'){var qt=d.getElementById('questionText'),lg=function(){qt.classList.toggle('byw-long',qt.textContent.trim().length>8);};
+  new MutationObserver(lg).observe(qt,{childList:true,characterData:true,subtree:true});lg();}
+ if(G==='mindmap'){
+  var gt=d.getElementById('gameTitle'),cut=function(){var a=gt.textContent.trim(),b=/^第\d+課/.test(d.title)?d.title.trim():a.replace(/\s*心智圖配對$/,'');if(b&&b!==a)gt.textContent=b;}; /* 遊戲名已在左邊標籤 */
+  new MutationObserver(cut).observe(gt,{childList:true});cut();
+  var st=d.getElementById('sentenceText'),rp=d.querySelector('.right-panel'),sc=d.querySelector('.sentence-container'),fs=function(){ /* 題目字放到最大 */
+   if(!rp.clientHeight||!st.textContent)return;st.style.removeProperty('font-size');if(innerWidth<=innerHeight){var pf=parseFloat(getComputedStyle(st).fontSize);while(rp.scrollHeight>rp.clientHeight+1&&pf>11){pf-=1;st.style.setProperty('font-size',pf+'px','important');}return;}var c=getComputedStyle(rp),h=rp.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom),lo=11,hi=Math.floor(innerHeight*.125);
+   while(lo<hi){var m=Math.ceil((lo+hi)/2);st.style.setProperty('--sf',m+'px');if(Math.max(sc.offsetHeight,sc.scrollHeight)<=h&&st.scrollWidth<=st.clientWidth+1)lo=m;else hi=m-1;}
+   st.style.setProperty('--sf',lo+'px');};
+  new MutationObserver(fs).observe(st,{childList:true});addEventListener('resize',fs);
+  if(window.ResizeObserver)new ResizeObserver(fs).observe(rp);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fs);
+ }
+ if(G==='tauku'){var ai=d.getElementById('answer-info'),ga=d.querySelector('.game-area');
+  new MutationObserver(function(){ga.classList.toggle('byw-ans',!ai.classList.contains('hidden'));}).observe(ai,{attributes:true,attributeFilter:['class']});
+  var rf=d.getElementById('result-feedback');
+  new MutationObserver(function(){rf.classList.toggle('byw-ok',/^正確/.test(rf.textContent));}).observe(rf,{childList:true,characterData:true,subtree:true});}
+})();
+</script>
+<!--/MD-BYW-->
 <!--GAMEQR-->
 <!-- 房子鈕（連宗龍的台語課網站，另開分頁）＋全螢幕鈕（按一下進入、再按一下解除）＋QR code 鈕（點了全螢幕顯示本頁 QR code，再點一下畫面或 Esc 關閉）＋下載鈕（連本課學思達講義）；按鈕固定在頂欄／右上角／播放列，不擋物件。© 2026 詹宗龍（臺中明道中學） -->
 <style>#md-fs-btn{display:none!important}
@@ -1654,6 +1799,7 @@ function shown(el){return !!(el&&el.getClientRects().length&&el.getBoundingClien
 function spot(){var h=d.querySelector('#player-bar .player-controls');   /* 點讀筆：固定在下方播放列（手機寬放第一行右側，避免按鈕擠成兩行） */
   if(h){var pi=d.querySelector('#player-bar .player-info');if(innerWidth<=480&&pi)return [pi,pi.firstChild,'pnow'];return [h,h.firstChild,'inbar'];}
   h=d.querySelector('#g3 .g3-head');if(shown(h)){var bk=h.querySelector('.g3-book');return [h,bk?bk.nextSibling:null,'inhead'];}   /* 入口頁：冊別標籤右邊（老師 12-02 指定對調） */
+  h=d.querySelector('.byw-head');if(shown(h))return [h,null,'inhead'];   /* 作答畫面黑色頂欄（md-byw） */
   h=d.querySelector('.container > .header');if(shown(h))return [h,null,'mmhead'];   /* 心智圖：入口與作答畫面都在頂欄，和標題同一列靠右 */
   h=d.querySelector('.game-header');if(shown(h)&&h.querySelector('#questionCounter')){var qc=d.getElementById('questionCounter').parentNode;if(getComputedStyle(h).flexDirection==='column'){var zh=d.getElementById('chineseTranslation');if(zh&&zh.parentNode)return [zh.parentNode,null,'inzh'];if(qc)return [qc,null,'incnt'];}return [h,null,'inrow'];}   /* 手機（頂列直排）：v103 放頂列「華語：○○」右邊（老師 12-03 指定） */   /* 選詞塌空作答畫面：頂列（進度條＋題數）最右邊 */
   h=d.querySelector('#game-screen .mandarin-label');if(innerWidth<=480&&d.getElementById('tqrd')&&shown(h))return [h,null,'inlab'];   /* 形音義手機作答：四顆鈕底列放不下 → 「華語」列右邊（12-11） */
