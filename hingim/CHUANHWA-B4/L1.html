@@ -616,7 +616,8 @@ body #game-screen{padding-bottom:22px}
                     <div class="qty-btn" id="md-all-btn" onclick="selectQty(db.length)" title="題庫全部題目，亂數出題">全部</div>
                 </div>
             </div>
-            <button class="btn-start" onclick="startGame()">開始測驗</button>
+            <!--MD-MODEGRID--><div class="game-mode-grid"><button type="button" class="md-mode" data-m="A">模式A</button><button type="button" class="md-mode" data-m="B">模式B</button></div><!--/MD-MODEGRID-->
+<button class="btn-start" onclick="startGame()">開始測驗</button>
 <div class="md-quiz-link-wrap"><a class="md-quiz-link" href="https://cyril-mingdao.github.io/taigi-quiz/HINGIM-CHUANHWA-B4L1.html" target="_blank" rel="noopener" title="另開視窗，用學校帳號登入作答並記錄成績">📝 線上測驗</a><span class="md-quiz-link-hint">另開視窗・用學校帳號登入・25 題記錄成績</span></div>
         </div>
     </div>
@@ -1483,6 +1484,177 @@ html body #next-btn:disabled{background:transparent!important;color:#8A8A8A!impo
 })();
 </script>
 <!--/MD-BYW-->
+<!--MD-MODEAB-->
+<!-- 形音義 模式A（一題問一項，出題方式同「課文綜合驗收」）；模式B＝原本逐格拼的玩法。© 2026 詹宗龍（臺中明道中學） -->
+<style id="md-modeab-css">
+#ma{display:none}
+#game-screen.ma-on>.content-area,#game-screen.ma-on>.options-area,#game-screen.ma-on>.footer-bar{display:none!important}
+#game-screen.ma-on #ma{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:var(--gp)}
+#ma *{box-sizing:border-box}
+#ma button{font-family:inherit;margin:0;cursor:pointer;white-space:nowrap}
+#ma button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+#ma [hidden]{display:none!important}
+#ma .q{flex:1.05 1 0;min-height:0;background:var(--w);color:var(--k);border-radius:16px;padding:clamp(8px,1.6vh,18px) clamp(12px,2vw,32px);display:flex;flex-direction:column;gap:clamp(4px,1vh,10px)}
+#ma .ask{flex:none;font-weight:900;font-size:clamp(18px,min(2.8vw,5.4vh),50px);line-height:1.25;text-wrap:balance}
+#ma .qb{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,32px);overflow:hidden}
+#ma .qx{flex:0 1 auto;min-width:0;text-align:center;font-weight:900;line-height:1.3}
+#ma .qx em{font-style:normal;background:var(--y);border-radius:.14em;padding:0 .1em}
+#ma .z{position:relative;display:block;font-size:.5em;font-weight:700;color:#444;margin-top:.25em;min-width:6.6em;text-wrap:balance}
+#ma .zb{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);align-items:center;gap:.4em;border:0;background:none;padding:0;font-size:1em;font-weight:700;color:var(--k);line-height:1.25}
+#ma .zb i{font-style:normal;font-weight:900;width:1.3em;height:1.3em;border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center}
+#ma .z.w>.zt{visibility:hidden}#ma .z.w>.zb{display:flex}
+#ma .sp{flex:none;height:min(max(8vw,46px),14vh,96%);aspect-ratio:1;border:0;border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center;padding:0}
+#ma .sp svg{width:56%;height:56%}
+#ma .op{flex:1 1 0;min-height:0;display:grid;gap:clamp(6px,1.2vh,14px);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-flow:column}
+#ma .op button{border:0;background:var(--w);color:var(--k);border-radius:14px;display:flex;align-items:center;min-width:0;min-height:0;overflow:hidden;padding:0 clamp(6px,1vw,16px);gap:clamp(6px,1vw,16px)}
+#ma .lt{flex:none;--l:clamp(34px,min(6vw,10vh),110px);width:var(--l);height:var(--l);border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center;font-weight:900;font-size:calc(var(--l)*.66);line-height:1}
+#ma .tx{flex:1 1 0;min-width:0;text-align:center;font-weight:900;line-height:1.2;white-space:nowrap}
+@media(hover:hover){#ma .op button:not(:disabled):hover{box-shadow:inset 0 0 0 4px var(--y)}}
+#ma .op button.ok{background:var(--ok);color:#fff}#ma .op button.no{background:var(--ng);color:#fff}
+#ma .op button.ok .lt,#ma .op button.no .lt{background:#fff;color:#111}
+#ma .op button:disabled{cursor:default}
+#ma .fb{flex:none;height:clamp(34px,7.5vh,72px);display:flex;align-items:center;gap:1em;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;color:#fff}
+#ma .fb b{color:var(--y);font-size:1.2em}#ma .fb em{color:#FF9A9A;font-style:normal}
+#ma .ft{flex:none;height:clamp(40px,9vh,72px);display:flex;align-items:center;gap:clamp(8px,1.4vw,22px)}
+#ma .ft button{height:100%;border-radius:14px;font-weight:900;padding:0 clamp(12px,1.8vw,32px);font-size:clamp(15px,min(1.9vw,4vh),32px);border:3px solid var(--y);background:var(--k);color:var(--y)}
+#ma .ft .pv{margin-left:auto;border-color:var(--w);color:var(--w)}
+#ma .ft .pv:disabled{border:3px dashed #5A5A5A;color:#8A8A8A;cursor:not-allowed}
+#ma .ft .nx{background:var(--y);color:var(--k)}
+#ma .cnt{color:var(--y);font-weight:900;font-size:clamp(16px,min(2.2vw,4.6vh),38px);white-space:nowrap}
+@media(orientation:portrait){
+ #ma .ask{font-size:clamp(18px,min(5.4vw,3.6vh),44px)}
+ #ma .lt{--l:clamp(34px,min(11vw,6.4vh),92px)}
+ #ma .fb{height:clamp(52px,9vh,110px);flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+ #ma .fb>div:last-child{white-space:normal;line-height:1.2;text-wrap:balance}
+}
+@media(max-width:600px){ /* 手機：作答畫面也有頂欄（課名＋圖示鈕） */
+ html body #game-screen.ma-on{padding:0 10px 22px}
+ #game-screen.ma-on .byw-head{flex:none;height:44px;display:flex;align-items:center;gap:8px;border-bottom:3px solid var(--y);white-space:nowrap;margin-bottom:8px}
+ #game-screen.ma-on .byw-tag,#game-screen.ma-on .byw-book{display:none}
+ #game-screen.ma-on .byw-title{flex:1 1 0;min-width:0;overflow:hidden;color:var(--y);font-weight:900;font-size:18px}
+ #ma .ft{height:46px}#ma .ft button{padding:0 .7em;font-size:clamp(14px,4.2vw,18px)}
+}
+</style>
+<script id="md-modeab-js">
+(function(){
+'use strict';
+var W=[{"id":1,"p":8,"ty":"對","tl":"tuì","raw":"tuì / uì","zh":"從","sy":[{"y":"tuì","i":"t","f":"ui","t":"3","s":"不變","n":{"i":["無聲母"]}}]},{"id":2,"p":8,"ty":"越南","tl":"Ua̍t-lâm","raw":"Ua̍t-lâm","zh":"越南","sy":[{"y":"Ua̍t","i":"無聲母","f":"uat","t":"8","s":"4"},{"y":"lâm","i":"l","f":"am","t":"5","s":"不變"}]},{"id":3,"p":8,"ty":"印度","tl":"Ìn-tōo","raw":"Ìn-tōo","zh":"印度","sy":[{"y":"Ìn","i":"無聲母","f":"in","t":"3","s":"2"},{"y":"tōo","i":"t","f":"oo","t":"7","s":"不變"}]},{"id":4,"p":8,"ty":"泰國","tl":"Thài-kok","raw":"Thài-kok","zh":"泰國","sy":[{"y":"Thài","i":"th","f":"ai","t":"3","s":"2"},{"y":"kok","i":"k","f":"ok","t":"4","s":"不變"}]},{"id":5,"p":8,"ty":"攏","tl":"lóng","raw":"lóng","zh":"都、皆、全部","sy":[{"y":"lóng","i":"l","f":"ong","t":"2","s":"不變","n":{"f":["ang"]}}]},{"id":6,"p":8,"ty":"佇","tl":"tī","raw":"tī","zh":"在某個地方/在某段時間","sy":[{"y":"tī","i":"t","f":"i","t":"7","s":"不變","n":{"f":["ir","u"],"t":["6"]},"x":1}]},{"id":7,"p":8,"ty":"遙遠","tl":"iâu-uán","raw":"iâu-uán","zh":"很遠","sy":[{"y":"iâu","i":"無聲母","f":"iau","t":"5","s":"7"},{"y":"uán","i":"無聲母","f":"uan","t":"2","s":"不變"}]},{"id":8,"p":8,"ty":"故鄉","tl":"kòo-hiong","raw":"kòo-hiong","zh":"家鄉","sy":[{"y":"kòo","i":"k","f":"oo","t":"3","s":"2"},{"y":"hiong","i":"h","f":"iong","t":"1","s":"不變"}]},{"id":9,"p":8,"ty":"起飛","tl":"khí-pue","raw":"khí-pue","zh":"起飛","sy":[{"y":"khí","i":"kh","f":"i","t":"2","s":"1"},{"y":"pue","i":"p","f":"ue","t":"1","s":"不變","n":{"f":["e"]}}]},{"id":10,"p":8,"ty":"飄洋過海","tl":"phiau-iûnn-kuè-hái","raw":"phiau-iûnn-kuè-hái","zh":"渡海遠行","sy":[{"y":"phiau","i":"ph","f":"iau","t":"1","s":"7"},{"y":"iûnn","i":"無聲母","f":"iunn","t":"5","s":"7"},{"y":"kuè","i":"k","f":"ue","t":"3","s":"2"},{"y":"hái","i":"h","f":"ai","t":"2","s":"不變"}]},{"id":11,"p":8,"ty":"渡鳥","tl":"tōo-tsiáu","raw":"tōo-tsiáu","zh":"候鳥","sy":[{"y":"tōo","i":"t","f":"oo","t":"7","s":"3"},{"y":"tsiáu","i":"ts","f":"iau","t":"2","s":"不變"}]},{"id":12,"p":8,"ty":"擛","tl":"ia̍t","raw":"ia̍t","zh":"搧動/招、揮動","sy":[{"y":"ia̍t","i":"無聲母","f":"iat","t":"8","s":"不變"}]},{"id":15,"p":8,"ty":"翼股","tl":"si̍t-kóo","raw":"si̍t-kóo","zh":"翅膀","sy":[{"y":"si̍t","i":"s","f":"it","t":"8","s":"4"},{"y":"kóo","i":"k","f":"oo","t":"2","s":"不變"}]},{"id":16,"p":8,"ty":"揹","tl":"phāinn","raw":"phāinn","zh":"負載物品","sy":[{"y":"phāinn","i":"ph","f":"ainn","t":"7","s":"不變","n":{"i":["ph"]}}]},{"id":18,"p":8,"ty":"成家","tl":"sîng-ka","raw":"sîng-ka","zh":"成立家庭","sy":[{"y":"sîng","i":"s","f":"ing","t":"5","s":"7"},{"y":"ka","i":"k","f":"a","t":"1","s":"不變"}]},{"id":19,"p":8,"ty":"藍圖","tl":"nâ-tôo","raw":"nâ-tôo","zh":"未來的計畫","sy":[{"y":"nâ","i":"n","f":"a","t":"5","s":"7"},{"y":"tôo","i":"t","f":"oo","t":"5","s":"不變"}]},{"id":20,"p":9,"ty":"賣","tl":"bē","raw":"bē","zh":"賣","sy":[{"y":"bē","i":"b","f":"e","t":"7","s":"不變","n":{"i":["m"],"f":["ai","ue"]}}]},{"id":21,"p":9,"ty":"牛肉","tl":"gû-bah","raw":"gû-bah","zh":"牛肉","sy":[{"y":"gû","i":"g","f":"u","t":"5","s":"7"},{"y":"bah","i":"b","f":"ah","t":"4","s":"不變"}]},{"id":22,"p":9,"ty":"河粉","tl":"hô-hún","raw":"hô-hún","zh":"類似粿仔條","sy":[{"y":"hô","i":"h","f":"o","t":"5","s":"7"},{"y":"hún","i":"h","f":"un","t":"2","s":"不變"}]},{"id":23,"p":9,"ty":"咖哩","tl":"ka-lí","raw":"ka-lí","zh":"咖哩","sy":[{"y":"ka","i":"k","f":"a","t":"1","s":"7"},{"y":"lí","i":"l","f":"i","t":"2","s":"不變"}]},{"id":24,"p":9,"ty":"摔餅","tl":"siak-piánn","raw":"siak-piánn","zh":"印度拋餅","sy":[{"y":"siak","i":"s","f":"iak","t":"4","s":"8"},{"y":"piánn","i":"p","f":"iann","t":"2","s":"不變"}]},{"id":25,"p":9,"ty":"真珠","tl":"tsin-tsu","raw":"tsin-tsu","zh":"珍珠","sy":[{"y":"tsin","i":"ts","f":"in","t":"1","s":"7"},{"y":"tsu","i":"ts","f":"u","t":"1","s":"不變"}]},{"id":26,"p":9,"ty":"椰奶","tl":"iâ-ling","raw":"iâ-ling","zh":"椰奶","sy":[{"y":"iâ","i":"無聲母","f":"ia","t":"5","s":"7"},{"y":"ling","i":"l","f":"ing","t":"1","s":"不變"}]},{"id":28,"p":9,"ty":"就","tl":"tō","raw":"tō","zh":"就","sy":[{"y":"tō","i":"t","f":"o","t":"7","s":"不變","n":{"i":["ts"],"f":["io","ioh","iu","oh"],"t":["8"]},"x":1}]},{"id":29,"p":9,"ty":"囥","tl":"khǹg","raw":"khǹg","zh":"存放","sy":[{"y":"khǹg","i":"kh","f":"ng","t":"3","s":"不變"}]},{"id":30,"p":9,"ty":"佇","tl":"tī","raw":"tī","zh":"在某個地方/在某段時間","sy":[{"y":"tī","i":"t","f":"i","t":"7","s":"不變","n":{"f":["ir","u"],"t":["6"]},"x":1}]},{"id":31,"p":9,"ty":"記持","tl":"kì-tî","raw":"kì-tî","zh":"記憶、記性","sy":[{"y":"kì","i":"k","f":"i","t":"3","s":"2"},{"y":"tî","i":"t","f":"i","t":"5","s":"不變"}]},{"id":32,"p":9,"ty":"無限","tl":"bû-hān","raw":"bû-hān","zh":"沒有限度","sy":[{"y":"bû","i":"b","f":"u","t":"5","s":"7","n":{"f":["o"]}},{"y":"hān","i":"h","f":"an","t":"7","s":"不變"}]},{"id":33,"p":9,"ty":"熟似","tl":"si̍k-sāi","raw":"si̍k-sāi","zh":"熟識/素來認識","sy":[{"y":"si̍k","i":"s","f":"ik","t":"8","s":"4"},{"y":"sāi","i":"s","f":"ai","t":"7","s":"不變"}]},{"id":34,"p":9,"ty":"滋味","tl":"tsu-bī","raw":"tsu-bī","zh":"味道/感覺","sy":[{"y":"tsu","i":"ts","f":"u","t":"1","s":"7"},{"y":"bī","i":"b","f":"i","t":"7","s":"不變"}]},{"id":35,"p":9,"ty":"遮","tl":"tsia","raw":"tsia","zh":"這、這裡","sy":[{"y":"tsia","i":"ts","f":"ia","t":"1","s":"不變","n":{"i":["j","l"],"f":["iah"],"t":["4"]},"x":1}]},{"id":36,"p":9,"ty":"攏","tl":"lóng","raw":"lóng","zh":"都、皆、全部","sy":[{"y":"lóng","i":"l","f":"ong","t":"2","s":"不變","n":{"f":["ang"]}}]},{"id":37,"p":9,"ty":"變成","tl":"piàn-sîng","raw":"piàn-sîng","zh":"變成","sy":[{"y":"piàn","i":"p","f":"ian","t":"3","s":"2"},{"y":"sîng","i":"s","f":"ing","t":"5","s":"不變"}]},{"id":38,"p":9,"ty":"奇巧","tl":"kî-khá","raw":"kî-khá","zh":"新奇巧妙","sy":[{"y":"kî","i":"k","f":"i","t":"5","s":"7"},{"y":"khá","i":"kh","f":"a","t":"2","s":"不變"}]},{"id":39,"p":9,"ty":"異國","tl":"ī-kok","raw":"ī-kok","zh":"外國","sy":[{"y":"ī","i":"無聲母","f":"i","t":"7","s":"3"},{"y":"kok","i":"k","f":"ok","t":"4","s":"不變"}]},{"id":40,"p":9,"ty":"料理","tl":"liāu-lí","raw":"liāu-lí","zh":"菜餚","sy":[{"y":"liāu","i":"l","f":"iau","t":"7","s":"3"},{"y":"lí","i":"l","f":"i","t":"2","s":"不變"}]},{"id":41,"p":10,"ty":"遮","tl":"tsia","raw":"tsia","zh":"這、這裡","sy":[{"y":"tsia","i":"ts","f":"ia","t":"1","s":"不變","n":{"i":["j","l"],"f":["iah"],"t":["4"]},"x":1}]},{"id":42,"p":10,"ty":"生份","tl":"senn-hūn","raw":"senn/sinn-hūn","zh":"陌生/沒見過的、不熟悉的","sy":[{"y":"senn","i":"s","f":"enn","t":"1","s":"7","n":{"i":["tsh"],"f":["inn"]}},{"y":"hūn","i":"h","f":"un","t":"7","s":"不變"}]},{"id":43,"p":10,"ty":"歹勢","tl":"pháinn-sè","raw":"pháinn-sè","zh":"對不起；害羞難為情","sy":[{"y":"pháinn","i":"ph","f":"ainn","t":"2","s":"1"},{"y":"sè","i":"s","f":"e","t":"3","s":"不變"}]},{"id":44,"p":10,"ty":"心肝頭","tl":"sim-kuann-thâu","raw":"sim-kuann-thâu","zh":"心頭","sy":[{"y":"sim","i":"s","f":"im","t":"1","s":"7"},{"y":"kuann","i":"k","f":"uann","t":"1","s":"7"},{"y":"thâu","i":"th","f":"au","t":"5","s":"不變"}]},{"id":45,"p":10,"ty":"猶","tl":"iáu","raw":"iáu/iah/ah/á/iá","zh":"還","sy":[{"y":"iáu","i":"無聲母","f":"iau","t":"2","s":"不變","n":{"f":["a","ah","ia","iah","iu"],"t":["1","4","5"]},"x":1}]},{"id":46,"p":10,"ty":"酸酸","tl":"sng-sng","raw":"sng-sng","zh":"酸酸的、心酸","sy":[{"y":"sng","i":"s","f":"ng","t":"1","s":"7"},{"y":"sng","i":"s","f":"ng","t":"1","s":"不變"}]},{"id":47,"p":10,"ty":"毋過","tl":"m̄-koh","raw":"m̄-koh/kò/kù","zh":"不過、但是","sy":[{"y":"m̄","i":"無聲母","f":"m","t":"7","s":"3"},{"y":"koh","i":"k","f":"oh","t":"4","s":"不變","n":{"f":["o","u"],"t":["3"]},"x":1}]},{"id":48,"p":10,"ty":"阮","tl":"guán","raw":"guán / gún","zh":"我們/我/我的","sy":[{"y":"guán","i":"g","f":"uan","t":"2","s":"不變","n":{"i":["無聲母"],"f":["ng","uinn","un"]}}]},{"id":49,"p":10,"ty":"知影","tl":"tsai-iánn","raw":"tsai-iánn","zh":"知道、懂得","sy":[{"y":"tsai","i":"ts","f":"ai","t":"1","s":"7"},{"y":"iánn","i":"無聲母","f":"iann","t":"2","s":"不變"}]},{"id":50,"p":10,"ty":"異鄉","tl":"ī-hiong","raw":"ī-hiong","zh":"他鄉","sy":[{"y":"ī","i":"無聲母","f":"i","t":"7","s":"3"},{"y":"hiong","i":"h","f":"iong","t":"1","s":"不變"}]},{"id":51,"p":11,"ty":"厝邊頭尾","tl":"tshù-pinn-thâu-bué","raw":"tshù-pinn-thâu-bué","zh":"左鄰右舍","sy":[{"y":"tshù","i":"tsh","f":"u","t":"3","s":"2"},{"y":"pinn","i":"p","f":"inn","t":"1","s":"7"},{"y":"thâu","i":"th","f":"au","t":"5","s":"7"},{"y":"bué","i":"b","f":"ue","t":"2","s":"不變","n":{"f":["e"]}}]},{"id":53,"p":11,"ty":"族譜","tl":"tso̍k-phóo","raw":"tso̍k-phóo","zh":"家譜","sy":[{"y":"tso̍k","i":"ts","f":"ok","t":"8","s":"4"},{"y":"phóo","i":"ph","f":"oo","t":"2","s":"不變"}]},{"id":54,"p":11,"ty":"牽","tl":"khan","raw":"khan","zh":"拉","sy":[{"y":"khan","i":"kh","f":"an","t":"1","s":"不變","n":{"f":["ian"]}}]},{"id":56,"p":11,"ty":"做伙","tl":"tsò-hué","raw":"tsò-hué","zh":"一起","sy":[{"y":"tsò","i":"ts","f":"o","t":"3","s":"2","n":{"f":["ue"]}},{"y":"hué","i":"h","f":"ue","t":"2","s":"不變","n":{"f":["e"]}}]},{"id":57,"p":11,"ty":"疼","tl":"thiànn","raw":"thiànn","zh":"疼愛","sy":[{"y":"thiànn","i":"th","f":"iann","t":"3","s":"不變"}]},{"id":58,"p":11,"ty":"囝孫","tl":"kiánn-sun","raw":"kiánn-sun","zh":"後代","sy":[{"y":"kiánn","i":"k","f":"iann","t":"2","s":"1"},{"y":"sun","i":"s","f":"un","t":"1","s":"不變"}]},{"id":59,"p":11,"ty":"鬥陣","tl":"tàu-tīn","raw":"tàu-tīn","zh":"結伴/交際往來","sy":[{"y":"tàu","i":"t","f":"au","t":"3","s":"2"},{"y":"tīn","i":"t","f":"in","t":"7","s":"不變"}]},{"id":60,"p":11,"ty":"顧","tl":"kòo","raw":"kòo","zh":"照顧、看護","sy":[{"y":"kòo","i":"k","f":"oo","t":"3","s":"不變"}]}],KEY='hingimA:CHUANHWA-B4/L1',d=document,gs=d.getElementById('game-screen'),mode='A';
+if(!gs||!W.length)return;
+/* ---------- 入口頁：模式A／模式B ---------- */
+var INFO={A:'每題只問一項，較簡單',B:'整個詞逐項拼，較有挑戰'},bs=[].slice.call(d.querySelectorAll('.md-mode'));
+function pick(m){mode=m;bs.forEach(function(b){var on=b.dataset.m===m;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on);});}
+bs.forEach(function(b){var m=b.dataset.m;b.innerHTML='<span class="g3-ico">'+m+'</span><span class="g3-txt">模式'+m+'<small>'+INFO[m]+'</small></span>';b.setAttribute('data-g3','模式'+m);b.classList.remove('selected');b.onclick=function(){pick(m);};});
+pick('A');dispatchEvent(new Event('resize'));
+var startB=window.startGame,backB=window.returnToMenu;
+window.startGame=function(){if(mode==='B'){gs.classList.remove('ma-on');startB();}else startA();};
+window.returnToMenu=function(){off();gs.classList.remove('ma-on');backB();};
+
+/* ---------- 作答畫面 ---------- */
+var SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
+var ma=d.createElement('div');ma.id='ma';
+ma.innerHTML='<div class="q"><div class="ask"></div><div class="qb"><button type="button" class="sp" aria-label="播放聲音">'+SPK+'</button><div class="qx"></div></div></div><div class="op"></div><div class="fb" aria-live="polite"></div><div class="ft"><button type="button" class="mn">選單</button><span class="cnt"></span><button type="button" class="pv">上一題</button><button type="button" class="nx">公布答案</button></div>';
+gs.appendChild(ma);
+var $=function(s){return ma.querySelector(s);};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function lev(a,b){var p=[],i,j,c;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var g=p[0];p[0]=i;for(j=1;j<=b.length;j++){c=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,g+(a[i-1]===b[j-1]?0:1));g=c;}}return p[b.length];}
+
+/* ---------- 錯誤選項：揀相似的（同「課文綜合驗收」） ---------- */
+var IG=[['p','ph','b','m'],['t','th','l','n'],['k','kh','g','ng','h'],['ts','tsh','s','j'],['無聲母','h','g','b']];
+/* 地方腔攏通的講法，袂使提來做錯誤選項 */
+var IV={j:['l','g'],l:['j','n'],n:['l'],g:['j'],b:['m'],m:['b']},FV=[['ue','e'],['un','in'],['iong','iang'],['enn','inn'],['ueh','eh'],['uinn','ng'],['iunn','ionn'],['io','ioo'],['o','oo'],['oh','ooh'],['uan','un'],['ing','in'],['iann','ia'],['ah','ap'],['uan','uainn']];
+var FIN={};W.forEach(function(w){w.sy.forEach(function(s){if(s)FIN[s.f]=1;});});FIN=Object.keys(FIN);
+function part(s,k){
+ var a=s[k],p=[];
+ if(k==='i'){
+  IG.forEach(function(g){if(g.indexOf(a)>=0)p=p.concat(shuf(g));});
+  p=p.concat(shuf(['p','ph','b','m','t','th','l','n','k','kh','g','h','ts','tsh','s','無聲母']));
+  p=p.filter(function(x){return (IV[a]||[]).indexOf(x)<0;});
+ }else if(k==='f'){
+  p=FIN.filter(function(x){return !FV.some(function(v){return v.indexOf(a)>=0&&v.indexOf(x)>=0;});});
+  p.sort(function(x,y){return lev(a,x)/Math.max(a.length,x.length)-lev(a,y)/Math.max(a.length,y.length);});p=[a].concat(shuf(p.filter(function(x){return x!==a;}).slice(0,6)));
+ }else{
+  var ru=/[ptkh]$/.test(s.f);
+  p=ru?(k==='t'?['4','8'].concat(shuf(['2','3','5','7'])):shuf(['8','4','2','3'])):shuf(['1','2','3','5','7']);
+  if(k==='s'){if(s.t==='5')p=p.filter(function(x){return x!=='3';});if(p.length<5)p=p.concat(shuf(['1','7','5']));}
+ }
+ var no=(s.n||{})[k==='s'?'t':k]||[];p=p.filter(function(x){return x===a||no.indexOf(x)<0;});
+ var o=[a];p.forEach(function(x){if(o.length<4&&o.indexOf(x)<0)o.push(x);});return o;
+}
+function can(w,i,a){var s=w.sy[i];return !!s&&!(s.x&&(a==='t'||a==='s'))&&(a!=='s'||(i<w.sy.length-1&&/^\d$/.test(s.s)));}
+function any(w,a){return w.sy.some(function(_,i){return can(w,i,a);});}
+function has(t){try{var x=MdSnd.resolve(t);return !!(x&&x.length);}catch(e){return false;}}
+
+/* ---------- 抽題：聲母、韻母、聲調、變調平均，一詞一題，較少出的優先 ---------- */
+var seen={};try{seen=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+function make(n){
+ var L=shuf(W).sort(function(a,b){return (seen[a.id]||0)-(seen[b.id]||0);}),U=L.filter(function(w,k){return !L.slice(0,k).some(function(o){return o.ty===w.ty;});}),asp=shuf(['i','f','t','s']),cnt={},used={},qs=[],i;
+ n=Math.min(n,L.length);if(U.length>=n)L=U; /* 課文重複出現的詞，題數夠就不重複考 */
+ for(i=0;i<n;i++)cnt[asp[i%4]]=(cnt[asp[i%4]]||0)+1;
+ function add(w,a){used[w.id]=1;qs.push(hi(w,a));}
+ ['s','i','f','t'].forEach(function(a){L.forEach(function(w){if(cnt[a]>0&&!used[w.id]&&any(w,a)){cnt[a]--;add(w,a);}});});
+ L.forEach(function(w){if(qs.length<n&&!used[w.id])add(w,shuf(['i','f','t']).filter(function(a){return any(w,a);})[0]);});
+ qs.forEach(function(q){seen[q.w.id]=(seen[q.w.id]||0)+1;});try{localStorage.setItem(KEY,JSON.stringify(seen));}catch(e){}
+ /* 盡量不連續兩題問同一項 */
+ var out=[],pre='';qs=shuf(qs);while(qs.length){var c={};qs.forEach(function(q){c[q.a]=(c[q.a]||0)+1;});
+  var best=qs.filter(function(q){return q.a!==pre;}).sort(function(x,y){return c[y.a]-c[x.a];})[0]||qs[0];qs.splice(qs.indexOf(best),1);out.push(best);pre=best.a;}
+ return out;
+}
+function hi(w,a){
+ var ix=shuf(w.sy.map(function(_,i){return i;}).filter(function(i){return can(w,i,a);}))[0],s=w.sy[ix],ch=Array.from(w.ty),c='「'+ch[ix]+'」';
+ var lab=function(x){return a==='t'||a==='s'?'第'+x+'調':x;};
+ return {w:w,a:a,ask:{i:c+'的聲母是佗一个？',f:c+'的韻母是佗一个？',t:c+'的本調是第幾調？',s:c+'本調第'+s.t+'調，佇遮愛變第幾調？'}[a],
+  x:ch.map(function(y,i){return i===ix?'<em>'+esc(y)+'</em>':esc(y);}).join('')+'<span class="z"><span class="zt">'+esc(w.zh)+'</span><button type="button" class="zb" title="直接公布華語翻譯">華語翻譯<i>5</i></button></span>',
+  snd:a==='t'&&has(s.y)?s.y:w.tl,o:shuf(part(s,a).map(lab)),ans:lab(s[a]),fin:null};
+}
+
+/* ---------- 流程 ---------- */
+var Q=[],at=0,done=false,tm=0,cd=0;
+function off(){clearTimeout(tm);clearInterval(cd);if(window.MdSnd)try{MdSnd.stop();}catch(e){}}
+function on(){return gs.classList.contains('ma-on')&&gs.style.display!=='none';}
+function startA(){Q=make(selectedQty);at=0;gs.classList.add('ma-on');d.getElementById('menu-screen').style.display='none';gs.style.display='flex';render();}
+function say(t){try{holo(d.createElement('div'),t);}catch(e){}}
+function zh(now){var z=$('.z'),n=z.querySelector('i'),left=5;clearInterval(cd);z.classList.toggle('w',!now);if(now)return;
+ z.querySelector('.zb').onclick=function(){zh(true);};cd=setInterval(function(){if(--left<1)zh(true);else n.textContent=left;},1000);}
+function render(){
+ var q=Q[at];done=false;off();
+ $('.ask').textContent=q.ask;$('.qx').innerHTML=q.x;$('.fb').innerHTML='';$(".cnt").textContent=(at+1)+' / '+Q.length;
+ var op=$('.op');op.innerHTML='';q.o.forEach(function(t,i){var b=d.createElement('button');b.type='button';b.innerHTML='<span class="lt">'+'ABCD'[i]+'</span><span class="tx">'+esc(t)+'</span>';b.onclick=function(){answer(i);};op.appendChild(b);});
+ $('.pv').disabled=!at;$('.nx').textContent='公布答案';
+ if(q.fin){answer(q.fin.i,true);return;}
+ zh(false);fit();tm=setTimeout(function(){say(q.snd);},350);
+}
+function answer(i,old){ /* i＝null：直接公布 */
+ if(done)return;done=true;var q=Q[at],w=q.w,bt=$('.op').children,a=q.o.indexOf(q.ans),r=i===null?null:i===a;q.fin={i:i};
+ bt[a].classList.add('ok');if(r===false)bt[i].classList.add('no');[].forEach.call(bt,function(b){b.disabled=true;});
+ off();zh(true);
+ $('.fb').innerHTML='<div>'+(r===null?'':r?'<b>著矣！</b>':'<em>毋著！</em>')+'標準答案 <b>'+'ABCD'[a]+'</b></div><div>第'+(w.no||w.id)+'項・第'+w.p+'頁　'+esc(w.ty)+' '+esc(w.raw)+'</div>';
+ $('.nx').textContent=at===Q.length-1?'完成':'下一題';fit();
+ if(old)return;
+ mdSfx(r===false?'wrong':'correct');tm=setTimeout(function(){say(w.tl);},750);
+}
+function next(){if(!done)answer(null);else if(at<Q.length-1){at++;render();}else window.returnToMenu();}
+function prev(){if(at){at--;render();}}
+$('.nx').onclick=next;$('.pv').onclick=prev;$('.mn').onclick=function(){window.returnToMenu();};$('.sp').onclick=function(){say(Q[at].snd);};
+/* 鍵盤、簡報筆：A～D 作答，→／PageDown 公布、下一題，←／PageUp 上一題 */
+d.addEventListener('keydown',function(e){
+ var f=d.getElementById('tqrfull');if(!on()||(f&&!f.hidden)||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+ var k=e.key,i=k.length===1?'abcd'.indexOf(k.toLowerCase()):-1;
+ if(k==='PageDown'||k==='ArrowRight')next();else if(k==='PageUp'||k==='ArrowLeft')prev();else if(i>=0&&i<Q[at].o.length)answer(i);else return;
+ e.preventDefault();
+});
+/* ---------- 字級：盡量大、不溢出 ---------- */
+function big(els,max,min,bad){var lo=min,hi=max,set=function(v){els.forEach(function(e){e.style.fontSize=v+'px';});};set(hi);if(!bad())return;while(hi-lo>.5){var m=(lo+hi)/2;set(m);if(bad())hi=m;else lo=m;}set(lo);}
+function fit(){if(!on()||!ma.clientWidth)return;var H=innerHeight,V=innerWidth,L=V>H,qb=$('.qb'),x=$('.qx'),fb=$('.fb'),tx=[].slice.call(ma.querySelectorAll('.tx'));
+ big(tx,Math.min(L?V*.05:V*.1,H*.1,76),12,function(){return tx.some(function(e){return e.scrollWidth>e.clientWidth+1||e.offsetHeight>e.parentNode.clientHeight-4;});});
+ big([x],Math.min(L?V*.085:V*.17,H*.17,150),13,function(){return x.offsetHeight>qb.clientHeight-2||x.scrollWidth>x.clientWidth+1||qb.scrollWidth>qb.clientWidth+1;});
+ big([fb],Math.max(13,L?Math.min(V*.03,H*.05,50):Math.min(V*.05,H*.032,34)),10,function(){return fb.scrollWidth>fb.clientWidth+1||fb.scrollHeight>fb.clientHeight+1;});
+}
+addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(ma);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);
+window.__ma={W:W,make:make,part:part,Q:function(){return Q;}};
+})();
+</script>
+<!--/MD-MODEAB-->
 <!--GAMEQR-->
 <!-- 房子鈕（連宗龍的台語課網站，另開分頁）＋全螢幕鈕（按一下進入、再按一下解除）＋QR code 鈕（點了全螢幕顯示本頁 QR code，再點一下畫面或 Esc 關閉）＋下載鈕（連本課學思達講義）；按鈕固定在頂欄／右上角／播放列，不擋物件。© 2026 詹宗龍（臺中明道中學） -->
 <style>#md-fs-btn{display:none!important}
