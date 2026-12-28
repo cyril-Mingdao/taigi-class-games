@@ -82,8 +82,9 @@
     scale(); window.HAK_REPORT=rep; window.HAK_READY=true;
     if(/^#(personal|p|個人)$/.test(decodeURIComponent(location.hash))) view('p');
   }
+  // 2026-12-28：只等這頁真正用到的字型（單課子集 HkT，見 tools/page_font.py），不再強制載入全站共用字型
   var ready=[];
-  if(d.fonts){ ready.push(d.fonts.load('16px "IansuiHak"','臺台語')); ready.push(d.fonts.ready); }
+  if(d.fonts){ if(sheets[0]){ var ff=getComputedStyle(sheets[0]).fontFamily.split(',')[0]; void d.body.offsetHeight; ready.push(d.fonts.load('16px '+ff,'臺台語')); } ready.push(d.fonts.ready); }
   Promise.all(ready).then(run,run);
   window.addEventListener('resize',function(){clearTimeout(scale.t);scale.t=setTimeout(scale,120);});
 
