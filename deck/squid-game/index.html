@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<!--
+  【著作權聲明】
+  真．魷魚遊戲 — 台語主題教學網頁簡報
+  Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  【引用來源】
+  網頁中使用之圖片蒐集自網路，著作權屬各原權利人，僅限於教學使用。
+  全頁字型使用「豆腐烏 Tauhu Oo 20.05」子集（https://tauhu.tw/ ，SIL Open Font License 1.1，見 fonts/OFL.txt）。
+  網頁中嵌入之 YouTube 影片，著作權屬各原權利人，本網頁僅提供連結播放。
+  本網頁之程式碼、版面與教案設計著作權屬詹宗龍所有，僅供非營利之教育教學使用；前述引用之他人作品，著作權仍屬各原權利人。
+  未經著作權人書面授權，不得重製、改作、散布或修改本網頁之全部或一部分。
+-->
+<html lang="zh-TW">
+<head>
+<script id="thk-keys">
+/* 講義預覽開著時，簡報筆與方向鍵只捲動預覽，不翻後面的投影片。© 2026 詹宗龍（臺中明道中學） */
+['keydown','keyup'].forEach(function(n){window.addEventListener(n,function(e){
+ var o=document.getElementById('thk');if(!o||o.hidden)return;
+ e.stopImmediatePropagation();
+ if(n==='keyup')return;
+ var b=o.querySelector('.thk-body'),h=b.clientHeight,k=e.key,y={PageDown:.9,' ':.9,ArrowDown:.15,ArrowRight:.9,PageUp:-.9,ArrowUp:-.15,ArrowLeft:-.9}[k];
+ if(k==='Escape'){e.preventDefault();o.hidden=true;return;}
+ if(k===' '&&e.target.closest&&e.target.closest('button'))return;
+ if(y){e.preventDefault();b.scrollBy({top:y*h});}
+ else if(k==='Home'||k==='End'){e.preventDefault();b.scrollTop=k==='Home'?0:b.scrollHeight;}
+},true);});
+</script>
+
+<meta charset="UTF-8">
+<meta name="author" content="詹宗龍（臺中明道中學）">
+<meta name="copyright" content="© 2026 詹宗龍（臺中明道中學）。保留一切權利。">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>真．魷魚遊戲</title>
+<link rel="preload" href="fonts/tauhu-a.woff2" as="font" type="font/woff2" crossorigin>
+<!--FAVICON--><link rel="icon" type="image/png" sizes="192x192" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png"><!--/FAVICON-->
+<style>
+@font-face{font-family:"TauhuOo";src:url(fonts/tauhu-a.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E,U+E0,U+E1,U+E2,U+E9,U+EA,U+EC,U+ED,U+EE,U+F2,U+F3,U+F4,U+F9,U+FA,U+FB,U+101,U+113,U+12B,U+144,U+14D,U+16B,U+2CA,U+2CB,U+302,U+30D,U+2013,U+2014,U+2019,U+2026,U+2027,U+2500,U+3001,U+3002,U+300E,U+300F,U+30FB,U+3106,U+3112,U+311D,U+3124,U+3127,U+4E00,U+4E0A,U+4E0B,U+4E2D,U+4E3B,U+4F38,U+4F6E,U+4FD7,U+5047,U+5148,U+5165,U+5168,U+516D,U+5171,U+5206,U+53E3,U+53F0,U+540D,U+554F,U+5565,U+56DE,U+5716,U+5831,U+59CB,U+5B57,U+5B78,U+5B97,U+5BEB,U+5E55,U+5EF6,U+5F59,U+5F71,U+5FEB,U+6232,U+6291,U+63DB,U+652F,U+6548,U+6559,U+660E,U+662F,U+672C,U+6B63,U+7247,U+7269,U+7684,U+76E4,U+770B,U+771F,U+793A,U+7A2E,U+7AD9,U+7B46,U+7C21,U+7DB2,U+7DCA,U+7FFB,U+81C6,U+81FA,U+83EF,U+8783,U+87A2,U+87F9,U+89BD,U+8A5E,U+8A79,U+8A9E,U+8AB2,U+8DB3,U+904A,U+9053,U+9375,U+9589,U+958B,U+95A3,U+95DC,U+9762,U+97F3,U+9801,U+982D,U+984C,U+985E,U+986F,U+9B5A,U+9B77,U+9C07,U+9F8D,U+FF08,U+FF09,U+FF0C,U+FF0E,U+FF1A}
+@font-face{font-family:"TauhuOo";src:url(fonts/tauhu-b.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+3008,U+3009,U+300A,U+300B,U+300C,U+300D,U+3010,U+3011,U+4E03,U+4E09,U+4E0D,U+4E26,U+4E2A,U+4E38,U+4E4B,U+4E86,U+4E88,U+4E8E,U+4E94,U+4EBA,U+4ECB,U+4ECD,U+4ED4,U+4ED6,U+4ED9,U+4EDD,U+4EE5,U+4EF6,U+4F0A,U+4F47,U+4F4F,U+4F55,U+4F57,U+4F5C,U+4F60,U+4F7F,U+4F86,U+4F8B,U+4F9B,U+4FDD,U+4FEE,U+500B,U+500D,U+5019,U+501F,U+504C,U+505A,U+505C,U+507D,U+50B3,U+50C5,U+5144,U+5145,U+5149,U+5167,U+5169,U+516B,U+516C,U+5176,U+517C,U+5187,U+518D,U+51CD,U+51FA,U+5207,U+5217,U+5224,U+5229,U+5230,U+5236,U+524D,U+52D5,U+5340,U+5361,U+5373,U+5375,U+5377,U+539A,U+539F,U+53BB,U+53D6,U+53E4,U+53E5,U+53E6,U+53EA,U+53EB,U+53EF,U+5403,U+5404,U+5408,U+5409,U+540C,U+5411,U+5473,U+547D,U+548C,U+54A7,U+54B1,U+54C1,U+5546,U+555F,U+5599,U+55AE,U+55CE,U+5668,U+56C2,U+56DB,U+56E1,U+5708,U+570B,U+5713,U+571F,U+5728,U+5730,U+5740,U+5750,U+578B,U+57D4,U+584A,U+58A8,U+58D3,U+5916,U+591A,U+5927,U+592E,U+5931,U+593E,U+5973,U+597D,U+5982,U+59B9,U+59CA,U+5A18,U+5A36,U+5A46,U+5A5A,U+5AC1,U+5B50,U+5B55,U+5B58,U+5B69,U+5B9A,U+5BA4,U+5BB4,U+5BB6,U+5BB9,U+5BC4,U+5BE6,U+5BEC,U+5BF6,U+5C01,U+5C0D,U+5C0F,U+5C1A,U+5C31,U+5C3A,U+5C45,U+5C64,U+5C6C,U+5D4C,U+5DE5,U+5DE6,U+5DF1,U+5DF2,U+5E03,U+5E2B,U+5E36,U+5E38,U+5E73,U+5E7C,U+5E7E,U+5E8F,U+5E95,U+5EA6,U+5EFA,U+5F0F,U+5F15,U+5F1F,U+5F35,U+5F62,U+5F80,U+5F88,U+5F8B,U+5F8C,U+5F97,U+5F9E,U+5FA9,U+5FB5,U+5FC3,U+5FD9,U+600E,U+601D,U+6062,U+60A8,U+611B,U+614B,U+61C2,U+61C9,U+6210,U+6211,U+6216,U+623F,U+6240,U+6241,U+6247,U+624B,U+624D,U+6253,U+6293,U+6295,U+62BD,U+62C4,U+62DB,U+62FF,U+6307,U+6309,U+6340,U+6355,U+6372,U+6380,U+6388,U+6389,U+6392,U+63A0,U+63A5,U+63A7,U+63D0,U+63D2,U+6416,U+642C,U+64AD,U+64C7,U+64CA,U+64CE,U+64D4,U+64E6,U+64EC,U+6536,U+6539,U+653E,U+6557,U+6562,U+6563,U+6574,U+6578,U+6587,U+6599,U+659C,U+65B0,U+65B7,U+65B9,U+65BC,U+65E9,U+6613,U+6642,U+667A,U+6697,U+66AB,U+66F4,U+66F8,U+6700,U+6703,U+6709,U+672A,U+677F,U+679C,U+679D,U+683C,U+6846,U+6848,U+684C,U+689D,U+6982,U+6A19,U+6A23,U+6A5F,U+6A62,U+6A6B,U+6A94,U+6B04,U+6B0A,U+6B21,U+6B62,U+6B65,U+6BB5,U+6BBC,U+6BCB,U+6BCD,U+6BCF,U+6BD4,U+6BDB,U+6C34,U+6C41,U+6C6B,U+6C92,U+6C99,U+6CD5,U+6CE2,U+6CF3,U+6D0B,U+6D6A,U+6D77,U+6D88,U+6DE1,U+6E38,U+6E56,U+6E90,U+6E96,U+6ED1,U+6EFF,U+6F22,U+6F8E,U+700F,U+7063,U+7092,U+70BA,U+70CF,U+7121,U+7136,U+7167,U+71C8,U+71D2,U+71DF,U+7248,U+724C,U+7260,U+7279,U+72C0,U+7336,U+7372,U+7375,U+7389,U+738B,U+73A9,U+73CA,U+73FE,U+7406,U+745A,U+74B0,U+751F,U+7522,U+7528,U+7531,U+7559,U+7565,U+756B,U+758A,U+7626,U+767D,U+767E,U+7686,U+76DB,U+76E3,U+76EE,U+76F4,U+76F8,U+776D,U+77E5,U+77ED,U+77F3,U+7802,U+786C,U+78BC,U+78EF,U+7901,U+795D,U+7965,U+7981,U+798F,U+79D2,U+79FB,U+7A0B,U+7A31,U+7A7A,U+7A84,U+7A97,U+7ACB,U+7AE0,U+7B2C,U+7B49,U+7B54,U+7BA1,U+7BC0,U+7BD9,U+7C43,U+7C64,U+7C89,U+7C92,U+7C97,U+7D05,U+7D0B,U+7D30,U+7D39,U+7D44,U+7D50,U+7D66,U+7D72,U+7D93,U+7DB1,U+7DD2,U+7DDA,U+7E2E,U+7E3D,U+7E6A,U+7F85,U+7FA9,U+7FD2,U+7FFC,U+8001,U+800D,U+805A,U+805E,U+806F,U+8072,U+807D,U+8089,U+80A2,U+80A5,U+80B2,U+80C3,U+80D6,U+80FD,U+8150,U+8166,U+8173,U+81EA,U+8207,U+8208,U+821E,U+822C,U+8239,U+8272,U+82B1,U+82B3,U+82B9,U+82E5,U+83DC,U+83F1,U+842C,U+8457,U+8490,U+849C,U+8655,U+865F,U+87BA,U+87F3,U+8818,U+884C,U+8882,U+88AB,U+88DC,U+88DD,U+88E1,U+88FD,U+8907,U+898B,U+898F,U+8993,U+8996,U+89D2,U+89E3,U+8A08,U+8A18,U+8A2D,U+8A66,U+8A71,U+8A72,U+8A8C,U+8AA0,U+8AA4,U+8AAA,U+8AC7,U+8ACB,U+8AE7,U+8B1B,U+8B6F,U+8B80,U+8B8A,U+8B93,U+8C46,U+8CC0,U+8CC7,U+8CCA,U+8CE3,U+8CF0,U+8D70,U+8D77,U+8DD1,U+8DDD,U+8DDF,U+8DE1,U+8DE4,U+8DEF,U+8EAB,U+8EC0,U+8EDF,U+8F03,U+8F09,U+8F49,U+8FCC,U+8FF0,U+9001,U+900F,U+9010,U+9019,U+901A,U+901F,U+9023,U+9032,U+904E,U+9054,U+905E,U+9069,U+906E,U+9078,U+9084,U+90E8,U+90ED,U+90FD,U+91CB,U+91CC,U+91CD,U+91E3,U+9215,U+92EA,U+9304,U+932F,U+9577,U+9592,U+9593,U+9598,U+9644,U+9650,U+968A,U+968E,U+9694,U+96BB,U+96C6,U+96D9,U+96DC,U+96DE,U+96E2,U+96FB,U+9752,U+975E,U+97ED,U+9802,U+9805,U+9806,U+9810,U+9813,U+9846,U+98A8,U+98DF,U+98E2,U+98EF,U+98FC,U+990A,U+99AC,U+9A5F,U+9AD4,U+9AD8,U+9C2D,U+9C46,U+9E79,U+9EBB,U+9EBC,U+9EC3,U+9ECF,U+9ED1,U+9EDE,U+9F20,U+FF01,U+FF0B,U+FF0F,U+FF1B,U+FF1D,U+FF1F,U+FF5E,U+20547,U+28468}
+
+:root{
+  --black:#111111; --yellow:#FFD400; --white:#FFFFFF; --g1:#2A2A2A; --g2:#F5F5F5; --muted:#9a9a9a;
+  --ok:#1f9d55; --ng:#d64545;
+  --gap:clamp(8px,1.8vmin,22px); --r:clamp(12px,2vmin,22px);
+  --font:"TauhuOo","Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--black);color:var(--white);font-family:var(--font)}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;user-select:none;-webkit-user-select:none}
+button,input,select,textarea,table{font-family:inherit}
+.hc{letter-spacing:-.3em;margin-right:.3em}
+
+/* ── 頂欄 ── */
+.top{flex:0 0 auto;display:flex;align-items:center;gap:var(--gap);padding:clamp(6px,1.4vmin,14px) clamp(10px,2.2vmin,26px);border-bottom:2px solid var(--g1)}
+.qno{flex:0 0 auto;background:var(--yellow);color:var(--black);font-weight:900;font-size:clamp(14px,3vmin,28px);line-height:1;padding:.32em .7em;border-radius:999px;white-space:nowrap}
+.title{flex:1 1 auto;min-width:0;font-weight:900;font-size:clamp(16px,3.4vmin,32px);letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title b{color:var(--yellow)}
+.count{flex:0 0 auto;font-weight:900;font-size:clamp(14px,3vmin,28px);color:var(--yellow);white-space:nowrap;font-variant-numeric:tabular-nums}
+.count small{color:var(--muted);font-size:.7em;margin-left:.15em}
+.tools{flex:0 0 auto;display:flex;gap:clamp(4px,1vmin,10px)}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:clamp(32px,5.4vmin,46px);height:clamp(32px,5.4vmin,46px);padding:0;border-radius:10px;background:var(--black);color:var(--yellow);border:2px solid var(--yellow);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ibtn .qi{width:55%;height:55%}
+.ibtn:hover,.ibtn:focus-visible{background:var(--yellow);color:var(--black);outline:none}
+#tqrf .ex{display:none}#tqrf.on .en{display:none}#tqrf.on .ex{display:inline}
+#sndBtn .ex{display:none}#sndBtn.off .en{display:none}#sndBtn.off .ex{display:inline}
+.bar{flex:0 0 auto;height:clamp(4px,.8vmin,8px);background:var(--g1)}
+.bar i{display:block;height:100%;width:0;background:var(--yellow);transition:width .4s ease}
+body.is-cover .qno,body.is-cover .count,body.is-cover .title{visibility:hidden}
+/* 入口頁：不顯示進度條、換頁鈕、頁面一覽、回入口頁鈕、音效鈕（只能按「開始遊戲」進入） */
+body.is-cover .bar,body.is-cover .nav-btn,body.is-cover #listBtn,body.is-cover #homeBtn,body.is-cover #sndBtn{display:none}
+body.is-cover .nav{border-top-color:transparent}
+@media (max-width:420px){.title{display:none}.top{gap:6px}.count{margin-left:auto}}
+
+/* ── 舞台 ── */
+.stage{flex:1 1 auto;position:relative;min-height:0;container-type:size;z-index:0;isolation:isolate}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.slide.active{opacity:1;pointer-events:auto}
+
+/* ── 共用：卡片、標籤、翻牌 ── */
+.card{position:relative;background:var(--white);color:var(--black);border-radius:var(--r);overflow:hidden;min-height:0;min-width:0}
+.tag{position:absolute;top:0;left:0;background:var(--black);color:var(--yellow);font-weight:900;font-size:clamp(11px,2vmin,19px);line-height:1;padding:.45em .8em;border-bottom-right-radius:calc(var(--r)*.8);white-space:nowrap;z-index:1}
+.box{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;overflow:hidden}
+.fit{font-weight:900;line-height:1.15;white-space:nowrap;text-align:center}
+.fit.pre{white-space:pre}
+.fit.wrap{width:92%;white-space:normal;line-height:1.35}
+.ans{position:relative;border-radius:var(--r);overflow:hidden;min-height:0;min-width:0;background:var(--g1)}
+.ans .val{position:absolute;inset:0;background:var(--white);color:var(--black);border-radius:var(--r);display:flex;flex-direction:column;padding:calc(var(--gap) + 1.4em) var(--gap) var(--gap);opacity:0;transform:scale(.92);transition:opacity .35s ease,transform .35s ease}
+.ans .val>.box{flex:1 1 0}
+.ans .val>.box.sub{flex:.62 1 0;color:#444}
+.ans .val>.box.sub .fit{font-weight:700}
+/* 華語解釋：黃色色塊 */
+.ans .val>.box.zh .fit{background:var(--yellow);color:var(--black);font-weight:900;padding:.06em .5em;border-radius:.22em;line-height:1.25}
+.ans.hap .val{box-shadow:inset 0 0 0 clamp(5px,1vmin,10px) var(--yellow)}
+.ans.hap .val .tag{background:var(--yellow);color:var(--black)}
+.ans.revealed .val{opacity:1;transform:none;animation:pop .5s ease}
+.ans.notag .val{padding-top:var(--gap)}
+@keyframes pop{0%{transform:translateY(16px) scale(.94);opacity:0}100%{transform:none;opacity:1}}
+.flip{position:absolute;inset:0;z-index:2;width:100%;border:0;border-radius:var(--r);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;transition:opacity .3s ease,transform .3s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent;
+  background:var(--g1);color:var(--white);box-shadow:inset 0 0 0 2px #444;padding:4px}
+.ans.hap .flip{background:var(--yellow);color:var(--black);box-shadow:none}
+.flip .big{font-weight:900;font-size:min(9vmin,90px,42cqh);line-height:1;white-space:nowrap}
+.flip .hint{font-size:clamp(10px,1.8vmin,17px);font-weight:700;background:var(--yellow);color:var(--black);padding:.35em .9em;border-radius:999px;white-space:nowrap}
+.ans.hap .flip .hint{background:var(--black);color:var(--yellow)}
+.flip:hover,.flip:focus-visible{outline:none;box-shadow:inset 0 0 0 clamp(4px,.8vmin,7px) var(--yellow)}
+.ans.hap .flip:hover,.ans.hap .flip:focus-visible{box-shadow:inset 0 0 0 clamp(4px,.8vmin,7px) var(--black)}
+.flip:active{transform:scale(.98)}
+.flip.hidden{opacity:0;transform:scale(.9);pointer-events:none}
+.small .flip .big{font-size:clamp(22px,6vmin,60px)}
+.small .flip .hint{display:none}
+@media (max-height:520px){.flip .hint{display:none}}
+.c-btn{display:inline-flex;align-items:center;gap:.45em;white-space:nowrap;font-weight:900;line-height:1;padding:.7em 1.3em;border-radius:14px;border:2px solid var(--yellow);background:var(--yellow);color:var(--black);cursor:pointer;text-decoration:none;transition:transform .15s ease,background .2s ease}
+.c-btn:hover,.c-btn:focus-visible{outline:none;transform:translateY(-2px);background:var(--white);border-color:var(--white);color:var(--black)}
+.c-btn svg{width:1em;height:1em;flex:0 0 auto}
+
+/* ── 封面（自繪） ── */
+.cover{display:grid;grid-template-columns:minmax(0,max-content) auto;justify-content:center;align-items:center;column-gap:clamp(28px,5cqw,110px);padding:clamp(14px,4vmin,56px) clamp(16px,4cqw,72px);overflow:hidden}
+.cover::before{content:"手";position:absolute;right:-.12em;bottom:-.3em;font-size:min(72vmin,620px);font-weight:900;line-height:1;color:var(--white);opacity:.04;pointer-events:none}
+.c-text{position:relative;display:flex;flex-direction:column;gap:clamp(8px,2vmin,22px);min-width:0}
+.c-kicker{align-self:flex-start;font-weight:900;font-size:clamp(12px,2.2vmin,20px);letter-spacing:.2em;color:var(--black);background:var(--yellow);padding:.35em .8em;border-radius:6px;white-space:nowrap}
+.c-title{font-weight:900;font-size:clamp(36px,min(13cqh,6.4cqw),170px);line-height:1.05;letter-spacing:.04em;white-space:nowrap}
+.c-title b{color:var(--yellow)}
+.c-roma{font-size:clamp(16px,min(5cqh,2.7cqw),52px);font-weight:700;color:var(--yellow);letter-spacing:.03em;white-space:nowrap}
+.c-desc{font-size:clamp(13px,min(3.2cqh,1.75cqw),27px);color:#ddd;line-height:1.6;max-width:25em}
+.c-desc em{font-style:normal;color:var(--black);background:var(--yellow);padding:0 .3em;border-radius:4px;font-weight:900;white-space:nowrap}
+.c-actions{display:flex;flex-wrap:wrap;gap:clamp(8px,1.6vmin,16px);margin-top:clamp(4px,1vmin,12px)}
+.cover .c-btn{font-size:clamp(16px,min(4.6cqh,2.6cqw),38px)}
+.c-meta{font-size:clamp(11px,min(2.2cqh,1.2cqw),18px);color:var(--muted);white-space:nowrap}
+.c-art{position:relative;width:min(44cqw,calc(88cqh * 1.333));min-width:0;display:flex;align-items:center;justify-content:center}
+.c-art svg{width:100%;height:auto;aspect-ratio:560/420;display:block;overflow:visible}
+.flow{stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.swipe{animation:swipe 2.4s ease-in-out infinite}
+@keyframes swipe{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-70px)}}
+@media (orientation:portrait){
+  .cover{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);justify-content:stretch;align-items:start;align-content:stretch;row-gap:clamp(10px,2cqh,24px)}
+  .c-art{width:100%;height:100%;min-height:0}
+  .c-art svg{width:auto;height:auto;max-width:100%;max-height:100%}
+  .c-text{align-items:center;text-align:center}
+  .c-kicker{align-self:center}
+  .c-actions{justify-content:center}
+  .c-title{font-size:clamp(34px,13.5cqw,120px)}
+  .c-roma{font-size:clamp(15px,5.4cqw,40px)}
+  .c-desc{font-size:clamp(13px,3.8cqw,22px)}
+  .cover .c-btn{font-size:clamp(16px,5cqw,30px)}
+  .c-meta{font-size:clamp(10px,2.9cqw,16px);white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){.flow,.pulse,.swipe{animation:none}}
+
+/* ── 影片介紹 ── */
+/* YouTube 內嵌播放器 */
+.yt{position:relative;width:100%;aspect-ratio:16/9;background:#000 center/cover no-repeat;border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 clamp(3px,.6vmin,6px) var(--yellow)}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .4s ease}
+.yt.ready iframe{opacity:1}
+/* 播放器就緒前：縮圖＋播放鈕＋「載入中」，不會看到一片黑 */
+.yt::before{content:"";position:absolute;left:50%;top:50%;width:clamp(48px,9cqmin,96px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23111'/%3E%3C/svg%3E") center/60% no-repeat;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.yt::after{content:"影片載入中…";position:absolute;left:50%;bottom:8%;transform:translateX(-50%);font-weight:900;font-size:clamp(11px,2.4cqmin,20px);color:var(--white);background:rgba(17,17,17,.75);padding:.35em .9em;border-radius:999px;white-space:nowrap;animation:blink 1.2s ease-in-out infinite}
+.yt.ready::before,.yt.ready::after{display:none}
+@keyframes blink{50%{opacity:.45}}
+/* v11 滑鼠移到影片上：中央顯示「播放／暫停」大圖示＋提示字，點一下切換（底部 16% 留給 YouTube 控制列） */
+.ytctl{position:absolute;left:0;right:0;top:0;bottom:16%;z-index:2;border:0;padding:0;background:transparent;cursor:pointer;display:none}
+.yt.ready .ytctl{display:block}
+.ytctl .ic{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) scale(.85);display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4cqmin,12px);opacity:0;transition:opacity .18s ease,transform .18s ease;pointer-events:none}
+.ytctl .ic i{display:block;width:clamp(56px,12cqmin,120px);aspect-ratio:1;border-radius:50%;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23111'/%3E%3C/svg%3E") center/58% no-repeat;box-shadow:0 0 0 clamp(3px,.6cqmin,6px) rgba(17,17,17,.85),0 6px 22px rgba(0,0,0,.55)}
+.yt[data-st="play"] .ytctl .ic i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 6h3.6v12H7zM13.4 6H17v12h-3.6z' fill='%23111'/%3E%3C/svg%3E")}
+.ytctl .ic b{font-size:clamp(12px,2.6cqmin,22px);font-weight:900;color:var(--white);background:rgba(17,17,17,.85);padding:.3em .95em;border-radius:999px;white-space:nowrap}
+.ytctl .ic b::after{content:"點一下播放"}
+.yt[data-st="play"] .ytctl .ic b::after{content:"點一下暫停"}
+.ytctl:hover .ic,.ytctl:focus-visible .ic,.yt.flash .ytctl .ic{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.yt[data-st="pause"] .ytctl .ic{opacity:.9;transform:translate(-50%,-50%) scale(1)}
+@media (hover:none){.ytctl:hover .ic{opacity:0}.yt[data-st="pause"] .ytctl .ic,.yt.flash .ytctl .ic{opacity:1}}
+/* ── 頁面一覽 ── */
+#list{position:fixed;inset:0;z-index:50;background:var(--black);display:flex;flex-direction:column;padding:clamp(12px,3vmin,36px);gap:clamp(10px,2vmin,20px)}
+#list[hidden]{display:none}
+.l-head{display:flex;align-items:center;gap:var(--gap)}
+.l-head h2{flex:1;font-size:clamp(20px,4vmin,36px);font-weight:900;letter-spacing:.1em;white-space:nowrap}
+.l-head h2 b{color:var(--yellow)}
+.l-grid{flex:1 1 auto;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(130px,22vmin,210px),1fr));gap:clamp(8px,1.6vmin,16px);align-content:start}
+.l-item{display:flex;align-items:center;gap:.6em;padding:.65em .9em;border-radius:12px;border:2px solid var(--g1);background:var(--g1);color:var(--white);cursor:pointer;font-size:clamp(14px,2.6vmin,22px);font-weight:900;white-space:nowrap;text-align:left;overflow:hidden}
+.l-item span{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:1.8em;height:1.8em;border-radius:999px;background:var(--black);color:var(--yellow);font-size:.75em}
+.l-item:hover,.l-item:focus-visible{outline:none;border-color:var(--yellow)}
+.l-item.cur{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+.l-item.cur span{background:var(--black)}
+.l-sec{grid-column:1/-1;color:var(--yellow);font-weight:900;font-size:clamp(13px,2.2vmin,19px);letter-spacing:.15em;margin-top:.4em;border-bottom:2px solid var(--g1);padding-bottom:.3em}
+
+/* ── 底欄 ── */
+.nav{flex:0 0 auto;display:flex;align-items:center;gap:var(--gap);padding:clamp(6px,1.4vmin,14px) clamp(10px,2.2vmin,26px);border-top:2px solid var(--g1)}
+.nav-btn{flex:1 1 0;justify-content:center;display:inline-flex;align-items:center;gap:.4em;white-space:nowrap;font-weight:900;font-size:clamp(14px,2.8vmin,24px);line-height:1;padding:.6em 1.2em;border-radius:12px;border:2px solid var(--yellow);background:var(--yellow);color:var(--black);cursor:pointer;transition:transform .15s ease,background .2s ease,color .2s ease}
+.nav-btn.ghost{background:var(--black);color:var(--yellow)}
+.nav-btn:hover:not(:disabled),.nav-btn:focus-visible:not(:disabled){outline:none;transform:translateY(-2px);background:var(--white);border-color:var(--white);color:var(--black)}
+.nav-btn:disabled{background:var(--g1);border-color:var(--g1);color:#666;cursor:not-allowed}
+.nav-btn svg{width:1em;height:1em;flex:0 0 auto}
+.copy{margin-left:auto;color:var(--muted);font-size:clamp(10px,1.6vmin,14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+@media (max-width:520px){.nav-btn{padding:.6em .6em}.copy{font-size:10px;white-space:normal;max-width:8.6em;line-height:1.3}}
+.l-head .nav-btn{flex:0 0 auto}
+
+/* ── QR code 全螢幕 ── */
+#tqrfull{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;background:#fff;color:#111;cursor:pointer;padding:1.5vh 2vw 1vh;font-family:var(--font)}
+#tqrfull[hidden]{display:none}
+#tqrfull .qrimg{width:min(96vw,calc(100vh - 64px));aspect-ratio:1}
+#tqrfull .qrimg svg{display:block;width:100%;height:100%}
+#tqrfull .qrft{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px}
+#tqrfull .qrh{grid-column:2;font-size:clamp(12px,1.8vh,18px);color:#777;white-space:nowrap}
+#tqrfull .qrc{grid-column:3;justify-self:end;text-align:right;font-size:clamp(11px,1.5vh,14px);color:#888;line-height:1.5;white-space:nowrap}
+@media (max-width:520px){#tqrfull .qrft{grid-template-columns:1fr;justify-items:center;gap:2px}#tqrfull .qrh,#tqrfull .qrc{grid-column:1}}
+/* ═══ 螃蟹的台語名是啥物part1／part2：內容頁 ═══ */
+.fit.wrap{text-wrap:balance;word-break:keep-all}
+.nb,.hl{white-space:nowrap}
+.ro{font-weight:700}
+.hl{color:var(--yellow)}
+.src{position:absolute;right:var(--gap);bottom:4px;z-index:3;font-size:clamp(10px,1.5vmin,14px);color:var(--muted);text-decoration:none;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+.card .src{color:#666}
+.src:hover{text-decoration:underline}
+.pic{display:block;width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+.hasrc{padding-bottom:calc(var(--gap) + 16px)!important}
+/* 上層遮片「?」：點一下淡出（PPT 淡出 0.5 秒） */
+.cov{position:absolute;inset:0;z-index:2;width:100%;border:0;border-radius:var(--r);cursor:pointer;background:var(--yellow);color:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;-webkit-tap-highlight-color:transparent}
+.cov .big{font-weight:900;font-size:min(20vmin,220px,62cqh);line-height:1}
+.cov .hint{font-size:clamp(11px,2vmin,20px);font-weight:900;background:var(--black);color:var(--yellow);padding:.35em .9em;border-radius:999px;white-space:nowrap}
+.cov:hover,.cov:focus-visible{outline:none;box-shadow:inset 0 0 0 clamp(4px,.8vmin,7px) var(--black)}
+.cov.gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s ease,visibility 0s .5s}
+.noanim,.noanim *{transition:none!important;animation:none!important}
+
+/* 封面 */
+.c-art .panel{position:relative;width:100%;aspect-ratio:560/420;background:var(--yellow);border-radius:clamp(16px,3vmin,34px);overflow:hidden}
+.c-art .chef{position:absolute;left:5%;top:6%;width:46%;height:88%;object-fit:contain}
+.c-art .plate{position:absolute;right:4%;top:6%;width:43%;height:54%;object-fit:contain}
+.c-art .crab{position:absolute;right:18%;top:23.5%;width:14%;height:19%;object-fit:contain}
+.c-art .three{position:absolute;right:3%;bottom:8%;width:46%;text-align:center;color:var(--black);font-weight:900;font-size:clamp(14px,min(4.4cqh,2.2cqw),44px);line-height:1.35;white-space:nowrap}
+.c-art .three span{font-weight:700;font-size:.82em}
+.cover::before{content:attr(data-g)}
+@media (orientation:portrait){.c-art .panel{width:auto;height:100%;max-width:100%}.c-art .three{font-size:clamp(13px,4.4cqw,36px)}}
+
+/* 三類比較 */
+.kind{display:grid;gap:var(--gap);padding:var(--gap);grid-template-rows:minmax(0,.17fr) minmax(0,1fr)}
+.kind .hd{background:var(--yellow);color:var(--black);border-radius:var(--r)}
+.kind .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);min-height:0}
+.kind .card{display:grid;grid-template-rows:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,.62fr) minmax(0,.62fr) minmax(0,1.35fr);padding:calc(var(--gap)*.7)}
+.kind .ro{color:#444}
+.kind .t{background:#eee;border-radius:.6em;margin:3px 0}
+
+/* 選擇題 */
+.qz{display:grid;gap:var(--gap);padding:var(--gap);grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,.33fr);grid-template-areas:"pic ops" "exp ops"}
+.qz .pc{grid-area:pic;padding:calc(var(--gap) + 1.2em) var(--gap) var(--gap)}
+.qz .tag{font-size:clamp(14px,3.4vmin,34px)}
+.ring{position:absolute;right:calc(var(--gap)*.7);top:calc(var(--gap)*.7);z-index:1;width:clamp(44px,11vmin,112px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--yellow) calc(var(--p,1)*360deg),#ddd 0);display:flex;align-items:center;justify-content:center;opacity:.35;transition:opacity .3s}
+.ring::before{content:"";position:absolute;inset:11%;border-radius:50%;background:var(--black)}
+.ring b{position:relative;color:var(--yellow);font-weight:900;font-size:clamp(20px,5.4vmin,56px);line-height:1;font-variant-numeric:tabular-nums}
+.ring.run{opacity:1}
+.ops{grid-area:ops;display:grid;grid-template-rows:repeat(var(--n,8),minmax(0,1fr));gap:calc(var(--gap)*.55);min-height:0}
+.op{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:.5em;border:2px solid var(--g1);background:var(--g1);color:var(--white);border-radius:calc(var(--r)*.8);padding:0 .5em;cursor:pointer;min-height:0;min-width:0;overflow:hidden;font-size:16px;transition:background .5s,border-color .5s,color .5s;-webkit-tap-highlight-color:transparent}
+.op .ol{display:inline-flex;align-items:center;justify-content:center;width:min(6vmin,52px,6.4cqh);aspect-ratio:1;border-radius:50%;background:var(--yellow);color:var(--black);font-weight:900;font-size:min(3.6vmin,30px,4cqh);transition:.5s}
+.op .lay{position:relative;height:100%;min-width:0}
+.op .lay>.box{position:absolute;inset:0;justify-content:flex-start;transition:opacity .5s ease}
+.op .tai{opacity:0}
+.qz.tai .op .zh{opacity:0}.qz.tai .op .tai{opacity:1}
+.op .fit{text-align:left}
+.op .ro{font-size:.86em;margin-left:.3em}
+.op:hover,.op:focus-visible{outline:none;border-color:var(--yellow)}
+/* v2 雙數（B D F H）用白底，跟單數隔開較好讀 */
+.op:nth-child(even){background:var(--white);border-color:var(--white);color:var(--black)}
+.op:nth-child(even):hover,.op:nth-child(even):focus-visible{border-color:var(--yellow)}
+/* v2 答毋著＝紅底白字；答著＝青底白字 */
+.ops .op.wrong,.ops .op.wrong:hover{background:#C62828;border-color:#C62828;color:#fff}
+.ops .op.right,.ops .op.right:hover{background:#15803D;border-color:#15803D;color:#fff}
+.op.wrong .ol{background:#fff;color:#C62828}
+.op.right .ol{background:#fff;color:#15803D}
+.exp{grid-area:exp;display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--gap)*.6);min-height:0}
+.exp button{border:0;border-radius:var(--r);background:var(--yellow);color:var(--black);font-weight:900;font-size:clamp(14px,3.2vmin,32px);line-height:1.15;padding:0 .55em;cursor:pointer;writing-mode:vertical-rl;letter-spacing:.12em;white-space:nowrap}
+.exp button:hover,.exp button:focus-visible{outline:none;background:var(--white)}
+.exp .slot{position:relative;border-radius:var(--r);background:#1c1c1c;min-width:0}
+.exp .tx{position:absolute;inset:0;border-radius:var(--r);background:var(--white);color:var(--black);display:grid;grid-template-rows:minmax(0,2fr) minmax(0,1fr);padding:.3em .8em;visibility:hidden}
+.exp .tx .box:last-child{color:#555}
+.exp .tx .box:last-child .fit{font-weight:700}
+.wipe{clip-path:inset(0 100% 0 0)}
+.wipe.on{visibility:visible!important;clip-path:inset(0 0 0 0);transition:clip-path .5s linear}
+@media (orientation:portrait){
+  .qz{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.05fr) minmax(0,.34fr) minmax(0,1.15fr);grid-template-areas:"pic" "exp" "ops"}
+  .ops{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(calc(var(--n,8)/2),minmax(0,1fr));grid-auto-flow:column}
+  .op{padding:0 .35em;gap:.35em}
+  .op .tai .fit{line-height:1.2}.op .tai .ro{display:block;margin:0}
+}
+
+/* 寫台語正字：八格 */
+.wr{display:grid;gap:calc(var(--gap)*.8);padding:var(--gap);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+.wr .card{display:grid;grid-template-rows:minmax(0,1.9fr) minmax(0,1fr);padding:calc(var(--gap)*.4)}
+.wr .no{position:absolute;left:6px;top:6px;z-index:1;width:1.7em;height:1.7em;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(13px,2.8vmin,28px)}
+.wr .nm{position:relative;background:#eee;border-radius:.5em;min-width:0;min-height:0;display:flex;container-type:size}
+.wr .nm .box{flex:1;padding:0 .3em}
+.wr .nm .ro{font-size:.84em;margin-left:.3em}
+.wr .cov{border-radius:.5em}
+.wr .cov .big{font-size:min(6vmin,54px,80cqh)}
+/* PPT「壓縮」離開：1 秒內縮扁並淡出 */
+.wr .cov.gone{animation:squash 1s ease;transition:none}
+@keyframes squash{from{transform:none;opacity:1;visibility:visible}to{transform:scaleX(0);opacity:0;visibility:visible}}
+.wr .mid{background:var(--yellow);color:var(--black);border-radius:var(--r)}
+@media (orientation:portrait){.wr .nm .ro{display:block;margin:0}.wr .card{grid-template-rows:minmax(0,1.35fr) minmax(0,1fr)}}
+
+/* 影片 */
+.vd{--ih:clamp(28px,6.4vmin,60px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--gap);padding:var(--gap)}
+/* v3 橫式：片名、來源、長度移到頂欄，整個舞台讓給影片；直式（手機）版面有空，留在影片下面 */
+.vd .yt{width:min(100%,calc((100cqh - 2*var(--gap)) * 16 / 9));flex:0 0 auto}
+.vd .inf{width:100%;flex:0 0 auto}
+@media (orientation:landscape){.slide.vd .inf{display:none}.vd{padding-top:calc(var(--gap)*.8);padding-bottom:calc(var(--gap)*.8)}.vd .yt{width:min(100%,calc((100cqh - 1.6*var(--gap)) * 16 / 9))}}
+.vinf{display:none}
+@media (orientation:landscape){body.vid .title{display:none}body.vid .vinf{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:.6em;white-space:nowrap;overflow:hidden;font-size:clamp(16px,3.6vmin,38px);font-weight:900}}
+.vinf a{flex:0 0 auto;font-size:.6em;color:var(--yellow);background:var(--g1);border-radius:999px;padding:.35em .85em;text-decoration:none}
+.vinf a:hover,.vinf a:focus-visible{background:var(--yellow);color:var(--black);outline:none}
+.vd .inf{height:var(--ih);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--gap);align-items:stretch}
+.vd .chip{display:flex;align-items:center;background:var(--g1);color:var(--yellow);border-radius:999px;padding:0 .9em;font-weight:900;font-size:clamp(12px,2.4vmin,24px);white-space:nowrap;text-decoration:none}
+.vd a.chip:hover{background:var(--yellow);color:var(--black)}
+@media (orientation:portrait){.vd .inf{height:auto;grid-template-columns:auto auto;justify-content:center}.vd .inf .box{grid-column:1/-1;grid-row:1;height:clamp(34px,9cqw,64px)}.vd .chip{padding:.4em .9em}}
+
+/* 緊問快回 */
+.ask{display:grid;gap:var(--gap);padding:var(--gap);grid-template-rows:auto minmax(0,.62fr) minmax(0,1fr)}
+.ask .kick{justify-self:center;display:flex;align-items:center;gap:.4em;background:var(--yellow);color:var(--black);font-weight:900;font-size:clamp(15px,3.6vmin,38px);line-height:1;padding:.35em .9em;border-radius:999px;white-space:nowrap}
+.ask .kick svg{width:1.1em;height:1.1em}
+.ask .an{position:relative;border-radius:var(--r);background:var(--white);color:var(--black);min-height:0;min-width:0;container-type:size}
+.ask .its{position:absolute;inset:0;display:flex;gap:var(--gap);padding:calc(var(--gap)*.8) var(--gap)}
+.it{flex:1 1 0;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,.24fr);gap:4px}
+.it.solo{grid-template-rows:minmax(0,1fr)}
+.it .lb{background:var(--black);color:var(--white);border-radius:.5em;padding:0 .4em}
+.it .lb .ro{font-size:.88em;margin-left:.3em}
+.tx1{flex:1 1 0;min-width:0}
+.tx1.nar{flex:.62 1 0}
+.tx1 .box{height:100%}
+.tx1 .fit{text-align:left;line-height:1.45}
+.tx1.c .fit{text-align:center}
+@media (orientation:portrait){.it .lb .ro{display:block;margin:0}.it{grid-template-rows:minmax(0,1fr) minmax(0,.3fr)}.it.solo{grid-template-rows:minmax(0,1fr)}.ask .kick{font-size:clamp(16px,5.4vw,34px)}.ask{grid-template-rows:auto minmax(0,.7fr) minmax(0,1fr)}}
+
+/* 萬里蟹 */
+.wl{display:grid;gap:var(--gap);padding:var(--gap);grid-template-rows:minmax(0,.26fr) minmax(0,1fr) minmax(0,.38fr)}
+.wl .ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:var(--gap);padding:var(--gap)}
+.wl .ns{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:var(--gap);container-type:size}
+.wl .ns .card{display:grid;grid-template-rows:minmax(0,1.3fr) minmax(0,1fr);padding:.3em}
+.wl .ns .ro{color:#444}
+
+/* 整頁圖 */
+.im{display:grid;gap:var(--gap);padding:var(--gap);grid-template-rows:minmax(0,1fr)}
+.im.tt{grid-template-rows:minmax(0,.2fr) minmax(0,1fr)}
+.im .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:var(--gap);min-height:0;padding:var(--gap)}
+@media (orientation:portrait){.im .two{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}}
+/* 疊圖：點一下掀掉上面一張 */
+.lay4{position:relative;cursor:pointer;min-height:0;background:#000;border-radius:var(--r);overflow:hidden}
+.lay4 img{position:absolute;inset:0;background:#000;transition:opacity .5s ease}
+.lay4 img.off{opacity:0}
+.lay4 .cnt{position:absolute;right:10px;top:10px;background:var(--yellow);color:var(--black);font-weight:900;font-size:clamp(13px,2.6vmin,26px);padding:.25em .8em;border-radius:999px}
+
+/* 分類圖：六步擦出 */
+.ch{padding:var(--gap)}
+.ch .g{position:relative;width:100%;height:100%;cursor:pointer}
+.nd{position:absolute;display:grid;grid-template-rows:minmax(0,1.15fr) minmax(0,1fr);border-radius:clamp(6px,1.2vmin,14px);padding:.15em .3em;min-width:0;min-height:0}
+.nd .fit{line-height:1.12}
+.nd.w{background:var(--black);color:var(--yellow);box-shadow:inset 0 0 0 3px var(--yellow)}
+.nd.a{background:var(--yellow);color:var(--black)}
+.nd.b{background:var(--white);color:var(--black)}
+.nd.o{background:#3a3a3a;color:var(--white)}
+.nd.m{background:var(--black);color:var(--white);box-shadow:inset 0 0 0 3px var(--white)}
+.nd.wipe{visibility:hidden}
+.box53{position:absolute;border:clamp(3px,.6vmin,6px) dashed #ff5a5a;border-radius:12px;transform:scale(0);opacity:0;pointer-events:none}
+.box53.on{transform:none;opacity:1;transition:transform .5s ease,opacity .5s ease}
+@media (orientation:portrait){
+  .ch .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr));gap:6px;
+   grid-template-areas:"sal sal sal sal" "tsim tsim tshih tshih" "st st sann sann" "tshai tshai hue hue" "tshu tshu . ." "ang ang . ." "hai sua tua peh" "tsiann tsiann tsiann tsiann" "moo moo moo moo" "tai tai siong siong"}
+  .nd{position:static;grid-area:var(--ar);width:auto!important;height:auto!important}
+  .box53{display:none}
+  .g.mark .wan{outline:4px dashed #ff5a5a;outline-offset:-2px}
+  .g.mark .wan.on{clip-path:none}
+}
+
+/* 俗語 */
+.pv{display:grid;gap:var(--gap);padding:var(--gap);grid-template-rows:minmax(0,1.25fr) minmax(0,.72fr) minmax(0,.5fr)}
+.pv .hd{background:var(--yellow);color:var(--black);display:grid;grid-template-rows:minmax(0,1.5fr) minmax(0,.8fr);padding:calc(var(--gap)*.6) var(--gap);border-radius:var(--r);position:relative}
+.pv .ex1{background:var(--g1);border-radius:var(--r);padding:.4em 1em}
+.pv .ex1 .fit{font-weight:700;line-height:1.5}
+.pv .eg{background:var(--white);color:var(--black);border-radius:var(--r);display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);gap:var(--gap);align-items:center;padding:0 var(--gap);min-height:0}
+.pv .eg>b{background:var(--black);color:var(--yellow);font-size:clamp(13px,2.8vmin,28px);padding:.3em .7em;border-radius:999px;white-space:nowrap}
+.pv .eg .box{height:100%}
+.pv.au .hd{padding-right:calc(var(--gap)*2 + clamp(40px,9vmin,92px))}
+.spk{width:clamp(40px,9vmin,92px);aspect-ratio:1;border:0;border-radius:50%;background:var(--black);color:var(--yellow);cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.spk svg{width:56%;height:56%}
+.pv .hd .spk{position:absolute;right:var(--gap);top:50%;transform:translateY(-50%)}
+.pv .eg .spk{width:clamp(34px,7vmin,68px)}
+.spk:hover,.spk:focus-visible{outline:none;box-shadow:0 0 0 4px var(--white),0 0 0 7px var(--black)}
+.spk.on{background:var(--ng);color:var(--white)}
+@media (orientation:portrait){.pv{grid-template-rows:minmax(0,1fr) minmax(0,.95fr) minmax(0,.6fr)}.pv .eg{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);padding:var(--gap)}.pv .eg>b{justify-self:start}.pv .eg .box{grid-column:1/-1;grid-row:2}}
+/* 封面臺羅較長：縮到一行放得下 */
+.c-roma{font-size:clamp(13px,min(3.9cqh,1.95cqw),40px)}
+@media (orientation:portrait){.c-roma{font-size:clamp(11px,4.1cqw,34px)}}
+@media (max-width:360px){.top{gap:4px;padding-left:6px;padding-right:6px}.tools{gap:3px}.ibtn{width:27px;height:27px;border-radius:7px}.qno{font-size:12px;padding:.32em .5em}.count{font-size:12px}}
+/* 台視影片不開放內嵌：封面圖，點了另開 YouTube */
+.yt.ext{display:block;cursor:pointer;text-decoration:none}
+.yt.ext::after{content:"點一下，去 YouTube 播放";animation:none;font-size:clamp(13px,3.4cqmin,30px);background:var(--black);color:var(--yellow)}
+.yt.ext:hover,.yt.ext:focus-visible{outline:none;box-shadow:0 0 0 clamp(4px,.9vmin,9px) var(--white)}
+/* v2 本機影片（從資料夾直接開網頁時） */
+.yt video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+/* part2：一題多張照片，按「說明」掀開 */
+.stk{position:relative;width:100%;height:100%;min-height:0}
+.stk img{position:absolute;inset:0;transition:opacity .5s ease}
+.stk img.off{opacity:0}
+/* 寫正字六格（遮片淡出，袂縮扁） */
+.wr.n6{grid-template-rows:repeat(2,minmax(0,1fr))}
+.wr.n6 .card{grid-template-rows:minmax(0,3fr) minmax(0,1fr)}
+.wr.n6 .cov.gone{animation:none;transition:opacity .5s ease,visibility 0s .5s}
+@media (orientation:portrait){.wr.n6{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.wr.n6 .card{grid-template-rows:minmax(0,2fr) minmax(0,1fr)}}
+/* 排大細 */
+.od{display:grid;gap:calc(var(--gap)*.8);padding:var(--gap);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr)}
+.od .card{padding:calc(var(--gap)*.4)}
+.od .card .box{height:100%}
+.od .no{position:absolute;left:6px;top:6px;z-index:1;width:1.7em;height:1.7em;border-radius:50%;background:var(--yellow);color:var(--black);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(13px,2.8vmin,28px)}
+.od .md{grid-column:1/-1;position:relative;display:grid;gap:calc(var(--gap)*.6);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);container-type:size}
+.od .nm{background:var(--white);color:var(--black);border-radius:.5em;min-width:0;min-height:0;display:grid;padding:0 .4em}
+.od .nm .ro{margin-left:.35em}
+.od .as{grid-column:1/-1;color:var(--yellow)}
+.od .cov .box{flex:1 1 0;width:100%;min-height:0;padding:0 .5em}
+.od .cov .hl{color:var(--ng)}
+.od .cov{inset:-2px;width:auto;border-radius:.4em}
+.od .cov .hint{margin-bottom:.8em}
+@media (orientation:portrait){.od .nm .ro{display:block;margin:0}.od{grid-template-rows:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}}
+/* 答案有兩張照片、一塊名牌 */
+.it.duo .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:var(--gap);min-height:0}
+/* 封面 part2：海沙埔 */
+.c-art .beach{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+/* 下載學習單鈕：頂欄多一顆，窄手機縮小 */
+@media (max-width:400px){.top{gap:4px;padding-left:6px;padding-right:6px}.tools{gap:3px}.ibtn{width:30px;height:30px;border-radius:8px}.qno{font-size:13px;padding:.32em .5em}.count{font-size:13px}}
+@media (max-width:360px){.tools{gap:2px}.ibtn{width:25px;height:25px;border-width:1.5px;border-radius:6px}.qno{font-size:11px}.count{font-size:11px}}
+/* 真．魷魚遊戲 */
+.wr.plain .card{grid-template-rows:minmax(0,1fr)!important}
+.im .capt{position:absolute;left:50%;bottom:calc(var(--gap)*2.4);transform:translateX(-50%);background:var(--black);color:var(--yellow);font-weight:900;font-size:clamp(24px,8vmin,90px);line-height:1.2;padding:.2em .7em;border-radius:.35em;white-space:nowrap}
+.tagp{position:relative;justify-self:center;align-self:center;container-type:inline-size;aspect-ratio:var(--ar);width:min(100%,calc((100cqh - 3*var(--gap) - 16px)*var(--ar)));background:#fff;border-radius:var(--r);overflow:hidden}
+.tagp .tg{position:absolute;bottom:1.5%;transform:translateX(-50%);background:var(--yellow);color:var(--black);font-weight:900;font-size:3.6cqw;line-height:1.3;padding:.05em .35em;border-radius:.3em;white-space:nowrap}
+.sq{display:grid;grid-template-rows:minmax(0,1.5fr) minmax(0,.62fr) minmax(0,.4fr);gap:var(--gap);padding:var(--gap)}
+.sq .row{background:var(--yellow);border-radius:var(--r);display:flex;align-items:flex-end;justify-content:center;padding:var(--gap);min-height:0}
+.sq .row i{width:var(--w);aspect-ratio:1;max-height:100%}
+.sq .sub2{color:var(--yellow)}
+.qr2{display:grid;grid-template-columns:minmax(0,.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:var(--gap);min-height:0}
+.qr2 .card{padding:calc(var(--gap)*.4)}
+.its .tr{flex:1;min-width:0;display:grid;grid-template-rows:minmax(0,1.25fr) minmax(0,1fr)}
+.c-art .beach{border-radius:inherit}
+@media (orientation:portrait){.sq{grid-template-rows:auto minmax(0,.3fr) minmax(0,.2fr);align-content:center}.sq .row{padding:calc(var(--gap)*3) var(--gap)}
+  .qr2{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.ask:has(.qr2){grid-template-rows:auto minmax(0,1.1fr) minmax(0,1fr)}}
+
+</style>
+<style id="thk-css">
+/* 學思達講義／A3 海報 下載預覽（add_dl.py）© 2026 詹宗龍（臺中明道中學） */
+#thk{position:fixed;inset:0;z-index:2147483000;background:#111;color:#fff;display:flex;flex-direction:column;gap:clamp(6px,1.4vmin,12px);padding:clamp(8px,1.6vmin,16px);font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;box-sizing:border-box}
+#thk[hidden]{display:none}
+#thk *{box-sizing:border-box}
+#thk .thk-bar{display:flex;align-items:center;gap:clamp(6px,1.2vmin,12px);flex-wrap:nowrap;min-width:0}
+#thk .thk-tabs{display:flex;gap:6px;flex:0 1 auto;min-width:0}
+#thk .thk-tab{text-decoration:none;border:2px solid #FFD400;background:transparent;color:#FFD400;border-radius:999px;padding:.35em .9em;font:inherit;font-weight:900;font-size:clamp(13px,2.2vmin,19px);white-space:nowrap;cursor:pointer}
+#thk .thk-tab[aria-selected="true"]{background:#FFD400;color:#111}
+#thk .thk-ttl{flex:1 1 auto;min-width:0;font-weight:900;font-size:clamp(14px,2.4vmin,22px);color:#FFD400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#thk .thk-dl{flex:0 0 auto;display:inline-flex;align-items:center;gap:.4em;border:0;border-radius:999px;background:#FFD400;color:#111;font:inherit;font-weight:900;font-size:clamp(13px,2.2vmin,19px);padding:.45em 1em;white-space:nowrap;cursor:pointer}
+#thk .thk-dl svg{width:1.1em;height:1.1em}
+#thk .thk-x{flex:0 0 auto;width:clamp(34px,5.6vmin,46px);height:clamp(34px,5.6vmin,46px);border:2px solid #fff;border-radius:50%;background:transparent;color:#fff;font-size:clamp(18px,3vmin,26px);line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#thk .thk-body{position:relative;flex:1 1 auto;min-height:0;overflow:auto;background:#2A2A2A;border-radius:12px;display:flex;justify-content:center;align-items:flex-start;padding:clamp(8px,2vmin,24px)}
+#thk .thk-body img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.5);cursor:zoom-in;margin:auto}
+#thk .thk-body.thk-multi{flex-direction:column;justify-content:flex-start;align-items:center;gap:clamp(8px,2vmin,24px)}
+#thk .thk-body.thk-multi img{flex:0 0 auto;margin:0 auto}
+#thk .thk-body.thk-multi img{aspect-ratio:210/297}
+#thk .thk-body.thk-wide{padding:0 clamp(0px,1.2vw,24px)}
+#thk .thk-body.thk-wide.thk-zoom.thk-zoom img{width:100%}   /* 講義預設滿版寬（老師 2026-12-16）；點圖縮成整頁 */
+#thk .thk-body.thk-zoom img{max-height:none;width:min(100%,1240px);cursor:zoom-out;margin:0 auto}
+#thk .thk-bar,#thk .thk-note{flex:0 0 auto}   /* 大圖時不可被壓扁 */
+#thk .thk-note{color:#bbb;font-size:clamp(11px,1.8vmin,15px);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){#thk .thk-ttl{display:none}#thk .thk-tabs{flex:1 1 auto}#thk .thk-tab{padding:.35em .6em}#thk .thk-dl{padding:.45em .7em}}
+@media (max-width:560px){#thk .thk-tab .tl{display:none}}    /* 附件名稱：講義(小組)、講義(個人)、A3 海報、簡報(小組)、簡報(個人)（老師 2026-12-17） */
+@media (max-width:480px){#thk .thk-bar,#thk .thk-tabs{gap:4px}#thk .thk-tab,#thk .thk-dl{font-size:12px}#thk .thk-tab{padding:.35em .45em;border-width:1.5px}#thk .thk-dl{padding:.45em .6em;margin-left:auto}#thk .thk-dl .dw{display:none}}
+@media (max-width:560px){#thk .thk-bar:has(.thk-tab:nth-child(4)){flex-wrap:wrap}#thk .thk-bar:has(.thk-tab:nth-child(4)) .thk-tabs{order:3;flex:1 0 100%}#thk .thk-tab:nth-child(4),#thk .thk-tab:has(~.thk-tab:nth-child(4)){flex:1 1 auto;text-align:center}#thk .thk-bar:has(.thk-tab:nth-child(4)) .thk-dl{margin-left:auto}}   /* 四個以上分頁：手機分頁自成一列 */
+@media (max-width:820px){#thk .thk-bar:has(.thk-tab:nth-child(5)){flex-wrap:wrap}#thk .thk-bar:has(.thk-tab:nth-child(5)) .thk-tabs{order:3;flex:1 0 100%}#thk .thk-bar:has(.thk-tab:nth-child(5)) .thk-tab{flex:1 1 auto;text-align:center;padding-left:.45em;padding-right:.45em}#thk .thk-bar:has(.thk-tab:nth-child(5)) .thk-ttl{display:block}}   /* 五個分頁（小組、個人各有講義與簡報）：平板以下分頁自成一列 */
+@media (max-width:380px){#thk .thk-bar:has(.thk-tab:nth-child(5)) .thk-tabs{flex-wrap:wrap}#thk .thk-bar:has(.thk-tab:nth-child(5)) .thk-ttl{display:none}}
+/* 2026-12-18 透明文字層（textlayer.py）：可圈選、複製講義文字 */
+#thk .tl{position:absolute;overflow:hidden;line-height:1;container-type:inline-size;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}#thk .tl>div{position:absolute;white-space:pre;transform-origin:0 0;color:transparent;cursor:text}#thk .tl>a.lk{position:absolute;display:block;cursor:pointer;border-radius:4px}#thk .tl>a.lk:hover,#thk .tl>a.lk:focus-visible{outline:3px solid #FFD400;background:rgba(255,212,0,.18)}#thk .tl ::selection{background:rgba(0,95,255,.32);color:transparent}@media print{#thk .tl{display:none}}
+#thk .tl,#thk .tl *{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}   /* 網頁本身禁選字，預覽的講義文字例外 */
+</style>
+</head>
+<body class="is-cover">
+  <header class="top">
+    <span class="qno" id="qno">詞彙 1</span>
+    <span class="title">真．<b>魷魚遊戲</b></span>
+    <span class="vinf" id="vinf"></span>
+    <span class="count" id="count">1<small>/44</small></span>
+    <span class="tools">
+      <button type="button" class="ibtn" id="homeBtn" title="回入口頁" aria-label="回入口頁"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 4 4 9l5 5M4 9h10.5a5.5 5.5 0 0 1 0 11H10"/></svg></button>
+      <button type="button" class="ibtn" id="sndBtn" title="音效：開" aria-label="音效：開"><svg class="qi en" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><svg class="qi ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3zm13.6-.4 1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z"/></svg></button>
+      <button type="button" class="ibtn" id="listBtn" title="頁面一覽" aria-label="頁面一覽"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h3v3H3zm5 0h13v3H8zM3 10.5h3v3H3zm5 0h13v3H8zM3 17h3v3H3zm5 0h13v3H8z"/></svg></button>
+      <a class="ibtn" id="siteBtn" href="https://sites.google.com/ms.mingdao.edu.tw/tsiam" target="_blank" rel="noopener" title="宗龍的台語課網站" aria-label="宗龍的台語課網站"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></a>
+      <button type="button" class="ibtn" id="tqrf" title="全螢幕" aria-label="全螢幕"><svg class="qi en" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h7v2.5H5.5V10H3zm11 0h7v7h-2.5V5.5H14zM3 14h2.5v4.5H10V21H3zm15.5 0H21v7h-7v-2.5h4.5z"/></svg><svg class="qi ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 3H10v7H3V7.5h4.5zM14 3h2.5v4.5H21V10h-7zM3 14h7v7H7.5v-4.5H3zm11 0h7v2.5h-4.5V21H14z"/></svg></button>
+      <button type="button" class="ibtn" id="tqrb" title="全螢幕顯示本網頁 QR code" aria-label="全螢幕顯示本網頁 QR code"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm3-3h2v3h-2zm-6 6h3v2h-3zm5 0h3v2h-3z"/></svg></button><button type="button" class="ibtn" id="thkb" title="學習單（預覽、下載 PDF）" aria-label="學習單（預覽、下載 PDF）"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10.5l5 5 5-5M4 16.5V20h16v-3.5"/></svg></button>
+    </span>
+  </header>
+  <div class="bar"><i id="bar"></i></div>
+
+  <main class="stage" id="stage"></main>
+
+  <nav class="nav">
+    <button class="nav-btn ghost" id="prevBtn" onclick="goPrev()"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 4.6 17 6.2 11.2 12l5.8 5.8-1.6 1.6L8 12z"/></svg><span id="prevT">上一頁</span></button>
+    <button class="nav-btn" id="nextBtn" onclick="goNext()"><span id="nextT">下一頁</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.6 4.6 7 6.2 12.8 12 7 17.8l1.6 1.6L16 12z"/></svg></button>
+    <span class="copy">© 2026 詹宗龍（臺中明道中學）</span>
+  </nav>
+
+  <div id="list" hidden role="dialog" aria-label="頁面一覽">
+    <div class="l-head"><h2>頁面<b>一覽</b></h2><button type="button" class="nav-btn ghost" id="listClose">關閉</button></div>
+    <div class="l-grid" id="listGrid"></div>
+  </div>
+
+<script>
+/* ===== 資料（自 PPT「真．魷魚遊戲1150605」逐頁轉入；p＝原投影片頁次） ===== */
+// 選項 A–F：華語、台語漢字、臺羅、補充
+const OPT = [
+  ['花枝=烏賊=墨魚', '墨賊仔', 'ba̍k-tsa̍t-á', ''], ['軟絲', '軟絲仔', 'nńg-si-á', ''],
+  ['小卷=小管', '小管仔', 'sió-kńg-á', ''], ['魷魚', '鰇魚', 'jiû/liû-hû', ''],
+  ['透抽=中卷', '透抽', 'thàu-thiu', ''], ['章魚', '石距', 'tsio̍h-kī/kū', '']];
+const N = {   // 圖片與名牌
+  bak: ['bak-tsat', '墨賊仔', 'ba̍k-tsa̍t-á'], nng: ['nng-si', '軟絲仔', 'nńg-si-á'], sio: ['sio-kng', '小管仔', 'sió-kńg-á'],
+  jiu: ['jiu-hu', '鰇魚', 'jiû/liû-hû'], thau: ['thau-thiu', '透抽', 'thàu-thiu'], tsioh: ['tsioh-ki', '石距', 'tsio̍h-kī/kū'] };
+const img = n => ({ k: 'img', n }), txt = (t, c) => ({ k: 'txt', t, c }), tr = (t, r) => [{ k: 'tr', t, r }], HT = '華語翻台語';
+const DECK = [
+  { t: 'pic', p: 1, lab: '假魷魚', name: '假‧魷魚遊戲', im: ['fake'], cap: '假‧魷魚遊戲', src: 'https://www.businesstoday.com.tw/article/category/183008/post/202202240028/1' },
+  { t: 'squids', p: 2, lab: '真鰇魚', name: '真‧魷魚遊戲' },
+  { t: 'write', p: 3, lab: '六種', name: '頭足類六兄弟', plain: 1, c: ['tsioh', 'sio', 'jiu', 'bak', 'nng', 'thau'], no: [1, 2, 3, 4, 5, 6] },
+  { t: 'quiz', p: 4, no: 1, pic: 'jiu-hu', ans: 3, tw: '體型上大，翼是三角形的', zh: '(體型最大，鰭是三角形)' },
+  { t: 'quiz', p: 5, no: 2, pic: 'bak-tsat', ans: 0, tw: '身軀圓肥有紋路，翼略仔波浪形，身軀內面有𠕇殼', zh: '(身體圓胖有紋路，鰭有點波浪狀，體內有硬殼)' },
+  { t: 'quiz', p: 6, no: 3, pic: 'nng-si', ans: 1, tw: '體型比墨賊仔較細隻，生做長篙圓的樣，身軀內面無𠕇殼', zh: '(比花枝小，體型橢圓形，體內無硬殼)' },
+  { t: 'quiz', p: 7, no: 4, pic: 'thau-thiu', ans: 4, tw: '體型瘦長，翼是麻芳斜的形', zh: '(身體細長，身體是大菱形)' },
+  { t: 'quiz', p: 8, no: 5, pic: 'sio-kng', ans: 2, tw: '猶未大隻的透抽，通常未滿15公分', zh: '(透抽=中卷小時候，指15公分以下)' },
+  { t: 'quiz', p: 9, no: 6, pic: 'tsioh-ki', ans: 5, tw: '頭大粒，有八肢跤', zh: '(頭大，有八隻腳)' },
+  { t: 'write', p: 10, lab: '寫正字', name: '請寫台語正字', c: ['thau', 'nng', 'jiu', 'tsioh', 'bak', 'sio'], no: [1, 2, 3, 4, 5, 6] },
+  { t: 'video', p: 11, id: '4dGmXZu1MgY', ti: '魷魚、中卷、花枝、軟絲？動畫教你懂', ch: '聯合報 UDN', len: '00’46', step: 1 },
+  { t: 'ask', p: 12, q: '佗一隻的特徵是|「{sann-kak-hîng}」？', a: [img('jiu')] },
+  { t: 'ask', p: 13, q: '拄才紹介的「{tn̂g-ko-înn}」按怎寫|伊的華語翻譯叫啥？', a: [txt('長篙圓；橢圓|tn̂g-ko-înn', 'c')] },
+  { t: 'ask', p: 14, q: '佗一隻的特徵是|「{tn̂g-ko-înn}」？', a: [img('nng')] },
+  { t: 'ask', p: 15, q: '拄才紹介的「{muâ-phang-tshua̍h}」|按怎寫，伊的華語翻譯叫啥？', a: [txt('麻芳斜；菱形|muâ-phang-tshua̍h', 'c')] },
+  { t: 'ask', p: 16, q: '佗一隻的特徵是|「{muâ-phang-tshua̍h}」？', a: [img('thau'), img('sio')] },
+  { t: 'ask', p: 17, q: '{ba̍k-tsa̍t-á}佮{nńg-si-á}|有佗4个所在無仝', a: [img('bak'), txt('1. 紋路|2. 𠕇殼|3. 目睭|4. 體形', 'nar'), img('nng')] },
+  { t: 'ask', p: 18, q: '佗一隻體形上大？|長度有法度生偌長？', a: [img('jiu'), txt('20公尺', 'c')] },
+  { t: 'pic', p: 19, lab: '大集合', name: '頭足類兄弟姊妹大集合', im: ['family'] },
+  { t: 'pic', p: 20, lab: '按怎分', name: '透抽、魷魚這樣分', im: ['compare'], src: 'https://www.taomeat.com.tw/page/558020' },
+  { t: 'pic', p: 21, lab: '分類圖', name: '頭足綱分類圖', im: ['tree'], ar: 1353 / 1200, src: 'https://www.facebook.com/ntpcfishery/photos/pcb.2657219790957558/2657218567624347/',
+    tags: [['鰇魚', 8.4], ['透抽', 23.9], ['小管仔', 37.8], ['墨賊仔', 52], ['軟絲仔', 68], ['石距', 86.2]] },
+  { t: 'video', p: 22, id: '0Xp_8SrqJoQ', ti: '軟絲居然可以1秒變色', ch: '三立LIVE新聞', len: '01’37', step: 1 },
+  { t: 'video', p: 23, id: 'vd-sO7A9ilc', ti: '海洋王國：烏賊產卵覓食', ch: 'Listen Culture', len: '01’50', step: 1 },
+  { t: 'video', p: 24, id: 'hAaxESjg-x0', ti: '這不是寄居蟹！牠是烏賊！', ch: '國家地理雜誌', len: '01’47', step: 1 },
+  { t: 'ask', p: 25, q: '{ba̍k-tsa̍t-á}咧掠獵({la̍h})物的時，|用佗2招？(寫華語)', a: [txt('偽裝', 'c'), txt('擬態', 'c')] },
+  { t: 'video', p: 26, id: 'Ts4kgAmpIiY', ti: '台視台語新聞郭于中主播教您章魚台語怎麼說', ch: '郭于中', len: '01’46', step: 1 },
+  { t: 'ask', p: 27, q: '『{章魚}』總共有|佗4个台語名？', a: [img('tsioh'), txt('1. 鱆魚　tsiunn-hî|2. 土婆　thóo-pô|3. 石磯　tsio̍h-ki|4. 石距　tsio̍h-kī')] },
+  { t: 'prov', p: 28, h: '食雞，會起家；食鰇魚，生囡仔好育飼', r: 'Tsia̍h ke, ē khí-ke; tsia̍h jiû-hî, senn gín-á hó io-tshī.', x: '吃雞，會使家道興盛；吃魷魚，生下來的小孩容易養育。借諧音的吉祥話，說出心中的祝福。搬新家、結婚、生子、宴會時皆可以使用。', e: '古早嫁娶的風俗誠心適，新娘暗頓愛佇房間內底食，好命婆捀幾項仔飯菜入來，有雞肉、鰇魚，閣會講好話：「食雞，會起家；食鰇魚，生囡仔好育飼。」予新娘止飢兼祝賀。' },
+  { t: 'ask', p: 29, kick: HT, pic: 'thau-thiu', q: '韭菜花炒中卷，|很合胃口', a: tr('韭菜花炒透抽，真佮喙', 'Kú-tshài-hue tshá thàu-thiu, tsin kah-tshuì.') },
+  { t: 'ask', p: 30, kick: HT, pic: 'sio-kng', q: '去澎湖玩，|可以坐船去釣小管', a: tr('去澎湖𨑨迌，會使坐船仔去釣小管仔', 'khì phênn-ôo thit-thô, ē sái tsē tsûn-á khì tiò sió-kńg-á') },
+  { t: 'ask', p: 31, kick: HT, pic: 'bak-tsat', q: '烏賊炒芹菜真好吃', a: tr('墨賊仔炒芹菜真好食', 'Ba̍k-tsa̍t-á tshá khîn-tshài tsin hó-tsia̍h.') },
+  { t: 'ask', p: 32, kick: HT, pic: 'nng-si', q: '軟絲身體裡面沒有殼，|如果是烏賊就有', a: tr('軟絲仔身軀內面無殼，若是墨賊仔就有', 'nńg-si-á sin-khu lāi-bīn bô khak, nā-sī ba̍k-tsa̍t-á tō ū') },
+  { t: 'ask', p: 33, kick: HT, pic: 'tsioh-ki', q: '章魚是我最愛吃的海味', a: tr('石距是我上愛食的海味', 'Tsio̍h-kī sī guá siōng ài tsia̍h ê hái-bī.') },
+  { t: 'ask', p: 34, kick: HT, pic: 'jiu-hu', q: '魷魚螺肉蒜是一道|很花時間的料理', a: tr('鰇魚螺肉蒜是一道厚工的料理', 'jiû-hî-lê-bah-suàn sī tsi̍t tō kāu-kang ê liāu-lí.') },
+  { t: 'ask', p: 35, kick: HT, pic: 'tsioh-ki', q: '你知道外面賣的章魚燒|裡面沒有章魚嗎？', a: tr('你敢知外口賣的石距丸仔內面無石距？', 'lí kám tsai guā-kháu bē--ê tsio̍h-kī-uân-á lāi-bīn bô tsio̍h-kī?') },
+  { t: 'pic', p: 36, lab: '章魚燒', name: '章魚燒擔', im: ['takoyaki'] },
+  { t: 'video', p: 37, id: 'u962tSbfu0Q', ti: '動物教室：實在很囂「章」！', ch: '國家地理雜誌', len: '04’07', step: 1 },
+  { t: 'video', p: 38, id: 'nOCColLDOcg', ti: '章魚墨汁成分為何？', ch: '國家地理雜誌', len: '00’44', step: 1 },
+  { t: 'video', p: 39, id: 'AGRF9QvF4WI', ti: '珊瑚礁魷魚游泳', ch: '國家地理雜誌', len: '00’46', step: 1 },
+  { t: 'video', p: 40, id: 'pJBdNwYdqC4', ti: '海底愛玉凍？！孕育百萬魷魚寶寶的搖籃', ch: '國家地理雜誌', len: '02’56', step: 1 },
+  { t: 'video', p: 41, id: 'idMBrx0w8W8', ti: '比章魚智商更高的頭足綱動物？', ch: '老肉雜談', len: '18’52', step: 1 },
+];
+const AUS = ['timer', 'wrong', 'right'];
+const COVER = { g: '鰇', title: '真．<br><b>魷魚遊戲</b>', roma: '『魷魚』ê tâi-gí-miâ sī jiû-hû', desc: `先看圖臆六種<em>頭足類</em>，<br>閣看影片、緊問快回、華語翻台語。`,
+  art: `<img class="beach" src="img/cover.webp" alt="鰇魚">` };
+const SEC = i => i < 3 ? '假鰇魚、真鰇魚' : i < 9 ? '看圖臆頭足類' : i < 11 ? '寫正字佮影片' : i < 18 ? '緊問快回' : i < 21 ? '分類圖' : i < 27 ? '影片佮緊問快回' : i < 28 ? '鰇魚的俗語' : i < 36 ? '華語翻台語' : '延伸影片';
+/* ===== 共用引擎（資料在 part1.js／part2.js／squid.js） ===== */
+// 分類圖：[區名, 樣式, 漢字, 臺羅, 左, 上, 寬, 高, 第幾步出現, 萬里蟹]
+const CHART = [
+  ['sal', 'w', '鹹水', 'kiâm-tsuí', 0, 27, 18.5, 13, 0], ['tsiann', 'w', '汫水', 'tsiánn-tsuí', 0, 86, 18.5, 13.5, 0],
+  ['tsim', 'a', '蟳仔', 'tsîm-á', 22, 12, 18.5, 13, 1], ['tshih', 'b', '蠘仔', 'tshi̍h-á', 22, 42.5, 18.5, 13, 1], ['moo', 'm', '毛蟹', 'môo-hē', 22, 86, 18.5, 13.5, 1],
+  ['st', 'a', '石蟳', 'tsio̍h-tsîm', 47, 3, 21, 13, 2, 1], ['tshai', 'a', '菜蟳(沙公)', 'tshài-tsîm', 73, 3, 27, 13, 2], ['tshu', 'a', '處女蟳(幼母仔)', 'tshù-lú-tsîm', 73, 18, 27, 13, 2], ['ang', 'a', '紅蟳(沙母)', 'âng-tsîm', 73, 33, 27, 13, 2],
+  ['sann', 'b', '三點蠘', 'sann-tiám-tshi̍h', 47, 35, 21, 13, 3, 1], ['hue', 'b', '花蠘', 'hue-tshi̍h', 47, 49.5, 21, 13, 3, 1],
+  ['hai', 'o', '海和尚', 'hái-huê-siūnn', 22, 68.5, 18.5, 13, 4], ['sua', 'o', '砂馬仔', 'sua-bé-á', 41.8, 68.5, 18.5, 13, 4], ['tua', 'o', '大管仙', 'tuā-kóng-sian', 61.6, 68.5, 18.5, 13, 4], ['peh', 'o', '白扇仔', 'pe̍h-sìnn-á', 81.5, 68.5, 18.5, 13, 4],
+  ['tai', 'm', '臺灣毛蟹', 'tâi-uân môo-hē', 43.5, 86, 26, 13.5, 5], ['siong', 'm', '上海毛蟹(大閘蟹)', 'siōng-hái môo-hē', 72.5, 86, 27.5, 13.5, 5]];
+
+let currentSlide = 0, soundEnabled = true;
+const slideInfo = [], S = [];   // S[i] = {node, step, steps, names, apply(step, anim), reset(), leave()}
+
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function fitBox(html, cls, fc) { const b = el('div', 'box' + (cls ? ' ' + cls : '')); b.appendChild(el('span', 'fit' + (fc ? ' ' + fc : ''), html)); return b; }
+const pic = (n, alt) => `<img class="pic" data-src="img/${n}.webp" alt="${alt || ''}" draggable="false">`;
+const br = s => esc(s).replace(/\|/g, '<br>');
+// 題目：每行最後 4 字黏住（毋通賰 1～2 字一行）
+const glue = l => { const m = l.match(/[^{}]{4}$/); return m ? l.slice(0, -4) + '<span class="nb">' + m[0] + '</span>' : l; };
+const mark = s => esc(s).split('|').map(glue).join('<br>').replace(/\{(.*?)\}/g, '<span class="hl">$1</span>');
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+function srcLink(u, pre) { const a = el('a', 'src', `${pre ? '來源' : '圖片來源'}：${pre || ''}${esc(decodeURI(u))}`); a.href = u; a.target = '_blank'; a.rel = 'noopener'; return a; }
+
+/* ===== 音效：開始／停止 ===== */
+const AU = {};
+AUS.forEach(k => { const a = new Audio(`audio/${k}.mp3`); a.preload = 'none'; AU[k] = a; });
+function play(k, fromClick) { const a = AU[k]; a.muted = !soundEnabled; try { a.currentTime = 0; } catch (e) {} const p = a.play(); if (p && p.catch) p.catch(() => {}); return a; }
+function stop(k) { const a = AU[k]; a.pause(); try { a.currentTime = 0; } catch (e) {} }
+function stopAll() { Object.keys(AU).forEach(stop); stopTimer(); document.querySelectorAll('.spk.on').forEach(b => b.classList.remove('on')); }
+function toggleSound() {
+    soundEnabled = !soundEnabled; Object.values(AU).forEach(a => a.muted = !soundEnabled);
+    const b = document.getElementById('sndBtn'), t = soundEnabled ? '音效：開' : '音效：關';
+    b.classList.toggle('off', !soundEnabled); b.title = t; b.setAttribute('aria-label', t);
+}
+/* 讀秒：圓環數字與「請作答讀秒」音檔同步（10.8 秒） */
+const TLEN = 10.788; let tm = null;
+function startTimer(ring) {
+    stopTimer(); const t0 = performance.now(); play('timer'); ring.classList.add('run');
+    const tick = () => { const left = Math.max(0, TLEN - (performance.now() - t0) / 1000);
+        ring.querySelector('b').textContent = Math.min(10, Math.ceil(left)); ring.style.setProperty('--p', left / TLEN);
+        if (left <= 0) { clearInterval(tm.id); tm = null; } };
+    tm = { id: setInterval(tick, 100), ring }; tick();
+}
+function stopTimer() { stop('timer'); if (tm) { clearInterval(tm.id); tm.ring.classList.remove('run'); tm = null; } }
+function resetRing(r) { r.classList.remove('run'); r.querySelector('b').textContent = '10'; r.style.setProperty('--p', 1); }
+
+/* 遮片：點一下消失 */
+function cover(label) {
+    const b = el('button', 'cov', `<span class="big">?</span>${label ? `<span class="hint">${label}</span>` : ''}`); b.type = 'button';
+    b.setAttribute('aria-label', '點一下看答案');
+    b.addEventListener('click', () => { b.classList.add('gone'); b.tabIndex = -1; b.blur(); }); return b;
+}
+const uncov = n => n.querySelectorAll('.cov').forEach(c => { c.classList.remove('gone'); c.tabIndex = 0; });
+
+/* ===== 載入順序：封面先出來；圖、縮圖翻到前兩頁才載；音效、其他圖等閒下來一張一張載 ===== */
+function media(n) {
+    const ps = [];
+    n.querySelectorAll('img[data-src]').forEach(m => { m.src = m.dataset.src; m.removeAttribute('data-src'); if (m.decode) ps.push(m.decode().catch(() => {})); });
+    n.querySelectorAll('[data-bg]').forEach(y => { y.style.backgroundImage = `url(${y.dataset.bg})`; y.removeAttribute('data-bg'); });
+    return Promise.all(ps);
+}
+async function idleLoad() {
+    if (document.fonts) await document.fonts.load('16px TauhuOo', '〈').catch(() => {});
+    for (const k of ['wrong', 'right', ...AUS]) { const a = AU[k]; if (a.networkState < 2 && a.readyState === 0 && a.paused) { a.preload = 'auto'; a.load(); } }   // 播過、載過的不重載，才不會打斷
+    for (const o of S) await media(o.node);
+}
+addEventListener('load', () => setTimeout(idleLoad, 600));
+
+/* ===== 各版型 ===== */
+const MAKE = {
+kind() {
+    const s = el('div', 'slide kind');
+    s.appendChild(fitBox('照有咧食用的『螃蟹』概略區分，<br>無法度適用全部的品種', 'hd', 'pb'));
+    const c = el('div', 'cols');
+    [['蟳', 'tsîm', '鹹水', '𠕇殼', 'icon-tsim'], ['蠘', 'tshi̍h', '鹹水', '冇殼', 'icon-tshih'], ['蟹', 'hē', '汫水', '冇殼', 'icon-he']].forEach(r => {
+        const k = el('div', 'card uni'); k.append(fitBox(r[0]), fitBox(r[1], 'ro'), fitBox('1.' + r[2], 't'), fitBox('2.' + r[3], 't'), el('div', 'box', pic(r[4]))); c.appendChild(k); });
+    s.appendChild(c); return { node: s };
+},
+quiz(d) {
+    const s = el('div', 'slide qz'), pc = el('div', 'card pc', `<span class="tag">第${d.no}題</span>${d.pics ? `<div class="stk">${d.pics.slice().reverse().map(x => pic(x, '第' + d.no + '題的圖片')).join('')}</div>` : pic(d.pic, '第' + d.no + '題的圖片')}`);
+    const ring = el('div', 'ring', '<b>10</b>'); pc.appendChild(ring);
+    if (d.src) { pc.classList.add('hasrc'); pc.appendChild(srcLink(d.src)); }
+    const ops = el('div', 'ops'); ops.style.setProperty('--n', OPT.length);
+    const st = [...pc.querySelectorAll('.stk img')].reverse(); let top = 0;
+    const lift = n => { top = Math.min(n, st.length - 1); st.forEach((x, i) => x.classList.toggle('off', i < top)); };
+    const o = { node: s, steps: 1, names: ['看台語選項'], apply(n, anim) { s.classList.toggle('tai', n > 0); if (n > 0) { if (anim) startTimer(ring); } else { stopTimer(); resetRing(ring); clear(); } } };
+    const clear = () => ops.querySelectorAll('.op').forEach(b => b.classList.remove('wrong', 'right'));
+    OPT.forEach((x, i) => {
+        const b = el('button', 'op', `<span class="ol">${'ABCDEFGH'[i]}</span>`); b.type = 'button';
+        const l = el('div', 'lay'); l.append(fitBox(x[0], 'zh'), fitBox(`${x[1]}<span class="ro">${x[2]}${x[3]}</span>`, 'tai')); b.appendChild(l);
+        b.addEventListener('click', () => {
+            if (o.step === 0) { doStep(1); return; }     // PPT 第一下：華語選項淡出、台語選項淡入、開始讀秒
+            const ok = i === d.ans; b.classList.add(ok ? 'right' : 'wrong'); play(ok ? 'right' : 'wrong');
+        }); ops.appendChild(b); });
+    const ex = el('div', 'exp'), eb = el('button', '', '說明'), slot = el('div', 'slot'), tx = el('div', 'tx wipe'); eb.type = 'button';
+    tx.append(fitBox(d.tw, '', 'wrap'), fitBox(d.zh, '', 'wrap')); slot.appendChild(tx); ex.append(eb, slot);
+    eb.addEventListener('click', () => { tx.classList.add('on'); stopTimer(); if (st.length) { lift(top + 1); eb.textContent = top < st.length - 1 ? '閣一張' : '說明'; } });   // PPT：說明擦去進入＋讀秒停止＋上層照片淡出
+    s.append(pc, ex, ops);
+    o.reset = () => { tx.classList.remove('on'); if (st.length) { lift(0); eb.textContent = '說明'; } clear(); resetRing(ring); };
+    return o;
+},
+write(d) {
+    const s = el('div', 'slide wr uni' + (d.c.length === 6 ? ' n6' : '') + (d.plain ? ' plain' : ''));
+    d.c.forEach((k, i) => {
+        if (!k) { s.appendChild(fitBox('請寫<br>台語正字', 'mid')); return; }
+        const n = N[k], c = el('div', 'card', `<span class="no">${d.no[i]}</span><div class="box">${pic(n[0])}</div>`), m = el('div', 'nm');
+        if (d.plain) { s.appendChild(c); return; }
+        m.append(fitBox(`${n[1]}<span class="ro">${n[2]}</span>`), cover('')); c.appendChild(m); s.appendChild(c); });
+    return { node: s, reset: () => uncov(s) };
+},
+video(d) {
+    if (LOCAL && d.loc) Object.assign(d, d.loc);
+    const s = el('div', 'slide vd');
+    s.innerHTML = ytEmbed(d) + `<div class="inf"><a class="chip" href="https://www.youtube.com/watch?v=${d.id}" target="_blank" rel="noopener" title="在 YouTube 開啟">YouTube：${esc(d.ch)}</a><div class="box"><span class="fit">${esc(d.ti)}</span></div><span class="chip">${d.len}</span></div>`;
+    const lv = s.querySelector('video');
+    if (lv) {
+        const y = lv.parentElement;
+        lv.addEventListener('playing', () => { y.dataset.st = 'play'; const o = S[currentSlide]; if (o.node !== s) lv.pause(); else if (o.steps && !o.step) { o.step = 1; nav(); } });
+        ['pause', 'ended'].forEach(e => lv.addEventListener(e, () => { y.dataset.st = 'pause'; }));
+        lv.addEventListener('error', () => { y.outerHTML = extHTML(d); });   // 影片檔沒一起帶走：改連 YouTube
+    }
+    return d.step ? { node: s, steps: 1, names: ['播放影片'], video: 1, apply(n, anim) { if (n && anim) d.ext && !LOCAL ? window.open(watch(d), 'ytv') : playYT(s.querySelector('.yt')); } } : { node: s, video: 1 };
+},
+ask(d) {
+    const s = el('div', 'slide ask');
+    s.appendChild(el('div', 'kick', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h18v13h-9l-6 5v-5H3zm4 5.5v2.2h2.2V8.5zm4 0v2.2h2.2V8.5zm4 0v2.2h2.2V8.5z"/></svg>' + (d.kick || '緊問快回')));
+    const qb = fitBox(mark(d.q), '', 'pb'); if (d.pic) { const r = el('div', 'qr2', `<div class="card">${pic(d.pic)}</div>`); r.appendChild(qb); s.appendChild(r); } else s.appendChild(qb);
+    const an = el('div', 'an'), its = el('div', 'its');
+    d.a.forEach(a => {
+        if (a.k === 'txt') { const t = el('div', 'tx1 ' + (a.c || '')); t.appendChild(fitBox(br(a.t))); its.appendChild(t); return; }
+        if (a.k === 'tr') { const t = el('div', 'tr'); t.append(fitBox(br(a.t), '', 'pb'), fitBox(a.r, 'ro', 'pb')); its.appendChild(t); return; }
+        if (a.k === 'duo') { const i = el('div', 'it duo', `<div class="two">${a.im.map(x => pic(x)).join('')}</div>`), n = N[a.n]; i.appendChild(fitBox(`${n[1]}<span class="ro">${n[2]}</span>`, 'lb')); its.appendChild(i); return; }
+        const n = N[a.n], i = el('div', 'it' + (a.k === 'solo' ? ' solo' : ''), `<div class="box">${pic(n[0])}</div>`);
+        if (a.k === 'img') i.appendChild(fitBox(`${n[1]}<span class="ro">${n[2]}</span>`, 'lb')); its.appendChild(i); });
+    if (d.a.length > 1) its.classList.add('uni');
+    an.append(its, cover('點一下看答案')); s.appendChild(an);
+    return { node: s, reset: () => uncov(s) };
+},
+order(d) {   // 排大細：中央遮片掀開才看著名、大細佮答案
+    const s = el('div', 'slide od uni'), im = d.c.map((x, i) => el('div', 'card', `<span class="no">${i + 1}</span><div class="box">${pic(N[x[0]][0])}</div>`)), mid = el('div', 'md');
+    const nm = d.c.map(x => el('div', 'nm')); nm.forEach((n, i) => n.appendChild(fitBox(`${N[d.c[i][0]][1]}<span class="ro">${d.c[i][1]}</span>`)));
+    mid.append(...nm.slice(0, 3), fitBox(d.ans, 'as'), ...nm.slice(3));
+    const c = cover(''); c.innerHTML = `<span class="box"><span class="fit">${mark(d.q)}</span></span><span class="hint">點一下看答案</span>`; mid.appendChild(c);
+    s.append(...im.slice(0, 3), mid, ...im.slice(3)); return { node: s, reset: () => uncov(s) };
+},
+wanli() {
+    const s = el('div', 'slide wl'); s.appendChild(fitBox('請問佗一隻是萬里蟹？'));
+    const L = ['hue', 'sann', 'tsioh'];
+    s.appendChild(el('div', 'card ps', L.map(k => pic(N[k][0])).join('')));
+    const ns = el('div', 'ns uni'); L.forEach(k => { const c = el('div', 'card'); c.append(fitBox(N[k][1]), fitBox(N[k][2], 'ro sub')); ns.appendChild(c); });
+    ns.appendChild(cover('點一下看答案')); s.appendChild(ns);
+    return { node: s, reset: () => uncov(s) };
+},
+pic(d) {
+    const s = el('div', 'slide im' + (d.head ? ' tt' : ''));
+    if (d.head) s.appendChild(fitBox(d.name));
+    s.appendChild(d.im.length > 1 ? el('div', 'card two', d.im.map(x => pic(x)).join('')) : el('div', 'box', pic(d.im[0], d.name)));
+    if (d.cap) s.appendChild(el('div', 'capt', d.cap));
+    if (d.tags) { const b = s.querySelector('.box'); b.className = 'tagp'; b.style.setProperty('--ar', d.ar); d.tags.forEach(t => { const g = el('span', 'tg', t[0]); g.style.left = t[1] + '%'; b.appendChild(g); }); }
+    if (d.src) { s.classList.add('hasrc'); s.appendChild(srcLink(d.src, d.sn)); }
+    return { node: s };
+},
+squids(d) {   // PPT 第2張：七隻鰇魚排隊
+    const s = el('div', 'slide sq'), r = el('div', 'row', [157, 194, 247, 348, 247, 194, 157].map(w => `<i style="--w:${w / 1544 * 100}%">${pic('squid')}</i>`).join(''));
+    s.append(r, fitBox(d.name), fitBox('(鰇魚)', 'sub2')); return { node: s };
+},
+layers(d) {
+    const s = el('div', 'slide im hasrc'), l = el('div', 'lay4', d.im.slice().reverse().map(x => pic(x)).join('') + '<span class="cnt"></span>');
+    const im = [...l.querySelectorAll('img')].reverse(); s.append(l, srcLink(d.src));
+    const o = { node: s, steps: d.im.length - 1, names: d.im.slice(1).map((_, i) => `第${i + 2}張`), apply(n) { im.forEach((x, i) => x.classList.toggle('off', i < n)); l.querySelector('.cnt').textContent = `${n + 1}／${d.im.length}`; } };
+    l.addEventListener('click', () => { if (o.step < o.steps) doStep(o.step + 1); }); o.apply(0); return o;
+},
+chart() {
+    const s = el('div', 'slide ch'), g = el('div', 'g');
+    CHART.forEach(c => { const n = el('div', `nd ${c[1]} uni${c[8] ? ' wipe' : ''}${c[9] ? ' wan' : ''}`); n.dataset.st = c[8];
+        n.style.cssText = `--ar:${c[0]};left:${c[4]}%;top:${c[5]}%;width:${c[6]}%;height:${c[7]}%`; n.append(fitBox(c[2]), fitBox(c[3], 'ro')); g.appendChild(n); });
+    const b = el('div', 'box53'); b.style.cssText = 'left:45%;top:0;width:25%;height:65.5%'; g.appendChild(b); s.appendChild(g);
+    const o = { node: s, steps: 6, names: ['蟳仔・蠘仔・毛蟹', '蟳仔的種類', '蠘仔的種類', '其他的種類', '毛蟹的種類', '萬里蟹'],
+        apply(n) { g.querySelectorAll('.nd.wipe').forEach(x => x.classList.toggle('on', +x.dataset.st <= n)); b.classList.toggle('on', n >= 6); g.classList.toggle('mark', n >= 6); } };
+    g.addEventListener('click', () => { if (o.step < 6) doStep(o.step + 1); }); return o;
+},
+prov(d) {
+    const s = el('div', 'slide pv' + (d.au ? ' au' : '')), h = el('div', 'hd'), e = el('div', 'eg', '<b>例句</b>');
+    const spk = k => { const b = el('button', 'spk', SPK); b.type = 'button'; b.setAttribute('aria-label', '聽錄音');
+        b.addEventListener('click', () => { stopAll(); b.classList.add('on'); play(k).onended = () => b.classList.remove('on'); }); return b; };
+    h.append(fitBox(d.h), fitBox(d.r, 'ro')); if (d.au) h.appendChild(spk(d.au));
+    e.appendChild(fitBox(d.e, '', 'wrap')); if (d.ae) e.appendChild(spk(d.ae));
+    s.append(h, fitBox(br(d.x), 'ex1', 'wrap'), e); return { node: s };
+} };
+
+/* ===== YouTube 內嵌（外框與「咱來耍手機仔」相同） ===== */
+// ext：台視（TTV）禁止外站內嵌，改為封面圖＋另開 YouTube 播放
+const watch = v => `https://www.youtube.com/watch?v=${v.id}`;
+// 從資料夾直接開（file://）時 YouTube 會回「錯誤 153」，改播 video/ 內的原影片；上線（http）用 YouTube
+const LOCAL = location.protocol === 'file:';
+function extHTML(v) { return `<a class="yt ext" href="${watch(v)}" target="ytv" rel="noopener" data-bg="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" aria-label="去 YouTube 播放：${esc(v.ti)}"></a>`; }
+function ytEmbed(v) {
+    if (LOCAL) return `<div class="yt ready loc" data-st="pause"><video src="video/p${v.p}.mp4" poster="video/p${v.p}.jpg" preload="none" controls playsinline></video><button type="button" class="ytctl" aria-label="播放／暫停影片"><span class="ic"><i></i><b></b></span></button></div>`;
+    if (v.ext) return extHTML(v);
+    return `<div class="yt" data-bg="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg"><iframe data-src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0&playsinline=1&enablejsapi=1" title="${esc(v.ti)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><button type="button" class="ytctl" aria-label="播放／暫停影片"><span class="ic"><i></i><b></b></span></button></div>`;
+}
+function loadYT(f) {
+    if (!f.dataset.src) return;
+    f.addEventListener('load', () => {
+        setTimeout(() => f.parentElement.classList.add('ready'), 300);
+        [200, 1200, 3000].forEach(ms => setTimeout(() => { try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'yt', channel: 'widget' }), '*'); } catch (e) {} }, ms));
+    }, { once: true });
+    f.src = f.dataset.src; f.removeAttribute('data-src');
+}
+function ytCmd(f, func) { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*'); } catch (e) {} }
+// 播放：播放器還沒就緒時每 0.6 秒再試，直到真的開始播或離開這頁
+function playYT(y) {
+    const lv = y.querySelector('video'); if (lv) { const p = lv.play(); if (p && p.catch) p.catch(() => {}); return; }
+    const f = y.querySelector('iframe'); loadYT(f); clearInterval(y._pt); let n = 0; y._want = true;
+    const go = () => { if (!y._want || y.dataset.st === 'play' || n++ > 12) { clearInterval(y._pt); return; } ytCmd(f, 'playVideo'); };
+    y._pt = setInterval(go, 600); go();
+}
+function pauseYT(y) { if (y.classList.contains('ext')) return; const lv = y.querySelector('video'); if (lv) { lv.pause(); return; } y._want = false; clearInterval(y._pt); const f = y.querySelector('iframe[src]'); if (f) ytCmd(f, 'pauseVideo'); }
+window.addEventListener('message', e => {
+    if (!/youtube/.test(e.origin)) return;
+    let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+    const st = d && d.info && d.info.playerState; if (typeof st !== 'number') return;
+    const f = [...document.querySelectorAll('.yt iframe')].find(x => x.contentWindow === e.source); if (!f) return;
+    const y = f.parentElement; y.dataset.st = (st === 1 || st === 3) ? 'play' : (st === 2 ? 'pause' : 'idle');
+    const o = S[currentSlide];
+    if (st === 1) { if (!o.node.contains(y)) { pauseYT(y); return; } if (o.steps && !o.step) { o.step = 1; nav(); } }
+});
+document.addEventListener('click', e => {
+    const b = e.target.closest('.ytctl'); if (!b) return;
+    const y = b.parentElement; if (y.dataset.st === 'play') { pauseYT(y); y.dataset.st = 'pause'; } else playYT(y);
+    y.classList.add('flash'); clearTimeout(y._ft); y._ft = setTimeout(() => y.classList.remove('flash'), 900); b.blur();
+});
+
+/* ===== 封面 ===== */
+function coverHTML() {
+    return `<div class="c-text"><span class="c-kicker">台語主題教學</span>
+      <h1 class="c-title">${COVER.title || `螃蟹的台語名<br><b>是啥物</b>${COVER.part}`}</h1>
+      <div class="c-roma">${COVER.roma || '『ㄆㄤˊ ㄒㄧㄝˋ』ê tâi-gí-miâ sī siánn-mi̍h?'}</div>
+      <p class="c-desc">${COVER.desc}</p>
+      <div class="c-actions"><button type="button" class="c-btn" id="startBtn">開始上課<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button></div>
+      <div class="c-meta">共 ${DECK.length} 頁・${DECK.filter(d => d.t === 'video').length} 支影片・鍵盤 ← → 抑是簡報筆換頁</div></div>
+    <div class="c-art"><div class="panel">${COVER.art}</div></div>`;
+}
+
+/* ===== 文字自動縮放 ===== */
+const portrait = () => innerHeight > innerWidth;
+function fitText(e) {
+    const box = e.parentElement; if (!box || !box.clientWidth) return;
+    const cs = getComputedStyle(box), W = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), h = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const wrap = e.classList.contains('wrap') || (e.classList.contains('pb') && portrait());
+    e.style.whiteSpace = wrap ? 'normal' : ''; e.style.width = wrap ? '96%' : ''; e.style.display = 'block'; e.style.textWrap = wrap ? 'balance' : '';
+    const w = wrap ? W : W * .96;
+    const ok = () => wrap ? (e.scrollHeight <= h && e.scrollWidth <= e.clientWidth + 1) : (e.scrollWidth <= w && e.scrollHeight <= h);
+    const cap = wrap ? innerHeight * (portrait() ? .05 : .075) : h;
+    let lo = 6, hi = Math.max(10, Math.min(h, cap));
+    e.style.fontSize = hi + 'px'; if (ok()) return;
+    for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; e.style.fontSize = m + 'px'; if (ok()) lo = m; else hi = m; }
+    e.style.fontSize = Math.floor(lo * 10) / 10 + 'px';
+}
+function same(list) { const v = list.filter(f => f.offsetParent !== null); if (v.length < 2) return; const m = Math.min(...v.map(f => parseFloat(f.style.fontSize))); v.forEach(f => f.style.fontSize = m + 'px'); }
+function fitSlide(s) {
+    if (!s) return; const q = x => [...s.querySelectorAll(x)];
+    q('.fit').forEach(f => { if (f.offsetParent !== null) fitText(f); });
+    ['.op .zh .fit', '.op .tai .fit', '.wr .nm .fit', '.od .nm .fit', '.it .lb .fit', '.tx1 .fit', '.ns .box:not(.sub) .fit', '.ns .sub .fit', '.kind .ro .fit', '.kind .t .fit'].forEach(x => same(q(x)));
+    const ex = q('.tx .fit'); if (ex.length === 2) ex[1].style.fontSize = Math.min(parseFloat(ex[1].style.fontSize), parseFloat(ex[0].style.fontSize) * .82) + 'px';   // 華語說明比台語小
+    if (s.classList.contains('ch')) { const a = q('.nd'), g = portrait() ? [a.filter(x => !x.classList.contains('o')), a.filter(x => x.classList.contains('o'))] : [a]; g.forEach(n => { same(n.map(x => x.children[0].firstChild)); same(n.map(x => x.children[1].firstChild)); }); }
+}
+
+/* ===== 建立頁面 ===== */
+function initGame() {
+    const stage = document.getElementById('stage'), c = el('div', 'slide cover', coverHTML()); c.dataset.g = COVER.g || '蟹';
+    const add = (o, label, name, sec) => { o.step = 0; o.steps = o.steps || 0; S.push(o); slideInfo.push({ label, name, sec }); o.node.id = 'slide-' + (S.length - 1); stage.appendChild(o.node); };
+    add({ node: c }, '入口', '入口頁', ''); let v = 0, k = 0, h = 0;
+    DECK.forEach((d, i) => {
+        const lab = d.lab || (d.t === 'quiz' ? `第${d.no}題` : d.t === 'video' ? `影片 ${++v}` : d.t === 'ask' ? (d.kick ? `${d.kick} ${++h}` : `緊問快回 ${++k}`) : '俗語');
+        const name = d.name || (d.t === 'quiz' ? `第${d.no}題` : d.t === 'video' ? d.ti : d.t === 'ask' ? lab : d.h);
+        add(MAKE[d.t](d), lab, name, SEC(i)); });
+    document.getElementById('startBtn').addEventListener('click', () => showSlide(1));
+    buildList(); showSlide(0);
+}
+const LAST = () => S.length - 1;
+// 頁內步驟（＝PPT 的「按一下」主序列）
+function doStep(n) { const o = S[currentSlide]; o.step = n; if (o.apply) o.apply(n, true); nav(); }
+function goNext() { const o = S[currentSlide]; if (o.step < o.steps) doStep(o.step + 1); else if (currentSlide >= 1 && currentSlide < LAST()) showSlide(currentSlide + 1); }
+function goPrev() { const o = S[currentSlide]; if (o.step > 0 && !o.video) doStep(o.step - 1); else if (currentSlide > 1) showSlide(currentSlide - 1, true); }
+function nav() {
+    const o = S[currentSlide], i = currentSlide, more = o.step < o.steps;
+    document.getElementById('nextT').textContent = more ? o.names[o.step] : '下一頁';
+    document.getElementById('prevT').textContent = o.step > 0 && !o.video ? '上一步' : '上一頁';
+    document.getElementById('nextBtn').disabled = !more && i >= LAST();
+    document.getElementById('prevBtn').disabled = i <= 1 && !(o.step > 0);
+}
+// 往後換頁：該頁動畫重頭開始（同 PPT）；往前翻（back）保留已看過的狀態
+function showSlide(index, back) {
+    const o = S[index]; if (!o) return;
+    stopAll(); document.querySelectorAll('.yt').forEach(pauseYT);
+    if (!back) { o.node.classList.add('noanim'); o.step = 0; if (o.reset) o.reset(); if (o.apply) o.apply(0, false); void o.node.offsetWidth; o.node.classList.remove('noanim'); }
+    if (back && o.video) o.step = 0;
+    S.forEach(x => { x.node.classList.remove('active'); x.node.inert = true; });
+    o.node.classList.add('active'); o.node.inert = false; currentSlide = index;
+    document.body.classList.toggle('is-cover', index === 0);
+    document.getElementById('qno').textContent = slideInfo[index].label;
+    document.getElementById('count').innerHTML = `${index}<small>/${LAST()}</small>`;
+    document.getElementById('bar').style.width = `${index / LAST() * 100}%`;
+    nav();
+    [index, index + 1].forEach(k => { if (S[k]) S[k].node.querySelectorAll('.yt iframe[data-src]').forEach(loadYT); });
+    [index, index + 1, index + 2].forEach(k => { if (k && S[k]) media(S[k].node); });
+    if (index) history.replaceState(null, '', '#' + index); else history.replaceState(null, '', location.pathname + location.search);
+    videoInfo(index);
+    fitSlide(o.node);
+}
+// 影片頁：頂欄改放片名、來源、長度；放不下就縮字
+function videoInfo(i) {
+    const d = i ? DECK[i - 1] : null, v = document.getElementById('vinf'), on = !!d && d.t === 'video';
+    document.body.classList.toggle('vid', on); if (!on) return;
+    v.innerHTML = `<span>${esc(d.ti)}</span><a href="${watch(d)}" target="_blank" rel="noopener" title="在 YouTube 開啟">YouTube：${esc(d.ch)}・${d.len}</a>`;
+    fitInfo();
+}
+function fitInfo() {
+    const v = document.getElementById('vinf'); v.style.fontSize = '';
+    if (!v.clientWidth) return;
+    let f = parseFloat(getComputedStyle(v).fontSize);
+    while (v.scrollWidth > v.clientWidth && f > 11) v.style.fontSize = (f -= .5) + 'px';
+}
+addEventListener('resize', fitInfo);
+if (document.fonts) document.fonts.ready.then(fitInfo);
+
+/* ===== 頁面一覽 ===== */
+const list = document.getElementById('list');
+function buildList() {
+    const g = document.getElementById('listGrid'); let sec = null;
+    for (let i = 1; i <= LAST(); i++) {
+        const f = slideInfo[i]; if (f.sec !== sec) { sec = f.sec; g.appendChild(el('div', 'l-sec', sec)); }
+        const b = el('button', 'l-item', `<span>${i}</span>${esc(f.name)}`); b.type = 'button'; b.dataset.i = i; b.title = f.name;
+        b.addEventListener('click', () => { closeList(); showSlide(i); }); g.appendChild(b); }
+}
+function openList() { list.querySelectorAll('.l-item').forEach(b => b.classList.toggle('cur', +b.dataset.i === currentSlide)); list.hidden = false; const c = list.querySelector('.cur') || list.querySelector('.l-item'); if (c) { c.focus(); c.scrollIntoView({ block: 'center' }); } }
+function closeList() { list.hidden = true; }
+document.getElementById('listBtn').addEventListener('click', openList);
+document.getElementById('listClose').addEventListener('click', closeList);
+document.getElementById('homeBtn').addEventListener('click', () => showSlide(0));
+document.getElementById('sndBtn').addEventListener('click', toggleSound);
+document.addEventListener('keydown', e => {
+    if (!list.hidden) { if (e.key === 'Escape') closeList(); return; }
+    if (!document.getElementById('tqrfull').hidden || currentSlide === 0) return;
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goPrev(); }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goNext(); }
+});
+document.addEventListener('contextmenu', e => { e.preventDefault(); return false; });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => fitSlide(S[currentSlide].node), 80); });
+const h0 = parseInt(location.hash.slice(1), 10); initGame(); if (h0 > 0 && h0 <= LAST()) showSlide(h0);
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(() => fitSlide(S[currentSlide].node)); document.fonts.addEventListener('loadingdone', () => { fitInfo(); fitSlide(S[currentSlide].node); }); }
+/* 簡報筆（詹宗龍，臺中明道中學；標準件 taigi-web-deck/assets/pointer.js）
+   Page Up／Page Down 短按換頁（放開時換），按住 0.3 秒以上＝螢光筆／2 倍放大聚光燈，放開就恢復。
+   短按時補送一個帶 short 記號的 keydown，由網頁原本的翻頁程式處理。單一文件的網頁直接放在最後即可。 */
+(()=>{
+const PT={m:'',x:null,y:null,pts:[],raf:0,cv:null,pend:null,on:0};
+function ptMove(e){(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e]).forEach(v=>{PT.x=v.clientX;PT.y=v.clientY;if(PT.m==='PageUp')PT.pts.push({x:PT.x,y:PT.y,t:performance.now()})})}
+function ptStart(k){PT.m=k;PT.pts=[];PT.t=performance.now();
+ if(!PT.cv){const c=PT.cv=document.createElement('canvas');c.id='ptr';c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;z-index:2147483647;cursor:none;touch-action:none;display:none';
+  if('popover' in c)c.popover='manual';c.addEventListener('pointermove',ptMove);['mousedown','pointerdown','click'].forEach(n=>c.addEventListener(n,e=>{e.preventDefault();e.stopPropagation()}));document.documentElement.append(c)}
+ PT.cv.style.display='block';if(PT.cv.showPopover)try{PT.cv.showPopover()}catch(e){}
+ PT.raf=requestAnimationFrame(ptDraw)}
+function ptStop(){if(PT.pend){clearTimeout(PT.pend.tm);PT.pend=null}if(!PT.m)return;PT.m='';PT.pts=[];cancelAnimationFrame(PT.raf);document.body.style.transform=document.body.style.transformOrigin='';
+ if(PT.cv.hidePopover)try{PT.cv.hidePopover()}catch(e){}PT.cv.style.display='none'}
+function ptDraw(){if(!PT.m)return;const c=PT.cv,W=innerWidth,H=innerHeight,q=Math.min(devicePixelRatio||1,2),g=c.getContext('2d'),now=performance.now(),x=PT.x??W/2,y=PT.y??H/2,m=Math.min(W,H);
+ if(c.width!==Math.round(W*q)||c.height!==Math.round(H*q)){c.width=Math.round(W*q);c.height=Math.round(H*q)}
+ g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);
+ if(PT.m==='PageUp'){/* 螢光筆：粗筆跡，停 2.4 秒後淡掉；粉紅在黑、白、黃底都看得到 */
+  c.style.opacity=.5;const L=3000,F=600,P=PT.pts=PT.pts.filter(p=>now-p.t<L),R=m*.045;g.lineCap=g.lineJoin='round';g.lineWidth=R;
+  const old=P.filter(p=>now-p.t>L-F),nw=P.slice(Math.max(0,old.length-1));g.lineCap='butt';
+  for(let i=1;i<old.length;i++){g.strokeStyle=`rgba(255,45,149,${(L-(now-old[i].t))/F})`;g.beginPath();g.moveTo(old[i-1].x,old[i-1].y);g.lineTo(old[i].x,old[i].y);g.stroke()}
+  g.lineCap='round';g.strokeStyle=g.fillStyle='#ff2d95';if(nw.length>1){g.beginPath();g.moveTo(nw[0].x,nw[0].y);nw.slice(1).forEach(p=>g.lineTo(p.x,p.y));g.stroke()}
+  g.beginPath();g.arc(x,y,R/2,0,6.284);g.fill()}
+ else{c.style.opacity=1;let k=Math.min(1,(now-PT.t)/160);k=1-(1-k)*(1-k);const b=document.body.style;b.transformOrigin=`${x}px ${y}px`;b.transform=`scale(${1+k})`;
+  const r=m*.3,z=g.createRadialGradient(x,y,r*.93,x,y,r);z.addColorStop(0,'rgba(0,0,0,0)');z.addColorStop(1,'rgba(0,0,0,.86)');g.fillStyle=z;g.fillRect(0,0,W,H)}
+ PT.raf=requestAnimationFrame(ptDraw)}
+addEventListener('mousemove',e=>{if(!PT.m){PT.x=e.clientX;PT.y=e.clientY}},{capture:true,passive:true});
+addEventListener('keydown',e=>{const k=e.key;if(e.short||k!=='PageUp'&&k!=='PageDown'||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+ e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;ptStop();PT.pend={k,at:e.timeStamp,hold:false,tm:setTimeout(()=>{if(PT.pend){PT.pend.hold=true;ptStart(k)}},300)}},true);
+addEventListener('keyup',e=>{const p=PT.pend;if(!p||e.key!==p.k)return;e.preventDefault();e.stopImmediatePropagation();ptStop();if(!p.hold||e.timeStamp-p.at<300){/* 電腦忙時計時器會先跑，用按鍵時間判斷才準 */const v=new KeyboardEvent('keydown',{key:p.k,bubbles:true,cancelable:true});v.short=true;document.body.dispatchEvent(v)}},true);
+addEventListener('blur',ptStop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ptStop()});
+})();
+
+</script>
+<div id="tqrfull" hidden title="點一下關閉"><div class="qrimg"><svg viewBox="0 0 51 51" role="img" aria-label="本網頁 QR code：真魷魚遊戲"><rect width="51" height="51" fill="#fff"/><path fill="#000" shape-rendering="crispEdges" d="M13 1h1v1h-1zM16 1h1v1h-1zM18 1h2v1h-2zM24 1h1v1h-1zM26 1h1v1h-1zM30 1h1v1h-1zM35 1h1v1h-1zM37 1h2v1h-2zM41 1h1v1h-1zM9 2h3v1h-3zM13 2h1v1h-1zM15 2h6v1h-6zM22 2h3v1h-3zM26 2h1v1h-1zM29 2h2v1h-2zM32 2h1v1h-1zM34 2h2v1h-2zM37 2h5v1h-5zM9 3h1v1h-1zM11 3h3v1h-3zM15 3h7v1h-7zM26 3h3v1h-3zM30 3h1v1h-1zM38 3h1v1h-1zM40 3h2v1h-2zM9 4h2v1h-2zM14 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM22 4h4v1h-4zM30 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM36 4h1v1h-1zM38 4h1v1h-1zM40 4h1v1h-1zM9 5h1v1h-1zM14 5h2v1h-2zM17 5h1v1h-1zM19 5h1v1h-1zM23 5h9v1h-9zM33 5h1v1h-1zM35 5h1v1h-1zM37 5h1v1h-1zM9 6h3v1h-3zM14 6h2v1h-2zM17 6h2v1h-2zM22 6h2v1h-2zM27 6h3v1h-3zM31 6h1v1h-1zM35 6h1v1h-1zM37 6h1v1h-1zM39 6h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM31 7h1v1h-1zM33 7h1v1h-1zM35 7h1v1h-1zM37 7h1v1h-1zM39 7h1v1h-1zM41 7h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h2v1h-2zM20 8h2v1h-2zM23 8h1v1h-1zM27 8h4v1h-4zM33 8h2v1h-2zM36 8h1v1h-1zM38 8h1v1h-1zM3 9h1v1h-1zM6 9h5v1h-5zM12 9h1v1h-1zM14 9h1v1h-1zM17 9h2v1h-2zM20 9h8v1h-8zM29 9h3v1h-3zM33 9h1v1h-1zM35 9h3v1h-3zM39 9h2v1h-2zM42 9h1v1h-1zM44 9h5v1h-5zM1 10h6v1h-6zM8 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h2v1h-2zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM27 10h2v1h-2zM30 10h5v1h-5zM36 10h1v1h-1zM38 10h1v1h-1zM40 10h1v1h-1zM42 10h1v1h-1zM44 10h2v1h-2zM48 10h2v1h-2zM3 11h2v1h-2zM7 11h4v1h-4zM13 11h1v1h-1zM15 11h1v1h-1zM20 11h2v1h-2zM24 11h2v1h-2zM28 11h2v1h-2zM32 11h1v1h-1zM34 11h1v1h-1zM36 11h2v1h-2zM41 11h2v1h-2zM45 11h1v1h-1zM49 11h1v1h-1zM1 12h2v1h-2zM5 12h2v1h-2zM10 12h3v1h-3zM14 12h1v1h-1zM18 12h1v1h-1zM20 12h2v1h-2zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h2v1h-2zM32 12h4v1h-4zM37 12h2v1h-2zM43 12h1v1h-1zM45 12h2v1h-2zM48 12h2v1h-2zM1 13h2v1h-2zM5 13h1v1h-1zM7 13h2v1h-2zM10 13h3v1h-3zM18 13h3v1h-3zM22 13h4v1h-4zM27 13h5v1h-5zM33 13h1v1h-1zM36 13h2v1h-2zM40 13h1v1h-1zM43 13h3v1h-3zM48 13h2v1h-2zM1 14h2v1h-2zM8 14h1v1h-1zM11 14h2v1h-2zM17 14h6v1h-6zM24 14h1v1h-1zM26 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM36 14h1v1h-1zM38 14h1v1h-1zM42 14h1v1h-1zM44 14h4v1h-4zM49 14h1v1h-1zM2 15h1v1h-1zM4 15h2v1h-2zM7 15h2v1h-2zM10 15h1v1h-1zM12 15h1v1h-1zM15 15h4v1h-4zM22 15h3v1h-3zM26 15h2v1h-2zM32 15h4v1h-4zM37 15h2v1h-2zM40 15h1v1h-1zM42 15h1v1h-1zM46 15h1v1h-1zM48 15h2v1h-2zM3 16h4v1h-4zM9 16h1v1h-1zM11 16h3v1h-3zM17 16h1v1h-1zM20 16h2v1h-2zM24 16h2v1h-2zM30 16h1v1h-1zM32 16h1v1h-1zM34 16h2v1h-2zM37 16h3v1h-3zM41 16h1v1h-1zM45 16h3v1h-3zM49 16h1v1h-1zM3 17h1v1h-1zM6 17h7v1h-7zM16 17h4v1h-4zM23 17h2v1h-2zM34 17h1v1h-1zM37 17h2v1h-2zM41 17h1v1h-1zM43 17h1v1h-1zM45 17h5v1h-5zM1 18h3v1h-3zM6 18h1v1h-1zM8 18h3v1h-3zM12 18h3v1h-3zM18 18h1v1h-1zM20 18h2v1h-2zM23 18h2v1h-2zM28 18h1v1h-1zM30 18h1v1h-1zM33 18h3v1h-3zM38 18h2v1h-2zM45 18h1v1h-1zM47 18h1v1h-1zM49 18h1v1h-1zM1 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h2v1h-2zM15 19h2v1h-2zM19 19h1v1h-1zM22 19h2v1h-2zM25 19h1v1h-1zM29 19h3v1h-3zM34 19h2v1h-2zM37 19h3v1h-3zM41 19h1v1h-1zM43 19h1v1h-1zM46 19h2v1h-2zM49 19h1v1h-1zM2 20h4v1h-4zM9 20h1v1h-1zM11 20h3v1h-3zM19 20h3v1h-3zM25 20h1v1h-1zM31 20h3v1h-3zM37 20h3v1h-3zM44 20h3v1h-3zM48 20h1v1h-1zM2 21h3v1h-3zM6 21h4v1h-4zM11 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM27 21h3v1h-3zM31 21h1v1h-1zM33 21h2v1h-2zM36 21h2v1h-2zM40 21h1v1h-1zM42 21h2v1h-2zM45 21h1v1h-1zM1 22h1v1h-1zM3 22h4v1h-4zM10 22h1v1h-1zM12 22h3v1h-3zM19 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM31 22h4v1h-4zM36 22h1v1h-1zM40 22h1v1h-1zM42 22h1v1h-1zM46 22h2v1h-2zM49 22h1v1h-1zM1 23h2v1h-2zM5 23h6v1h-6zM12 23h2v1h-2zM15 23h1v1h-1zM19 23h3v1h-3zM23 23h5v1h-5zM29 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM38 23h1v1h-1zM41 23h5v1h-5zM47 23h1v1h-1zM49 23h1v1h-1zM1 24h2v1h-2zM4 24h2v1h-2zM9 24h1v1h-1zM13 24h2v1h-2zM16 24h1v1h-1zM20 24h1v1h-1zM23 24h1v1h-1zM27 24h2v1h-2zM31 24h2v1h-2zM34 24h1v1h-1zM37 24h3v1h-3zM41 24h1v1h-1zM45 24h2v1h-2zM49 24h1v1h-1zM1 25h2v1h-2zM4 25h2v1h-2zM7 25h1v1h-1zM9 25h2v1h-2zM17 25h2v1h-2zM20 25h1v1h-1zM22 25h2v1h-2zM25 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM32 25h4v1h-4zM37 25h1v1h-1zM41 25h1v1h-1zM43 25h1v1h-1zM45 25h2v1h-2zM48 25h2v1h-2zM5 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM13 26h2v1h-2zM16 26h1v1h-1zM18 26h3v1h-3zM23 26h1v1h-1zM27 26h2v1h-2zM32 26h1v1h-1zM34 26h1v1h-1zM36 26h2v1h-2zM40 26h2v1h-2zM45 26h4v1h-4zM1 27h2v1h-2zM4 27h6v1h-6zM12 27h2v1h-2zM17 27h1v1h-1zM22 27h6v1h-6zM30 27h5v1h-5zM37 27h2v1h-2zM40 27h7v1h-7zM48 27h2v1h-2zM1 28h1v1h-1zM5 28h1v1h-1zM9 28h1v1h-1zM11 28h2v1h-2zM14 28h1v1h-1zM16 28h1v1h-1zM18 28h2v1h-2zM23 28h1v1h-1zM26 28h2v1h-2zM30 28h1v1h-1zM36 28h2v1h-2zM39 28h6v1h-6zM46 28h1v1h-1zM48 28h1v1h-1zM2 29h3v1h-3zM7 29h1v1h-1zM11 29h2v1h-2zM14 29h1v1h-1zM17 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM26 29h4v1h-4zM37 29h1v1h-1zM39 29h2v1h-2zM43 29h4v1h-4zM48 29h2v1h-2zM1 30h1v1h-1zM3 30h1v1h-1zM6 30h1v1h-1zM9 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM15 30h2v1h-2zM19 30h1v1h-1zM21 30h1v1h-1zM23 30h2v1h-2zM31 30h1v1h-1zM33 30h2v1h-2zM36 30h3v1h-3zM41 30h5v1h-5zM48 30h2v1h-2zM5 31h3v1h-3zM9 31h4v1h-4zM14 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM23 31h1v1h-1zM26 31h5v1h-5zM34 31h1v1h-1zM36 31h3v1h-3zM41 31h1v1h-1zM43 31h2v1h-2zM49 31h1v1h-1zM2 32h1v1h-1zM5 32h1v1h-1zM9 32h1v1h-1zM11 32h1v1h-1zM15 32h2v1h-2zM18 32h1v1h-1zM20 32h1v1h-1zM24 32h2v1h-2zM29 32h1v1h-1zM31 32h1v1h-1zM40 32h2v1h-2zM43 32h3v1h-3zM48 32h2v1h-2zM1 33h1v1h-1zM3 33h1v1h-1zM5 33h3v1h-3zM11 33h2v1h-2zM14 33h2v1h-2zM17 33h6v1h-6zM24 33h6v1h-6zM40 33h2v1h-2zM44 33h1v1h-1zM46 33h1v1h-1zM2 34h2v1h-2zM6 34h1v1h-1zM9 34h1v1h-1zM14 34h3v1h-3zM18 34h1v1h-1zM20 34h2v1h-2zM24 34h1v1h-1zM27 34h1v1h-1zM30 34h1v1h-1zM33 34h2v1h-2zM37 34h1v1h-1zM41 34h4v1h-4zM48 34h2v1h-2zM2 35h1v1h-1zM6 35h2v1h-2zM11 35h1v1h-1zM13 35h2v1h-2zM16 35h1v1h-1zM23 35h2v1h-2zM26 35h1v1h-1zM28 35h2v1h-2zM31 35h1v1h-1zM34 35h1v1h-1zM38 35h1v1h-1zM40 35h2v1h-2zM43 35h1v1h-1zM45 35h1v1h-1zM47 35h1v1h-1zM49 35h1v1h-1zM2 36h1v1h-1zM4 36h1v1h-1zM6 36h1v1h-1zM8 36h1v1h-1zM14 36h3v1h-3zM18 36h1v1h-1zM21 36h2v1h-2zM24 36h1v1h-1zM26 36h1v1h-1zM29 36h4v1h-4zM34 36h2v1h-2zM37 36h1v1h-1zM40 36h5v1h-5zM46 36h1v1h-1zM48 36h1v1h-1zM4 37h2v1h-2zM7 37h1v1h-1zM14 37h1v1h-1zM17 37h1v1h-1zM19 37h3v1h-3zM23 37h1v1h-1zM25 37h2v1h-2zM29 37h6v1h-6zM37 37h1v1h-1zM39 37h6v1h-6zM48 37h2v1h-2zM2 38h1v1h-1zM5 38h2v1h-2zM8 38h2v1h-2zM13 38h1v1h-1zM15 38h1v1h-1zM17 38h2v1h-2zM22 38h1v1h-1zM24 38h2v1h-2zM27 38h3v1h-3zM32 38h1v1h-1zM34 38h3v1h-3zM38 38h1v1h-1zM41 38h2v1h-2zM44 38h1v1h-1zM49 38h1v1h-1zM2 39h1v1h-1zM6 39h5v1h-5zM13 39h1v1h-1zM15 39h2v1h-2zM18 39h1v1h-1zM20 39h1v1h-1zM22 39h2v1h-2zM26 39h1v1h-1zM32 39h4v1h-4zM38 39h1v1h-1zM40 39h1v1h-1zM43 39h1v1h-1zM45 39h1v1h-1zM47 39h1v1h-1zM49 39h1v1h-1zM2 40h3v1h-3zM8 40h1v1h-1zM10 40h1v1h-1zM12 40h1v1h-1zM15 40h1v1h-1zM17 40h1v1h-1zM20 40h2v1h-2zM24 40h4v1h-4zM29 40h2v1h-2zM33 40h1v1h-1zM37 40h1v1h-1zM40 40h1v1h-1zM43 40h3v1h-3zM48 40h1v1h-1zM1 41h3v1h-3zM7 41h3v1h-3zM12 41h2v1h-2zM18 41h2v1h-2zM21 41h1v1h-1zM23 41h5v1h-5zM29 41h5v1h-5zM35 41h1v1h-1zM37 41h1v1h-1zM39 41h7v1h-7zM47 41h1v1h-1zM49 41h1v1h-1zM9 42h1v1h-1zM14 42h3v1h-3zM19 42h1v1h-1zM22 42h2v1h-2zM27 42h1v1h-1zM29 42h1v1h-1zM32 42h2v1h-2zM36 42h2v1h-2zM40 42h2v1h-2zM45 42h2v1h-2zM49 42h1v1h-1zM9 43h1v1h-1zM11 43h1v1h-1zM13 43h2v1h-2zM17 43h1v1h-1zM19 43h5v1h-5zM25 43h1v1h-1zM27 43h2v1h-2zM30 43h3v1h-3zM35 43h1v1h-1zM39 43h1v1h-1zM41 43h1v1h-1zM43 43h1v1h-1zM45 43h5v1h-5zM9 44h1v1h-1zM14 44h2v1h-2zM17 44h1v1h-1zM19 44h1v1h-1zM23 44h1v1h-1zM27 44h5v1h-5zM33 44h1v1h-1zM35 44h1v1h-1zM37 44h3v1h-3zM41 44h1v1h-1zM45 44h2v1h-2zM10 45h2v1h-2zM13 45h1v1h-1zM15 45h3v1h-3zM19 45h1v1h-1zM22 45h7v1h-7zM30 45h2v1h-2zM33 45h1v1h-1zM35 45h1v1h-1zM37 45h1v1h-1zM40 45h6v1h-6zM10 46h1v1h-1zM15 46h1v1h-1zM17 46h1v1h-1zM20 46h5v1h-5zM26 46h1v1h-1zM29 46h1v1h-1zM34 46h1v1h-1zM36 46h3v1h-3zM42 46h1v1h-1zM45 46h1v1h-1zM47 46h1v1h-1zM9 47h2v1h-2zM12 47h4v1h-4zM18 47h1v1h-1zM21 47h2v1h-2zM24 47h3v1h-3zM28 47h1v1h-1zM30 47h1v1h-1zM34 47h1v1h-1zM37 47h2v1h-2zM42 47h2v1h-2zM45 47h1v1h-1zM47 47h1v1h-1zM49 47h1v1h-1zM10 48h2v1h-2zM13 48h3v1h-3zM17 48h1v1h-1zM21 48h1v1h-1zM23 48h2v1h-2zM27 48h1v1h-1zM29 48h2v1h-2zM32 48h2v1h-2zM35 48h1v1h-1zM37 48h3v1h-3zM41 48h1v1h-1zM44 48h1v1h-1zM46 48h1v1h-1zM10 49h5v1h-5zM16 49h2v1h-2zM21 49h1v1h-1zM23 49h2v1h-2zM26 49h2v1h-2zM31 49h1v1h-1zM33 49h3v1h-3zM37 49h2v1h-2zM42 49h1v1h-1zM44 49h1v1h-1zM46 49h1v1h-1zM49 49h1v1h-1z"/><path fill="#000" fill-rule="evenodd" d="M3.2 1h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-2.6a2.2 2.2 0 0 1 2.2 -2.2zM3.4 2h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1 -1.4 1.4h-2.2a1.4 1.4 0 0 1 -1.4 -1.4v-2.2a1.4 1.4 0 0 1 1.4 -1.4zM3.9 3h1.2a0.9 0.9 0 0 1 0.9 0.9v1.2a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-1.2a0.9 0.9 0 0 1 0.9 -0.9zM45.2 1h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-2.6a2.2 2.2 0 0 1 2.2 -2.2zM45.4 2h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1 -1.4 1.4h-2.2a1.4 1.4 0 0 1 -1.4 -1.4v-2.2a1.4 1.4 0 0 1 1.4 -1.4zM45.9 3h1.2a0.9 0.9 0 0 1 0.9 0.9v1.2a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-1.2a0.9 0.9 0 0 1 0.9 -0.9zM3.2 43h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-2.6a2.2 2.2 0 0 1 2.2 -2.2zM3.4 44h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1 -1.4 1.4h-2.2a1.4 1.4 0 0 1 -1.4 -1.4v-2.2a1.4 1.4 0 0 1 1.4 -1.4zM3.9 45h1.2a0.9 0.9 0 0 1 0.9 0.9v1.2a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-1.2a0.9 0.9 0 0 1 0.9 -0.9z"/><text text-anchor="middle" dominant-baseline="central" font-family='"TauhuOo","Microsoft JhengHei",sans-serif' font-weight="700" font-size="5.20" fill="#FF0033" stroke="#fff" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke"><tspan x="25.5" y="25.50">真魷魚遊戲</tspan></text></svg></div><div class="qrft"><span class="qrh">點一下畫面關閉</span><span class="qrc">© 2026 詹宗龍（臺中明道中學）</span></div></div>
+<script>
+/* 全螢幕／QR code（QR 連本網頁網址） */
+(function(){
+var d=document,de=d.documentElement,b=d.getElementById('tqrb'),fb=d.getElementById('tqrf'),f=d.getElementById('tqrfull'),fs=false;
+function fsEl(){return d.fullscreenElement||d.webkitFullscreenElement;}
+function fsReq(){var r=de.requestFullscreen||de.webkitRequestFullscreen;if(!r)return Promise.reject();var x=r.call(de);return x&&x.then?x:Promise.resolve();}
+function fsExit(){var x=d.exitFullscreen||d.webkitExitFullscreen;if(x&&fsEl()){var q=x.call(d);if(q&&q.catch)q.catch(function(){});}}
+if(!(de.requestFullscreen||de.webkitRequestFullscreen)){fb.parentNode.removeChild(fb);fb=null;}
+function close(){if(f.hidden)return;f.hidden=true;if(fs)fsExit();fs=false;}
+b.addEventListener('click',function(){f.hidden=false;if(!fsEl())fsReq().then(function(){fs=true;}).catch(function(){});b.blur();});
+if(fb)fb.addEventListener('click',function(){if(fsEl())fsExit();else fsReq().catch(function(){});fb.blur();});
+f.addEventListener('click',close);
+d.addEventListener('keydown',function(e){if(!f.hidden&&e.key==='Escape')close();},true);
+function fsc(){var on=!!fsEl(),t=on?'離開全螢幕':'全螢幕';if(fb){fb.classList.toggle('on',on);fb.title=t;fb.setAttribute('aria-label',t);}if(!on&&fs){fs=false;f.hidden=true;}}
+d.addEventListener('fullscreenchange',fsc);d.addEventListener('webkitfullscreenchange',fsc);
+})();
+</script>
+<script id="thk-js">
+/* 下載鈕：先預覽（不進入全螢幕），再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
+   © 2026 詹宗龍（臺中明道中學） */
+(() => {
+  const DOCS = [{"tab": "講義", "title": "學習單《真．魷魚遊戲》", "img": ["handout-1.webp?v=8f2c4c46"], "pdf": "handout.pdf?v=1620be04", "name": "詹宗龍-真．魷魚遊戲-學習單.pdf", "wide": true, "tl": "handout-text.json?v=b7274080"}], LINKS = [];
+  const d = document, $ = id => d.getElementById(id);
+  const ov = d.createElement('div');
+  ov.id = 'thk'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '下載');
+  ov.innerHTML = '<div class="thk-bar">' + (DOCS.length + LINKS.length > 1 ? '<div class="thk-tabs" role="tablist">' +
+      DOCS.map((x, i) => '<button type="button" class="thk-tab" role="tab" data-i="' + i + '">' + x.tab + '</button>').join('') +
+      LINKS.map(x => '<a class="thk-tab" target="_blank" rel="noopener" href="' + x[1] + '">' + x[0] + '</a>').join('') + '</div>' : '') +
+    '<div class="thk-ttl"></div>' +
+    '<button type="button" class="thk-dl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10.5l5 5 5-5M4 16.5V20h16v-3.5"/></svg><span class="dw">下載 </span>PDF</button>' +
+    '<button type="button" class="thk-x" title="關閉" aria-label="關閉">✕</button></div>' +
+    '<div class="thk-body"></div><div class="thk-note">點預覽圖可放大／縮小・Esc 關閉</div>';
+  d.body.appendChild(ov);
+  const body = ov.querySelector('.thk-body'), ttl = ov.querySelector('.thk-ttl'), note = ov.querySelector('.thk-note');
+  let cur = 0; const TLS = {};
+  // 文字層＋QR 連結：網路一時失敗就再試兩次；還是失敗不留快取，下次開預覽會重抓
+  const getTL = (u, n = 2) => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); })
+    .catch(() => n ? new Promise(r => setTimeout(r, 600)).then(() => getTL(u, n - 1)) : (delete TLS[u], []));
+  function fitTL(root){(root||document).querySelectorAll('.tl').forEach(function(t){var im=t.previousElementSibling;if(!im||im.tagName!=='IMG'||!im.offsetWidth)return;t.style.left=im.offsetLeft+'px';t.style.top=im.offsetTop+'px';t.style.width=im.offsetWidth+'px';t.style.height=im.offsetHeight+'px';var cw=im.offsetWidth;t.querySelectorAll(':scope>div').forEach(function(e){e.style.transform='none';var ow=e.offsetWidth;if(ow)e.style.transform='scaleX('+(parseFloat(e.getAttribute('data-w'))*cw/100/ow).toFixed(4)+')';});});}
+  const refit = () => { if (!ov.hidden) fitTL(body); };
+  window.addEventListener('resize', () => { clearTimeout(refit.t); refit.t = setTimeout(refit, 150); });
+  function show(i) {
+    cur = i; const x = DOCS[i];
+    ov.querySelectorAll('.thk-tab[data-i]').forEach(t => t.setAttribute('aria-selected', +t.dataset.i === i));
+    ttl.textContent = x.title; const pages = [].concat(x.img);   // 多頁講義逐頁往下排
+    body.innerHTML = pages.map((u, k) => '<img loading="' + (k ? 'lazy' : 'eager') + '" src="' + u + '" alt="' + x.title + '（預覽' + (pages.length > 1 ? ' ' + (k + 1) + '／' + pages.length : '') + '）">').join('');
+    body.classList.toggle('thk-multi', pages.length > 1); note.textContent = (pages.length > 1 ? '共 ' + pages.length + ' 頁，往下捲看全部・' : '') + '點預覽圖可放大／縮小・Esc 關閉'; body.classList.toggle('thk-wide', !!x.wide); body.classList.toggle('thk-zoom', !!x.wide); body.scrollTop = 0;
+    const tok = show.tok = (show.tok || 0) + 1;   // 快速切換分頁時，只有最後一次的文字層會插入
+    if (x.tl) (TLS[x.tl] = TLS[x.tl] || getTL(x.tl)).then(a => {
+      if (tok !== show.tok) return;
+      body.querySelectorAll('img').forEach((im, k) => { if (!a[k] || (im.nextElementSibling && im.nextElementSibling.classList.contains('tl'))) return; im.insertAdjacentHTML('afterend', a[k]); im.addEventListener('load', refit); });
+      refit();
+    });
+  }
+  // 預覽視窗本身就鋪滿視窗（position:fixed），不進入全螢幕（老師 2026-12-08 規定）
+  function open() { ov.hidden = false; show(cur); }
+  function close() { ov.hidden = true; }
+  async function save() {
+    const x = DOCS[cur];
+    const plain = () => { const a = d.createElement('a'); a.href = window.HPDF ? URL.createObjectURL(new Blob([Uint8Array.from(atob(HPDF), c => c.charCodeAt(0))], { type: 'application/pdf' })) : x.pdf; a.download = x.name; d.body.appendChild(a); a.click(); a.remove(); };
+    if (window.showSaveFilePicker && location.protocol !== 'file:') {
+      let h;
+      try { h = await window.showSaveFilePicker({ suggestedName: x.name, startIn: 'desktop', types: [{ description: 'PDF', accept: { 'application/pdf': ['.pdf'] } }] }); }
+      catch (err) { if (err && err.name === 'AbortError') return; h = null; }
+      if (h) { try { const r = await fetch(x.pdf, { cache: 'no-store' }); if (!r.ok) throw 0; const w = await h.createWritable(); await r.body.pipeTo(w); return; } catch (_) {} }
+    }
+    plain();
+  }
+  let b = $('thkb');
+  if (b) { const c = b.cloneNode(true); b.replaceWith(c); b = c; }   // 拿掉原本的直接下載，改開預覽
+  // 下載鈕與預覽視窗內的點擊／按鍵一律在 window 捕獲階段自己處理並停止傳遞，
+  // 頁面「第一次點擊就自動全螢幕」之類的 document 監聽收不到 → 按下載圖示不會全螢幕。
+  const guard = e => {
+    let t = e.target; if (t && t.nodeType === 3) t = t.parentNode;   // selectstart 的 target 可能是文字節點
+    if (!t || !t.closest) return;
+    const onBtn = b && b.contains(t), inOv = !ov.hidden && ov.contains(t);
+    if (!onBtn && !inOv) return;
+    e.stopPropagation();
+    if (e.type !== 'click') return;
+    e.preventDefault();
+    if (onBtn) { open(); if (b.blur) b.blur(); return; }
+    const tab = t.closest('.thk-tab');
+    if (tab && tab.href) window.open(tab.href, '_blank', 'noopener');
+    else if (tab) show(+tab.dataset.i);
+    else if (t.closest('.thk-dl')) save();
+    else if (t.closest('.thk-x')) close();
+    else if (t.closest('.tl a.lk')) window.open(t.closest('a.lk').href, '_blank', 'noopener');   // 講義上的 QR code → 開對應網頁
+    else if (t.tagName === 'IMG' || t.closest('.tl')) {
+      if (String(window.getSelection && getSelection())) return;   // 圈選文字時不放大縮小
+      const im = t.tagName === 'IMG' ? t : t.closest('.tl').previousElementSibling;
+      body.classList.toggle('thk-zoom'); refit(); if (body.classList.contains('thk-multi')) im.scrollIntoView({ block: 'start' }); refit(); }
+  };
+  ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click', 'dblclick', 'selectstart', 'copy', 'contextmenu'].forEach(k => window.addEventListener(k, guard, true));
+  window.addEventListener('keydown', e => { if (ov.hidden) return; e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); close(); } }, true);
+})();
+</script>
+<script>if(location.protocol==='file:'){const j=document.createElement('script');j.src='video/handout.js';document.body.appendChild(j)}</script>
+</body>
+</html>
