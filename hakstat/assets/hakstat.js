@@ -176,7 +176,14 @@
 
 /* pen-start：由 pen_sync.py 產生 */
 (function(){var deck=function(){try{return parent!==window&&!!parent.document.getElementById('stage');}catch(e){return false;}};
-window.PTR_OPT={skip:function(){return deck();},target:function(){return (function(q){return q&&!q.hidden?q:document.body;})(document.getElementById('qrfull'));},short:function(k){var b=document.querySelector('.bar');window.scrollBy({top:(k==='PageDown'?1:-1)*Math.max(120,innerHeight-(b?b.offsetHeight:0)-40),behavior:'smooth'});}};})();
+window.PTR_OPT={skip:function(){return deck();},target:function(){return (function(q){return q&&!q.hidden?q:document.body;})(document.getElementById('qrfull'));},short:function(k){var b=document.querySelector('.bar');window.scrollBy({top:(k==='PageDown'?1:-1)*Math.max(120,innerHeight-(b?b.offsetHeight:0)-40),behavior:'smooth'});}};
+(function(){var last={};window.addEventListener('keydown',function(e){var k=e.key,t=e.target;
+if(k!=='ArrowUp'&&k!=='ArrowDown'||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing||deck()||(function(q){return q&&!q.hidden;})(document.getElementById('qrfull')))return;
+if(t&&t.closest&&t.closest('input:not([type=checkbox]):not([type=radio]):not([type=button]),textarea,select,[contenteditable=""],[contenteditable=true]'))return;
+var b=(document.scrollingElement||document.documentElement);if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+var n=performance.now(),h=b.clientHeight,y=(n-last.t<500?last.y:b.scrollTop)+(k==='ArrowDown'?1:-1)*(e.repeat?45:Math.max(80,Math.round(h*.15)));
+y=Math.max(0,Math.min(y,b.scrollHeight-h));last={y:y,t:n};b.scrollTo({top:y,behavior:e.repeat?'instant':'smooth'});},true);})();
+})();
 /* 簡報筆（詹宗龍，臺中明道中學；標準件 taigi-web-deck/assets/pointer.js）
    Page Up／Page Down 短按換頁（放開時換），按住 0.3 秒以上＝螢光筆／2 倍放大聚光燈，放開就恢復。
    短按時補送一個帶 short 記號的 keydown，由網頁原本的翻頁程式處理。單一文件的網頁直接放在最後即可。
