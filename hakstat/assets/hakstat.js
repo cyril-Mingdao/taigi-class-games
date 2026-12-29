@@ -173,3 +173,47 @@
     }
   }
 })();
+
+/* pen-start：由 pen_sync.py 產生 */
+(function(){var deck=function(){try{return parent!==window&&!!parent.document.getElementById('stage');}catch(e){return false;}};
+window.PTR_OPT={skip:function(){return deck();},target:function(){return (function(q){return q&&!q.hidden?q:document.body;})(document.getElementById('qrfull'));},short:function(k){var b=document.querySelector('.bar');window.scrollBy({top:(k==='PageDown'?1:-1)*Math.max(120,innerHeight-(b?b.offsetHeight:0)-40),behavior:'smooth'});}};})();
+/* 簡報筆（詹宗龍，臺中明道中學；標準件 taigi-web-deck/assets/pointer.js）
+   Page Up／Page Down 短按換頁（放開時換），按住 0.3 秒以上＝螢光筆／2 倍放大聚光燈，放開就恢復。
+   短按時補送一個帶 short 記號的 keydown，由網頁原本的翻頁程式處理。單一文件的網頁直接放在最後即可。
+   會捲動的網頁（學思達講義）先設 window.PTR_OPT＝{skip():true 就不處理, target():要放大的元素, short(k):短按時做的事}，三項都可省略。 */
+(()=>{
+const O=window.PTR_OPT||{};
+const PT={m:'',x:null,y:null,pts:[],raf:0,cv:null,pend:null,on:0};
+function ptMove(e){(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e]).forEach(v=>{PT.x=v.clientX;PT.y=v.clientY;if(PT.m==='PageUp')PT.pts.push({x:PT.x,y:PT.y,t:performance.now()})})}
+function ptStart(k){PT.m=k;PT.pts=[];PT.t=performance.now();
+ if(!PT.cv){const c=PT.cv=document.createElement('canvas');c.id='ptr';c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;z-index:2147483647;cursor:none;touch-action:none;display:none';
+  if('popover' in c)c.popover='manual';c.addEventListener('pointermove',ptMove);['mousedown','pointerdown','click'].forEach(n=>c.addEventListener(n,e=>{e.preventDefault();e.stopPropagation()}));document.documentElement.append(c)}
+ PT.cv.style.display='block';if(PT.cv.showPopover)try{PT.cv.showPopover()}catch(e){}
+ PT.raf=requestAnimationFrame(ptDraw)}
+function ptUnzoom(){const z=PT.z;if(!z)return;PT.z=null;z.el.style.transform=z.old[0];z.el.style.transformOrigin=z.old[1];if(z.clip)document.documentElement.style.overflowX=z.old[2]}
+/* 放大的中心：頁面有捲動時要加上捲動量，不然會放大到別的地方 */
+function ptZoom(x,y,k){let z=PT.z;if(!z){const el=O.target&&O.target()||document.body,h=document.documentElement,b=el.getBoundingClientRect(),fx=getComputedStyle(el).position==='fixed',v=e=>getComputedStyle(e).overflowX==='visible';
+  z=PT.z={el,fx,l:b.left+(fx?0:scrollX),t:b.top+(fx?0:scrollY),clip:el===document.body&&v(h)&&v(el),old:[el.style.transform,el.style.transformOrigin,h.style.overflowX]};if(z.clip)h.style.overflowX='hidden'}
+ z.el.style.transformOrigin=`${x+(z.fx?0:scrollX)-z.l}px ${y+(z.fx?0:scrollY)-z.t}px`;z.el.style.transform=`scale(${k})`}
+function ptStop(){if(PT.pend){clearTimeout(PT.pend.tm);PT.pend=null}if(!PT.m)return;PT.m='';PT.pts=[];cancelAnimationFrame(PT.raf);ptUnzoom();
+ if(PT.cv.hidePopover)try{PT.cv.hidePopover()}catch(e){}PT.cv.style.display='none'}
+function ptDraw(){if(!PT.m)return;const c=PT.cv,W=innerWidth,H=innerHeight,q=Math.min(devicePixelRatio||1,2),g=c.getContext('2d'),now=performance.now(),x=PT.x??W/2,y=PT.y??H/2,m=Math.min(W,H);
+ if(c.width!==Math.round(W*q)||c.height!==Math.round(H*q)){c.width=Math.round(W*q);c.height=Math.round(H*q)}
+ g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);
+ if(PT.m==='PageUp'){/* 螢光筆：粗筆跡，停 2.4 秒後淡掉；粉紅在黑、白、黃底都看得到 */
+  c.style.opacity=.5;const L=3000,F=600,P=PT.pts=PT.pts.filter(p=>now-p.t<L),R=m*.045;g.lineCap=g.lineJoin='round';g.lineWidth=R;
+  const old=P.filter(p=>now-p.t>L-F),nw=P.slice(Math.max(0,old.length-1));g.lineCap='butt';
+  for(let i=1;i<old.length;i++){g.strokeStyle=`rgba(255,45,149,${(L-(now-old[i].t))/F})`;g.beginPath();g.moveTo(old[i-1].x,old[i-1].y);g.lineTo(old[i].x,old[i].y);g.stroke()}
+  g.lineCap='round';g.strokeStyle=g.fillStyle='#ff2d95';if(nw.length>1){g.beginPath();g.moveTo(nw[0].x,nw[0].y);nw.slice(1).forEach(p=>g.lineTo(p.x,p.y));g.stroke()}
+  g.beginPath();g.arc(x,y,R/2,0,6.284);g.fill()}
+ else{c.style.opacity=1;let k=Math.min(1,(now-PT.t)/160);k=1-(1-k)*(1-k);ptZoom(x,y,1+k);
+  const r=m*.3,z=g.createRadialGradient(x,y,r*.93,x,y,r);z.addColorStop(0,'rgba(0,0,0,0)');z.addColorStop(1,'rgba(0,0,0,.86)');g.fillStyle=z;g.fillRect(0,0,W,H)}
+ PT.raf=requestAnimationFrame(ptDraw)}
+addEventListener('mousemove',e=>{if(!PT.m){PT.x=e.clientX;PT.y=e.clientY}},{capture:true,passive:true});
+addEventListener('keydown',e=>{const k=e.key;if(e.short||k!=='PageUp'&&k!=='PageDown'||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||O.skip&&O.skip())return;
+ e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;ptStop();PT.pend={k,at:e.timeStamp,hold:false,tm:setTimeout(()=>{if(PT.pend){PT.pend.hold=true;ptStart(k)}},300)}},true);
+addEventListener('keyup',e=>{const p=PT.pend;if(!p||e.key!==p.k)return;e.preventDefault();e.stopImmediatePropagation();ptStop();if(!p.hold||e.timeStamp-p.at<300){/* 電腦忙時計時器會先跑，用按鍵時間判斷才準 */if(O.short)return O.short(p.k);const v=new KeyboardEvent('keydown',{key:p.k,bubbles:true,cancelable:true});v.short=true;document.body.dispatchEvent(v)}},true);
+addEventListener('blur',ptStop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ptStop()});
+})();
+/* pen-end */
