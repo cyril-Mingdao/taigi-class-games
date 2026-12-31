@@ -35,7 +35,7 @@
 <!--FAVICON--><link rel="icon" type="image/png" sizes="192x192" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png"><!--/FAVICON-->
 <style>
 @font-face{font-family:"TauhuOo";src:url(fonts/tauhu-a.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E,U+E0,U+E1,U+E2,U+E9,U+EA,U+EC,U+ED,U+EE,U+F2,U+F3,U+F4,U+F9,U+FA,U+FB,U+101,U+113,U+12B,U+144,U+14D,U+16B,U+2CA,U+2CB,U+302,U+30D,U+2013,U+2014,U+2019,U+2026,U+2027,U+2500,U+3001,U+3002,U+300E,U+300F,U+30FB,U+3106,U+3112,U+311D,U+3124,U+3127,U+4E00,U+4E0A,U+4E0B,U+4E2D,U+4E3B,U+4F38,U+4F6E,U+4FD7,U+5047,U+5148,U+5165,U+5168,U+516D,U+5171,U+5206,U+53E3,U+53F0,U+540D,U+554F,U+5565,U+56DE,U+5716,U+5831,U+59CB,U+5B57,U+5B78,U+5B97,U+5BEB,U+5E55,U+5EF6,U+5F59,U+5F71,U+5FEB,U+6232,U+6291,U+63DB,U+652F,U+6548,U+6559,U+660E,U+662F,U+672C,U+6B63,U+7247,U+7269,U+7684,U+76E4,U+770B,U+771F,U+793A,U+7A2E,U+7AD9,U+7B46,U+7C21,U+7DB2,U+7DCA,U+7FFB,U+81C6,U+81FA,U+83EF,U+8783,U+87A2,U+87F9,U+89BD,U+8A5E,U+8A79,U+8A9E,U+8AB2,U+8DB3,U+904A,U+9053,U+9375,U+9589,U+958B,U+95A3,U+95DC,U+9762,U+97F3,U+9801,U+982D,U+984C,U+985E,U+986F,U+9B5A,U+9B77,U+9C07,U+9F8D,U+FF08,U+FF09,U+FF0C,U+FF0E,U+FF1A}
-@font-face{font-family:"TauhuOo";src:url(fonts/tauhu-b.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+3008,U+3009,U+300A,U+300B,U+300C,U+300D,U+3010,U+3011,U+4E03,U+4E09,U+4E0D,U+4E26,U+4E2A,U+4E38,U+4E4B,U+4E86,U+4E88,U+4E8E,U+4E94,U+4EBA,U+4ECB,U+4ECD,U+4ED4,U+4ED6,U+4ED9,U+4EDD,U+4EE5,U+4EF6,U+4F0A,U+4F47,U+4F4F,U+4F55,U+4F57,U+4F5C,U+4F60,U+4F7F,U+4F86,U+4F8B,U+4F9B,U+4FDD,U+4FEE,U+500B,U+500D,U+5019,U+501F,U+504C,U+505A,U+505C,U+507D,U+50B3,U+50C5,U+5144,U+5145,U+5149,U+5167,U+5169,U+516B,U+516C,U+5176,U+517C,U+5187,U+518D,U+51CD,U+51FA,U+5207,U+5217,U+5224,U+5229,U+5230,U+5236,U+524D,U+52D5,U+5340,U+5361,U+5373,U+5375,U+5377,U+539A,U+539F,U+53BB,U+53D6,U+53E4,U+53E5,U+53E6,U+53EA,U+53EB,U+53EF,U+5403,U+5404,U+5408,U+5409,U+540C,U+5411,U+5473,U+547D,U+548C,U+54A7,U+54B1,U+54C1,U+5546,U+555F,U+5599,U+55AE,U+55CE,U+5668,U+56C2,U+56DB,U+56E1,U+5708,U+570B,U+5713,U+571F,U+5728,U+5730,U+5740,U+5750,U+578B,U+57D4,U+584A,U+58A8,U+58D3,U+5916,U+591A,U+5927,U+592E,U+5931,U+593E,U+5973,U+597D,U+5982,U+59B9,U+59CA,U+5A18,U+5A36,U+5A46,U+5A5A,U+5AC1,U+5B50,U+5B55,U+5B58,U+5B69,U+5B9A,U+5BA4,U+5BB4,U+5BB6,U+5BB9,U+5BC4,U+5BE6,U+5BEC,U+5BF6,U+5C01,U+5C0D,U+5C0F,U+5C1A,U+5C31,U+5C3A,U+5C3E,U+5C45,U+5C64,U+5C6C,U+5D4C,U+5DE5,U+5DE6,U+5DF1,U+5DF2,U+5E03,U+5E2B,U+5E36,U+5E38,U+5E73,U+5E7C,U+5E7E,U+5E8F,U+5E95,U+5EA6,U+5EFA,U+5F0F,U+5F15,U+5F1F,U+5F35,U+5F62,U+5F80,U+5F88,U+5F8B,U+5F8C,U+5F97,U+5F9E,U+5FA9,U+5FB5,U+5FC3,U+5FD9,U+600E,U+601D,U+6062,U+60A8,U+611B,U+614B,U+61C2,U+61C9,U+6210,U+6211,U+6216,U+623F,U+6240,U+6241,U+6247,U+624B,U+624D,U+6253,U+6293,U+6295,U+62BD,U+62C4,U+62DB,U+62FF,U+6307,U+6309,U+6340,U+6355,U+6372,U+6380,U+6388,U+6389,U+6392,U+63A0,U+63A5,U+63A7,U+63D0,U+63D2,U+6416,U+642C,U+64AD,U+64C7,U+64CA,U+64CE,U+64D4,U+64E6,U+64EC,U+6536,U+6539,U+653E,U+6557,U+6562,U+6563,U+6574,U+6578,U+6587,U+6599,U+659C,U+65B0,U+65B7,U+65B9,U+65BC,U+65E9,U+6613,U+6642,U+667A,U+6697,U+66AB,U+66F4,U+66F8,U+6700,U+6703,U+6709,U+672A,U+677F,U+679C,U+679D,U+683C,U+6846,U+6848,U+684C,U+689D,U+6982,U+6A19,U+6A23,U+6A5F,U+6A62,U+6A6B,U+6A94,U+6B04,U+6B0A,U+6B21,U+6B62,U+6B65,U+6BB5,U+6BBC,U+6BCB,U+6BCD,U+6BCF,U+6BD4,U+6BDB,U+6C34,U+6C41,U+6C6B,U+6C92,U+6C99,U+6CD5,U+6CE2,U+6CF3,U+6D0B,U+6D6A,U+6D77,U+6D88,U+6DE1,U+6E38,U+6E56,U+6E90,U+6E96,U+6ED1,U+6EFF,U+6F22,U+6F8E,U+700F,U+7063,U+7092,U+70BA,U+70CF,U+7121,U+7136,U+7167,U+71C8,U+71D2,U+71DF,U+7248,U+724C,U+7260,U+7279,U+72C0,U+7336,U+7372,U+7375,U+7389,U+738B,U+73A9,U+73CA,U+73FE,U+7406,U+745A,U+74B0,U+751F,U+7522,U+7528,U+7531,U+7559,U+7565,U+756B,U+758A,U+7626,U+767D,U+767E,U+7686,U+76DB,U+76E3,U+76EE,U+76F4,U+76F8,U+776D,U+77E5,U+77ED,U+77F3,U+7802,U+786C,U+78BC,U+78EF,U+7901,U+795D,U+7965,U+7981,U+798F,U+79D2,U+79FB,U+7A0B,U+7A31,U+7A7A,U+7A84,U+7A97,U+7ACB,U+7AE0,U+7B2C,U+7B49,U+7B54,U+7BA1,U+7BC0,U+7BD9,U+7C43,U+7C64,U+7C89,U+7C92,U+7C97,U+7D05,U+7D0B,U+7D30,U+7D39,U+7D44,U+7D50,U+7D66,U+7D72,U+7D93,U+7DB1,U+7DD2,U+7DDA,U+7E2E,U+7E3D,U+7E6A,U+7F85,U+7FA9,U+7FD2,U+7FFC,U+8001,U+800D,U+805A,U+805E,U+806F,U+8072,U+807D,U+8089,U+80A2,U+80A5,U+80B2,U+80C3,U+80D6,U+80FD,U+8150,U+8166,U+8173,U+81EA,U+8207,U+8208,U+821E,U+822C,U+8239,U+8272,U+82B1,U+82B3,U+82B9,U+82E5,U+83DC,U+83F1,U+842C,U+8457,U+8490,U+849C,U+8655,U+865F,U+87BA,U+87F3,U+8818,U+884C,U+8882,U+88AB,U+88DC,U+88DD,U+88E1,U+88FD,U+8907,U+898B,U+898F,U+8993,U+8996,U+89D2,U+89E3,U+8A08,U+8A18,U+8A2D,U+8A66,U+8A71,U+8A72,U+8A8C,U+8AA0,U+8AA4,U+8AAA,U+8AC7,U+8ACB,U+8AE7,U+8B1B,U+8B6F,U+8B80,U+8B8A,U+8B93,U+8C46,U+8CC0,U+8CC7,U+8CCA,U+8CE3,U+8CF0,U+8D70,U+8D77,U+8DD1,U+8DDD,U+8DDF,U+8DE1,U+8DE4,U+8DEF,U+8EAB,U+8EC0,U+8EDF,U+8F03,U+8F09,U+8F49,U+8FCC,U+8FF0,U+9001,U+900F,U+9010,U+9019,U+901A,U+901F,U+9023,U+9032,U+904E,U+9054,U+905E,U+9069,U+906E,U+9078,U+9084,U+90E8,U+90ED,U+90FD,U+91CB,U+91CC,U+91CD,U+91E3,U+9215,U+92EA,U+9304,U+932F,U+9577,U+9592,U+9593,U+9598,U+9644,U+9650,U+968A,U+968E,U+9694,U+96BB,U+96C6,U+96D9,U+96DC,U+96DE,U+96E2,U+96FB,U+9752,U+975E,U+97ED,U+9802,U+9805,U+9806,U+9810,U+9813,U+9846,U+98A8,U+98DF,U+98E2,U+98EF,U+98FC,U+990A,U+99AC,U+9A5F,U+9AD4,U+9AD8,U+9C2D,U+9C46,U+9E79,U+9EBB,U+9EBC,U+9EC3,U+9ECF,U+9ED1,U+9EDE,U+9F20,U+FF01,U+FF0B,U+FF0F,U+FF1B,U+FF1D,U+FF1F,U+FF5E,U+20547,U+28468}
+@font-face{font-family:"TauhuOo";src:url(fonts/tauhu-b.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+3008,U+3009,U+300A,U+300B,U+300C,U+300D,U+3010,U+3011,U+4E03,U+4E09,U+4E0D,U+4E26,U+4E2A,U+4E38,U+4E4B,U+4E86,U+4E88,U+4E8B,U+4E8E,U+4E94,U+4EBA,U+4ECB,U+4ECD,U+4ED4,U+4ED6,U+4ED9,U+4EDD,U+4EE5,U+4EF6,U+4F0A,U+4F47,U+4F4D,U+4F4F,U+4F55,U+4F57,U+4F5C,U+4F60,U+4F7F,U+4F86,U+4F8B,U+4F9B,U+4FDD,U+4FEE,U+500B,U+500D,U+5019,U+501F,U+504C,U+505A,U+505C,U+507D,U+50B3,U+50C5,U+5143,U+5144,U+5145,U+5149,U+5167,U+5169,U+516B,U+516C,U+5176,U+517C,U+5187,U+518D,U+51CD,U+51FA,U+5207,U+5217,U+5224,U+5225,U+5229,U+5230,U+5236,U+524D,U+52A0,U+52D5,U+5340,U+5361,U+5373,U+5375,U+5377,U+539A,U+539F,U+53BB,U+53D6,U+53E4,U+53E5,U+53E6,U+53EA,U+53EB,U+53EF,U+5403,U+5404,U+5408,U+5409,U+540C,U+5411,U+5473,U+547D,U+548C,U+54A7,U+54B1,U+54C1,U+5546,U+555F,U+5599,U+55AE,U+55CE,U+5668,U+56C2,U+56DB,U+56E1,U+56FA,U+5708,U+570B,U+5713,U+571F,U+5728,U+5730,U+5740,U+5750,U+578B,U+57D4,U+584A,U+58A8,U+58D3,U+5916,U+591A,U+5927,U+592E,U+5931,U+593E,U+5973,U+597D,U+5982,U+59B9,U+59CA,U+5A18,U+5A36,U+5A46,U+5A5A,U+5AC1,U+5B50,U+5B55,U+5B58,U+5B69,U+5B9A,U+5BA4,U+5BB4,U+5BB6,U+5BB9,U+5BC4,U+5BE6,U+5BEC,U+5BF6,U+5C01,U+5C0D,U+5C0F,U+5C1A,U+5C31,U+5C3A,U+5C3E,U+5C45,U+5C64,U+5C6C,U+5D4C,U+5DE5,U+5DE6,U+5DF1,U+5DF2,U+5E03,U+5E2B,U+5E36,U+5E38,U+5E73,U+5E7C,U+5E7E,U+5E8F,U+5E95,U+5EA6,U+5EFA,U+5F0F,U+5F15,U+5F1F,U+5F35,U+5F62,U+5F80,U+5F88,U+5F8B,U+5F8C,U+5F97,U+5F9E,U+5FA9,U+5FB5,U+5FC3,U+5FD9,U+600E,U+601D,U+6062,U+60A8,U+611B,U+614B,U+61C2,U+61C9,U+61F8,U+6210,U+6211,U+6216,U+623F,U+6240,U+6241,U+6247,U+624B,U+624D,U+6253,U+6293,U+6295,U+62BD,U+62C4,U+62DB,U+62FF,U+6307,U+6309,U+6340,U+6355,U+6372,U+6380,U+6388,U+6389,U+6392,U+63A0,U+63A5,U+63A7,U+63D0,U+63D2,U+63E3,U+6416,U+642C,U+64AD,U+64C7,U+64CA,U+64CE,U+64D4,U+64E6,U+64EC,U+6536,U+6539,U+653E,U+6557,U+6562,U+6563,U+6574,U+6578,U+6587,U+6599,U+659C,U+65B0,U+65B7,U+65B9,U+65BC,U+65E9,U+6613,U+6642,U+667A,U+6697,U+66AB,U+66F4,U+66F8,U+6700,U+6703,U+6709,U+672A,U+6771,U+677F,U+679C,U+679D,U+683C,U+6846,U+6848,U+684C,U+689D,U+695A,U+6982,U+6A19,U+6A23,U+6A5F,U+6A62,U+6A6B,U+6A94,U+6B04,U+6B0A,U+6B21,U+6B62,U+6B65,U+6BB5,U+6BBC,U+6BCB,U+6BCD,U+6BCF,U+6BD4,U+6BDB,U+6C34,U+6C41,U+6C6B,U+6C92,U+6C99,U+6CD5,U+6CE2,U+6CF3,U+6D0B,U+6D6A,U+6D77,U+6D88,U+6DE1,U+6DFA,U+6E05,U+6E38,U+6E56,U+6E90,U+6E96,U+6ED1,U+6EFF,U+6F22,U+6F8E,U+700F,U+7063,U+7092,U+70BA,U+70CF,U+7121,U+7136,U+7167,U+71C8,U+71D2,U+71DF,U+7248,U+724C,U+7260,U+7279,U+72C0,U+7336,U+7372,U+7375,U+7389,U+738B,U+73A9,U+73CA,U+73FE,U+7406,U+745A,U+74B0,U+751F,U+7522,U+7528,U+7531,U+7559,U+7565,U+756B,U+758A,U+7626,U+767D,U+767E,U+7686,U+76DB,U+76E3,U+76EE,U+76F4,U+76F8,U+7701,U+776D,U+77E5,U+77ED,U+77F3,U+7802,U+786C,U+78BC,U+78EF,U+7901,U+795D,U+7965,U+7981,U+798F,U+79D2,U+79FB,U+7A0B,U+7A31,U+7A7A,U+7A84,U+7A97,U+7ACB,U+7AE0,U+7B2C,U+7B49,U+7B54,U+7BA1,U+7BC0,U+7BD9,U+7C43,U+7C64,U+7C89,U+7C92,U+7C97,U+7D05,U+7D0B,U+7D20,U+7D30,U+7D39,U+7D44,U+7D50,U+7D66,U+7D72,U+7D93,U+7DB1,U+7DD2,U+7DDA,U+7E2E,U+7E3D,U+7E6A,U+7F85,U+7FA9,U+7FD2,U+7FFC,U+8001,U+800C,U+800D,U+805A,U+805E,U+806F,U+8072,U+807D,U+8089,U+80A2,U+80A5,U+80B2,U+80C3,U+80D6,U+80FD,U+8150,U+8166,U+8173,U+81EA,U+8207,U+8208,U+821E,U+822C,U+8239,U+8272,U+82B1,U+82B3,U+82B9,U+82E5,U+83DC,U+83F1,U+842C,U+8457,U+8490,U+849C,U+8655,U+865F,U+87BA,U+87F3,U+8818,U+884C,U+8882,U+88AB,U+88DC,U+88DD,U+88E1,U+88FD,U+8907,U+897F,U+8981,U+898B,U+898F,U+8993,U+8996,U+89D2,U+89E3,U+8A08,U+8A18,U+8A2D,U+8A66,U+8A71,U+8A72,U+8A8C,U+8AA0,U+8AA4,U+8AAA,U+8AC7,U+8ACB,U+8AE7,U+8B1B,U+8B6F,U+8B80,U+8B8A,U+8B93,U+8C46,U+8CC0,U+8CC7,U+8CCA,U+8CE3,U+8CF0,U+8D70,U+8D77,U+8DD1,U+8DDD,U+8DDF,U+8DE1,U+8DE4,U+8DEF,U+8EAB,U+8EC0,U+8EDF,U+8F03,U+8F09,U+8F49,U+8FCC,U+8FF0,U+9001,U+900F,U+9010,U+9019,U+901A,U+901F,U+9023,U+9032,U+904E,U+9054,U+905E,U+9069,U+906E,U+9078,U+9084,U+90E8,U+90ED,U+90FD,U+91CB,U+91CC,U+91CD,U+91CF,U+91E3,U+9215,U+92EA,U+9304,U+932F,U+9577,U+9592,U+9593,U+9598,U+9644,U+9650,U+968A,U+968E,U+9694,U+96BB,U+96C6,U+96D9,U+96DC,U+96DE,U+96E2,U+96FB,U+9752,U+975E,U+97ED,U+9802,U+9805,U+9806,U+9810,U+9813,U+9846,U+98A8,U+98DF,U+98E2,U+98EF,U+98FC,U+990A,U+99AC,U+9A5F,U+9AD4,U+9AD8,U+9C2D,U+9C46,U+9E79,U+9EBB,U+9EBC,U+9EC3,U+9ECF,U+9ED1,U+9EDE,U+9F20,U+FF01,U+FF0B,U+FF0F,U+FF1B,U+FF1D,U+FF1F,U+FF5E,U+20547,U+28468}
 
 :root{
   --black:#111111; --yellow:#FFD400; --white:#FFFFFF; --g1:#2A2A2A; --g2:#F5F5F5; --muted:#9a9a9a;
@@ -247,7 +247,13 @@ body.is-cover .nav{border-top-color:transparent}
 .ring::before{content:"";position:absolute;inset:11%;border-radius:50%;background:var(--black)}
 .ring b{position:relative;color:var(--yellow);font-weight:900;font-size:clamp(20px,5.4vmin,56px);line-height:1;font-variant-numeric:tabular-nums}
 .ring.run{opacity:1}
-.ops{grid-area:ops;display:grid;grid-template-rows:repeat(var(--n,8),minmax(0,1fr));gap:calc(var(--gap)*.55);min-height:0}
+/* v6 選項頂懸的階段牌：華語學名（白）→ 台語名（黃），揣會著這馬是佗一階段 */
+.opw{grid-area:ops;display:grid;grid-template-rows:auto minmax(0,1fr);gap:calc(var(--gap)*.55);min-height:0;min-width:0}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:calc(var(--gap)*.4)}
+.ph span{border-radius:calc(var(--r)*.6);border:2px solid #4a4a4a;color:var(--muted);text-align:center;white-space:nowrap;font-weight:900;font-size:clamp(13px,3vmin,30px);line-height:1.35;transition:background .5s,color .5s,border-color .5s}
+.qz:not(.tai) .ph .a{background:var(--white);border-color:var(--white);color:var(--black)}
+.qz.tai .ph .b{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+.ops{display:grid;grid-template-rows:repeat(var(--n,8),minmax(0,1fr));gap:calc(var(--gap)*.55);min-height:0}
 .op{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:.5em;border:2px solid var(--g1);background:var(--g1);color:var(--white);border-radius:calc(var(--r)*.8);padding:0 .5em;cursor:pointer;min-height:0;min-width:0;overflow:hidden;font-size:16px;transition:background .5s,border-color .5s,color .5s;-webkit-tap-highlight-color:transparent}
 .op .ol{display:inline-flex;align-items:center;justify-content:center;width:min(6vmin,52px,6.4cqh);aspect-ratio:1;border-radius:50%;background:var(--yellow);color:var(--black);font-weight:900;font-size:min(3.6vmin,30px,4cqh);transition:.5s}
 .op .lay{position:relative;height:100%;min-width:0}
@@ -260,6 +266,11 @@ body.is-cover .nav{border-top-color:transparent}
 /* v2 雙數（B D F H）用白底，跟單數隔開較好讀 */
 .op:nth-child(even){background:var(--white);border-color:var(--white);color:var(--black)}
 .op:nth-child(even):hover,.op:nth-child(even):focus-visible{border-color:var(--yellow)}
+/* v6 切到台語名：規排變黃底烏字（單數黃、雙數淺黃），佮華語學名的烏／白底分予清楚 */
+.tai .op{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+.tai .op:nth-child(even){background:#FFF3B0;border-color:#FFF3B0}
+.tai .op:hover,.tai .op:focus-visible,.tai .op:nth-child(even):hover,.tai .op:nth-child(even):focus-visible{border-color:var(--white)}
+.tai .op .ol{background:var(--black);color:var(--yellow)}
 /* v2 答毋著＝紅底白字；答著＝青底白字 */
 .ops .op.wrong,.ops .op.wrong:hover{background:#C62828;border-color:#C62828;color:#fff}
 .ops .op.right,.ops .op.right:hover{background:#15803D;border-color:#15803D;color:#fff}
@@ -672,7 +683,8 @@ quiz(d) {
     eb.addEventListener('click', () => { tx.classList.add('on'); stopTimer(); if (st.length) { lift(top + 1); eb.textContent = top < st.length - 1 ? '閣一張' : '說明'; } });   // PPT：說明擦去進入＋讀秒停止＋上層照片淡出
     // 點照片＝換下一張（第一次點同「說明」：說明擦出、讀秒停）；上尾張閣點，轉去頭一張
     if (more) pc.addEventListener('click', e => { if (e.target.closest('a')) return; if (top === st.length - 1) { lift(0); eb.textContent = '閣一張'; } else eb.click(); });
-    s.append(pc, ex, ops);
+    const ow = el('div', 'opw', '<div class="ph"><span class="a">華語學名</span><span class="b">台語名：請作答</span></div>'); ow.append(ops);
+    s.append(pc, ex, ow);
     o.reset = () => { tx.classList.remove('on'); if (st.length) { lift(0); eb.textContent = '說明'; } clear(); resetRing(ring); };
     return o;
 },
@@ -929,8 +941,11 @@ const h0 = parseInt(location.hash.slice(1), 10); initGame(); if (h0 > 0 && h0 <=
 if (document.fonts && document.fonts.ready) { document.fonts.ready.then(() => fitSlide(S[currentSlide].node)); document.fonts.addEventListener('loadingdone', () => { fitInfo(); fitSlide(S[currentSlide].node); }); }
 /* 簡報筆（詹宗龍，臺中明道中學；標準件 taigi-web-deck/assets/pointer.js）
    Page Up／Page Down 短按換頁（放開時換），按住 0.3 秒以上＝螢光筆／2 倍放大聚光燈，放開就恢復。
-   短按時補送一個帶 short 記號的 keydown，由網頁原本的翻頁程式處理。單一文件的網頁直接放在最後即可。 */
+   短按時補送一個帶 short 記號的 keydown，由網頁原本的翻頁程式處理。單一文件的網頁直接放在最後即可。
+   會捲動的網頁（學思達講義）先設 window.PTR_OPT＝{skip():true 就不處理, target():要放大的元素, short(k):短按時做的事,
+   fixed:true 放大整頁時，固定在畫面上的東西（播放列、字卡）留在原位一起放大}，都可省略。 */
 (()=>{
+const O=window.PTR_OPT||{};
 const PT={m:'',x:null,y:null,pts:[],raf:0,cv:null,pend:null,on:0};
 function ptMove(e){(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e]).forEach(v=>{PT.x=v.clientX;PT.y=v.clientY;if(PT.m==='PageUp')PT.pts.push({x:PT.x,y:PT.y,t:performance.now()})})}
 function ptStart(k){PT.m=k;PT.pts=[];PT.t=performance.now();
@@ -938,7 +953,15 @@ function ptStart(k){PT.m=k;PT.pts=[];PT.t=performance.now();
   if('popover' in c)c.popover='manual';c.addEventListener('pointermove',ptMove);['mousedown','pointerdown','click'].forEach(n=>c.addEventListener(n,e=>{e.preventDefault();e.stopPropagation()}));document.documentElement.append(c)}
  PT.cv.style.display='block';if(PT.cv.showPopover)try{PT.cv.showPopover()}catch(e){}
  PT.raf=requestAnimationFrame(ptDraw)}
-function ptStop(){if(PT.pend){clearTimeout(PT.pend.tm);PT.pend=null}if(!PT.m)return;PT.m='';PT.pts=[];cancelAnimationFrame(PT.raf);document.body.style.transform=document.body.style.transformOrigin='';
+function ptUnzoom(){const z=PT.z;if(!z)return;PT.z=null;z.fix.forEach(([e,t])=>e.style.translate=t);z.el.style.transform=z.old[0];z.el.style.transformOrigin=z.old[1];if(z.clip)document.documentElement.style.overflowX=z.old[2]}
+/* 放大的中心：頁面有捲動時要加上捲動量，不然會放大到別的地方 */
+function ptZoom(x,y,k){let z=PT.z;if(!z){const el=O.target&&O.target()||document.body,h=document.documentElement,b=el.getBoundingClientRect(),fx=getComputedStyle(el).position==='fixed',v=e=>getComputedStyle(e).overflowX==='visible';
+  z=PT.z={el,fx,l:b.left+(fx?0:scrollX),t:b.top+(fx?0:scrollY),clip:el===document.body&&v(h)&&v(el),old:[el.style.transform,el.style.transformOrigin,h.style.overflowX],fix:[]};if(z.clip)h.style.overflowX='hidden';
+  /* 整頁一加 transform，position:fixed 就改以整頁為準而跑掉：先記原位，再用 translate 移回來 */
+  if(O.fixed&&!fx){const F=[...el.querySelectorAll('*')].filter(e=>getComputedStyle(e).position==='fixed'&&e.getClientRects().length).map(e=>[e,e.getBoundingClientRect(),e.style.translate]);
+   el.style.transform='scale(1)';F.forEach(([e,a,t])=>{const c=e.getBoundingClientRect();if(Math.abs(a.left-c.left)+Math.abs(a.top-c.top)>.5){z.fix.push([e,t]);e.style.translate=`${a.left-c.left}px ${a.top-c.top}px`}})}}
+ z.el.style.transformOrigin=`${x+(z.fx?0:scrollX)-z.l}px ${y+(z.fx?0:scrollY)-z.t}px`;z.el.style.transform=`scale(${k})`}
+function ptStop(){if(PT.pend){clearTimeout(PT.pend.tm);PT.pend=null}if(!PT.m)return;PT.m='';PT.pts=[];cancelAnimationFrame(PT.raf);ptUnzoom();
  if(PT.cv.hidePopover)try{PT.cv.hidePopover()}catch(e){}PT.cv.style.display='none'}
 function ptDraw(){if(!PT.m)return;const c=PT.cv,W=innerWidth,H=innerHeight,q=Math.min(devicePixelRatio||1,2),g=c.getContext('2d'),now=performance.now(),x=PT.x??W/2,y=PT.y??H/2,m=Math.min(W,H);
  if(c.width!==Math.round(W*q)||c.height!==Math.round(H*q)){c.width=Math.round(W*q);c.height=Math.round(H*q)}
@@ -949,13 +972,13 @@ function ptDraw(){if(!PT.m)return;const c=PT.cv,W=innerWidth,H=innerHeight,q=Mat
   for(let i=1;i<old.length;i++){g.strokeStyle=`rgba(255,45,149,${(L-(now-old[i].t))/F})`;g.beginPath();g.moveTo(old[i-1].x,old[i-1].y);g.lineTo(old[i].x,old[i].y);g.stroke()}
   g.lineCap='round';g.strokeStyle=g.fillStyle='#ff2d95';if(nw.length>1){g.beginPath();g.moveTo(nw[0].x,nw[0].y);nw.slice(1).forEach(p=>g.lineTo(p.x,p.y));g.stroke()}
   g.beginPath();g.arc(x,y,R/2,0,6.284);g.fill()}
- else{c.style.opacity=1;let k=Math.min(1,(now-PT.t)/160);k=1-(1-k)*(1-k);const b=document.body.style;b.transformOrigin=`${x}px ${y}px`;b.transform=`scale(${1+k})`;
+ else{c.style.opacity=1;let k=Math.min(1,(now-PT.t)/160);k=1-(1-k)*(1-k);ptZoom(x,y,1+k);
   const r=m*.3,z=g.createRadialGradient(x,y,r*.93,x,y,r);z.addColorStop(0,'rgba(0,0,0,0)');z.addColorStop(1,'rgba(0,0,0,.86)');g.fillStyle=z;g.fillRect(0,0,W,H)}
  PT.raf=requestAnimationFrame(ptDraw)}
 addEventListener('mousemove',e=>{if(!PT.m){PT.x=e.clientX;PT.y=e.clientY}},{capture:true,passive:true});
-addEventListener('keydown',e=>{const k=e.key;if(e.short||k!=='PageUp'&&k!=='PageDown'||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+addEventListener('keydown',e=>{const k=e.key;if(e.short||k!=='PageUp'&&k!=='PageDown'||e.target.matches&&e.target.matches('textarea,input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button])')||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||O.skip&&O.skip())return;
  e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;ptStop();PT.pend={k,at:e.timeStamp,hold:false,tm:setTimeout(()=>{if(PT.pend){PT.pend.hold=true;ptStart(k)}},300)}},true);
-addEventListener('keyup',e=>{const p=PT.pend;if(!p||e.key!==p.k)return;e.preventDefault();e.stopImmediatePropagation();ptStop();if(!p.hold||e.timeStamp-p.at<300){/* 電腦忙時計時器會先跑，用按鍵時間判斷才準 */const v=new KeyboardEvent('keydown',{key:p.k,bubbles:true,cancelable:true});v.short=true;document.body.dispatchEvent(v)}},true);
+addEventListener('keyup',e=>{const p=PT.pend;if(!p||e.key!==p.k)return;e.preventDefault();e.stopImmediatePropagation();ptStop();if(!p.hold||e.timeStamp-p.at<300){/* 電腦忙時計時器會先跑，用按鍵時間判斷才準 */if(O.short)return O.short(p.k);const v=new KeyboardEvent('keydown',{key:p.k,bubbles:true,cancelable:true});v.short=true;document.body.dispatchEvent(v)}},true);
 addEventListener('blur',ptStop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ptStop()});
 })();
@@ -1057,6 +1080,62 @@ d.addEventListener('fullscreenchange',fsc);d.addEventListener('webkitfullscreenc
   ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click', 'dblclick', 'selectstart', 'copy', 'contextmenu'].forEach(k => window.addEventListener(k, guard, true));
   window.addEventListener('keydown', e => { if (ov.hidden) return; e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); close(); } }, true);
 })();
+</script>
+<script id="hak-pen">/* pen-start：由 pen_sync.py 產生 */
+(function(){var deck=function(){try{return parent!==window&&!!parent.document.getElementById('stage');}catch(e){return false;}};
+window.PTR_OPT={skip:function(){return !document.querySelector('#thk')||document.querySelector('#thk').hidden||deck();},target:function(){return document.querySelector('#thk');},short:function(k){var b=document.querySelector('#thk .thk-body');b.scrollBy({top:(k==='PageDown'?1:-1)*Math.max(120,b.clientHeight-40),behavior:'smooth'});}};
+(function(){var last={};window.addEventListener('keydown',function(e){var k=e.key,t=e.target;
+if(k!=='ArrowUp'&&k!=='ArrowDown'||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing||!document.querySelector('#thk')||document.querySelector('#thk').hidden||deck())return;
+if(t&&t.closest&&t.closest('input:not([type=checkbox]):not([type=radio]):not([type=button]),textarea,select,[contenteditable=""],[contenteditable=true]'))return;
+var b=document.querySelector('#thk .thk-body');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+var n=performance.now(),h=b.clientHeight,y=(n-last.t<500?last.y:b.scrollTop)+(k==='ArrowDown'?1:-1)*(e.repeat?45:Math.max(80,Math.round(h*.15)));
+y=Math.max(0,Math.min(y,b.scrollHeight-h));last={y:y,t:n};b.scrollTo({top:y,behavior:e.repeat?'instant':'smooth'});},true);})();
+})();
+/* 簡報筆（詹宗龍，臺中明道中學；標準件 taigi-web-deck/assets/pointer.js）
+   Page Up／Page Down 短按換頁（放開時換），按住 0.3 秒以上＝螢光筆／2 倍放大聚光燈，放開就恢復。
+   短按時補送一個帶 short 記號的 keydown，由網頁原本的翻頁程式處理。單一文件的網頁直接放在最後即可。
+   會捲動的網頁（學思達講義）先設 window.PTR_OPT＝{skip():true 就不處理, target():要放大的元素, short(k):短按時做的事,
+   fixed:true 放大整頁時，固定在畫面上的東西（播放列、字卡）留在原位一起放大}，都可省略。 */
+(()=>{
+const O=window.PTR_OPT||{};
+const PT={m:'',x:null,y:null,pts:[],raf:0,cv:null,pend:null,on:0};
+function ptMove(e){(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e]).forEach(v=>{PT.x=v.clientX;PT.y=v.clientY;if(PT.m==='PageUp')PT.pts.push({x:PT.x,y:PT.y,t:performance.now()})})}
+function ptStart(k){PT.m=k;PT.pts=[];PT.t=performance.now();
+ if(!PT.cv){const c=PT.cv=document.createElement('canvas');c.id='ptr';c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;z-index:2147483647;cursor:none;touch-action:none;display:none';
+  if('popover' in c)c.popover='manual';c.addEventListener('pointermove',ptMove);['mousedown','pointerdown','click'].forEach(n=>c.addEventListener(n,e=>{e.preventDefault();e.stopPropagation()}));document.documentElement.append(c)}
+ PT.cv.style.display='block';if(PT.cv.showPopover)try{PT.cv.showPopover()}catch(e){}
+ PT.raf=requestAnimationFrame(ptDraw)}
+function ptUnzoom(){const z=PT.z;if(!z)return;PT.z=null;z.fix.forEach(([e,t])=>e.style.translate=t);z.el.style.transform=z.old[0];z.el.style.transformOrigin=z.old[1];if(z.clip)document.documentElement.style.overflowX=z.old[2]}
+/* 放大的中心：頁面有捲動時要加上捲動量，不然會放大到別的地方 */
+function ptZoom(x,y,k){let z=PT.z;if(!z){const el=O.target&&O.target()||document.body,h=document.documentElement,b=el.getBoundingClientRect(),fx=getComputedStyle(el).position==='fixed',v=e=>getComputedStyle(e).overflowX==='visible';
+  z=PT.z={el,fx,l:b.left+(fx?0:scrollX),t:b.top+(fx?0:scrollY),clip:el===document.body&&v(h)&&v(el),old:[el.style.transform,el.style.transformOrigin,h.style.overflowX],fix:[]};if(z.clip)h.style.overflowX='hidden';
+  /* 整頁一加 transform，position:fixed 就改以整頁為準而跑掉：先記原位，再用 translate 移回來 */
+  if(O.fixed&&!fx){const F=[...el.querySelectorAll('*')].filter(e=>getComputedStyle(e).position==='fixed'&&e.getClientRects().length).map(e=>[e,e.getBoundingClientRect(),e.style.translate]);
+   el.style.transform='scale(1)';F.forEach(([e,a,t])=>{const c=e.getBoundingClientRect();if(Math.abs(a.left-c.left)+Math.abs(a.top-c.top)>.5){z.fix.push([e,t]);e.style.translate=`${a.left-c.left}px ${a.top-c.top}px`}})}}
+ z.el.style.transformOrigin=`${x+(z.fx?0:scrollX)-z.l}px ${y+(z.fx?0:scrollY)-z.t}px`;z.el.style.transform=`scale(${k})`}
+function ptStop(){if(PT.pend){clearTimeout(PT.pend.tm);PT.pend=null}if(!PT.m)return;PT.m='';PT.pts=[];cancelAnimationFrame(PT.raf);ptUnzoom();
+ if(PT.cv.hidePopover)try{PT.cv.hidePopover()}catch(e){}PT.cv.style.display='none'}
+function ptDraw(){if(!PT.m)return;const c=PT.cv,W=innerWidth,H=innerHeight,q=Math.min(devicePixelRatio||1,2),g=c.getContext('2d'),now=performance.now(),x=PT.x??W/2,y=PT.y??H/2,m=Math.min(W,H);
+ if(c.width!==Math.round(W*q)||c.height!==Math.round(H*q)){c.width=Math.round(W*q);c.height=Math.round(H*q)}
+ g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);
+ if(PT.m==='PageUp'){/* 螢光筆：粗筆跡，停 2.4 秒後淡掉；粉紅在黑、白、黃底都看得到 */
+  c.style.opacity=.5;const L=3000,F=600,P=PT.pts=PT.pts.filter(p=>now-p.t<L),R=m*.045;g.lineCap=g.lineJoin='round';g.lineWidth=R;
+  const old=P.filter(p=>now-p.t>L-F),nw=P.slice(Math.max(0,old.length-1));g.lineCap='butt';
+  for(let i=1;i<old.length;i++){g.strokeStyle=`rgba(255,45,149,${(L-(now-old[i].t))/F})`;g.beginPath();g.moveTo(old[i-1].x,old[i-1].y);g.lineTo(old[i].x,old[i].y);g.stroke()}
+  g.lineCap='round';g.strokeStyle=g.fillStyle='#ff2d95';if(nw.length>1){g.beginPath();g.moveTo(nw[0].x,nw[0].y);nw.slice(1).forEach(p=>g.lineTo(p.x,p.y));g.stroke()}
+  g.beginPath();g.arc(x,y,R/2,0,6.284);g.fill()}
+ else{c.style.opacity=1;let k=Math.min(1,(now-PT.t)/160);k=1-(1-k)*(1-k);ptZoom(x,y,1+k);
+  const r=m*.3,z=g.createRadialGradient(x,y,r*.93,x,y,r);z.addColorStop(0,'rgba(0,0,0,0)');z.addColorStop(1,'rgba(0,0,0,.86)');g.fillStyle=z;g.fillRect(0,0,W,H)}
+ PT.raf=requestAnimationFrame(ptDraw)}
+addEventListener('mousemove',e=>{if(!PT.m){PT.x=e.clientX;PT.y=e.clientY}},{capture:true,passive:true});
+addEventListener('keydown',e=>{const k=e.key;if(e.short||k!=='PageUp'&&k!=='PageDown'||e.target.matches&&e.target.matches('textarea,input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button])')||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||O.skip&&O.skip())return;
+ e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;ptStop();PT.pend={k,at:e.timeStamp,hold:false,tm:setTimeout(()=>{if(PT.pend){PT.pend.hold=true;ptStart(k)}},300)}},true);
+addEventListener('keyup',e=>{const p=PT.pend;if(!p||e.key!==p.k)return;e.preventDefault();e.stopImmediatePropagation();ptStop();if(!p.hold||e.timeStamp-p.at<300){/* 電腦忙時計時器會先跑，用按鍵時間判斷才準 */if(O.short)return O.short(p.k);const v=new KeyboardEvent('keydown',{key:p.k,bubbles:true,cancelable:true});v.short=true;document.body.dispatchEvent(v)}},true);
+addEventListener('blur',ptStop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ptStop()});
+})();
+/* pen-end */
+(function(){var o=document.querySelector('#thk');if(!o)return;function f(){var a=document.activeElement;if(!o.hidden&&a&&a.tagName==='IFRAME'){a.blur();window.focus();}}new MutationObserver(f).observe(o,{attributes:true,attributeFilter:['hidden']});window.addEventListener('blur',function(){setTimeout(f,0);});})();
 </script>
 <script>if(location.protocol==='file:'){const j=document.createElement('script');j.src='video/handout.js';document.body.appendChild(j)}</script>
 </body>
